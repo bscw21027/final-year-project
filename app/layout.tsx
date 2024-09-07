@@ -16,7 +16,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.className} bg-[#eeeeee]`}>{children}</body>
+      <body className={`${inter.className} bg-[#FAFAFA]`}>{children}</body>
     </html>
   );
 }

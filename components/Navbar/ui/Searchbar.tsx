@@ -25,7 +25,7 @@ export default function Searchbar() {
       <form onSubmit={handleSearch} className="flex flex-col sm:flex-row">
         <div className="flex w-full">
           <Select value={category} onValueChange={setCategory}>
-            <SelectTrigger className="max-w-44 rounded-l-md rounded-r-none border-r-0">
+            <SelectTrigger className="max-w-44 rounded-l-md rounded-r-none border-r-0 bg-[#EEEEEE]">
               <SelectValue placeholder="Category" />
             </SelectTrigger>
             <SelectContent>
