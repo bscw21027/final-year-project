@@ -8,7 +8,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { SearchIcon } from 'lucide-react'
+import { SearchIcon, Shirt, Footprints, Monitor, Dumbbell, WandSparkles, Sofa, List } from 'lucide-react'
 
 export default function Searchbar() {
   const [category, setCategory] = useState('all')
@@ -29,12 +29,28 @@ export default function Searchbar() {
               <SelectValue placeholder="Category" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all" className='w-full'>All Categories</SelectItem>
-              <SelectItem value="electronics">Electronics</SelectItem>
-              <SelectItem value="clothing">Clothing</SelectItem>
-              <SelectItem value="books">Books</SelectItem>
-              <SelectItem value="home">Home</SelectItem>
-            </SelectContent>
+              <SelectItem value="all">
+                  <List className="inline-block mr-2" /> All Categories
+              </SelectItem>
+              <SelectItem value="clothing">
+                  <Shirt className="inline-block mr-2" /> Clothes
+              </SelectItem>
+              <SelectItem value="shoes">
+                  <Footprints className="inline-block mr-2" /> Shoes
+              </SelectItem>
+              <SelectItem value="electronics">
+                  <Monitor className="inline-block mr-2" /> Electronics
+              </SelectItem>
+              <SelectItem value="sports">
+                  <Dumbbell className="inline-block mr-2" /> Sports
+              </SelectItem>
+              <SelectItem value="beauty">
+                  <WandSparkles className="inline-block mr-2" /> Beauty
+              </SelectItem>
+              <SelectItem value="furniture">
+                  <Sofa className="inline-block mr-2" /> Furniture
+              </SelectItem>
+          </SelectContent>
           </Select>
           <Input
             type="search"
