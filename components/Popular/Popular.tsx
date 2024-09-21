@@ -1,8 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
-import { Heart, MoveRight } from 'lucide-react';
+import Header from '../ui/Title';
+import Tabs from './ui/Tabs';
+import ProductGrid from './ui/ProductGrid';
+import Footer from './ui/Footer';
 
 export default function Popular() {
     const tabs = ['Clothes', 'Shoes', 'Electronics', 'Sports', 'Beauty', 'Furniture'];
@@ -69,73 +71,12 @@ export default function Popular() {
 
     return (
         <div className="my-14">
-            <div className="flex items-center justify-between mb-4">
-                <div><span className="font-semibold text-2xl">Popular Products</span></div>
-                <div>
-                    <div className="flex flex-row space-x-2">
-                        {tabs.map((tab, index) => (
-                            <div
-                                key={index}
-                                className={`px-4 py-1.5 rounded-full border-2 cursor-pointer ${activeTab === tab ? 'bg-primary text-white border-primary' : 'border-primary'}`}
-                                onClick={() => setActiveTab(tab)}
-                            >
-                                <div><span className="text-md font-semibold">{tab}</span></div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
+            <div className='flex flex-row justify-between items-center my-4'>
+                <Header title={'Popular Products'} />
+                <Tabs tabs={tabs} activeTab={activeTab} setActiveTab={setActiveTab} />
             </div>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                {products[activeTab].map((product, index) => (
-                    <div key={index}>
-                        <div className="bg-[#EEEEEE] hover:bg-[#DDDDDD] hover:cursor-pointer rounded-xl relative w-full h-64 p-4 flex items-center justify-center">
-                            <div className="relative w-full h-full">
-                                <Image
-                                    src={product.image}
-                                    alt={product.name}
-                                    layout="fill"
-                                    objectFit="contain"
-                                    className="rounded-lg"
-                                />
-                                <div
-                                    className="absolute top-0 right-0 rounded-full p-2 bg-[#FAFAFA] cursor-pointer"
-                                    onClick={() => toggleFavorite(`${activeTab}-${index}`)}
-                                >
-                                    <Heart
-                                        className={` ${favorites[`${activeTab}-${index}`] ? 'text-red-500' : 'text-primary hover:text-red-700'}`}
-                                        strokeWidth={1.5}
-                                        fill={favorites[`${activeTab}-${index}`] ? 'red' : 'none'}
-                                    />
-                                </div>
-                            </div>
-                        </div>
-                        <div className="mt-2">
-                            {product.discountedPrice ? (
-                                <div className="text-md font-semibold">
-                                    <span className="text-primary">{product.discountedPrice}</span>
-                                    <span className="ml-2 line-through text-gray-400">{product.price}</span>
-                                </div>
-                            ) : (
-                                <div className="text-md font-semibold">{product.price}</div>
-                            )}
-                            <div className="text-md font-semibold">{product.name}</div>
-                            <div className="text-sm text-gray-600">{product.company}</div>
-                        </div>
-                    </div>
-                ))}
-            </div>
-            <div className='mt-10 flex flex-row items-center justify-between'>
-                <div className='text-gray-500 flex flex-col text-lg leading-tight'>
-                    <div><span>1604 trending products</span></div>
-                    <div><span>in 6 categories</span></div>
-                </div>
-                <div>
-                    <button className='bg-primary text-white px-20 py-3 rounded-full flex items-center group'>
-                        See All 
-                        <MoveRight className='ml-2 transition-transform duration-300 transform group-hover:translate-x-1' />
-                    </button>
-                </div>
-            </div>
+            <ProductGrid products={products[activeTab]} favorites={favorites} toggleFavorite={toggleFavorite} activeTab={activeTab} />
+            <Footer />
         </div>
     );
 }
