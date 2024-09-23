@@ -24,9 +24,9 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, isFavorite, toggleFa
                     <Image
                         src={product.image}
                         alt={product.name}
-                        layout="fill"
-                        objectFit="contain"
-                        className="rounded-lg"
+                        width={200}
+                        height={200}
+                        className="object-contain rounded-lg w-full h-full"
                     />
                     <div
                         className="absolute top-0 right-0 rounded-full p-2 bg-[#FAFAFA] cursor-pointer"

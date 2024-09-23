@@ -9,6 +9,7 @@ type Category = {
     imageWidth: number;
     imageHeight: number;
     colSpan?: number;
+    className?: string;
 };
 
 type CategoryGridProps = {
@@ -28,6 +29,7 @@ const CategoryGrid: React.FC<CategoryGridProps> = ({ categories }) => {
                     imageWidth={category.imageWidth}
                     imageHeight={category.imageHeight}
                     colSpan={category.colSpan}
+                    className={category.className}
                 />
             ))}
         </div>

@@ -6,7 +6,7 @@ export default function Brands() {
     const brandImages = [
         '/brands/adidas.png',
         '/brands/nike.png',
-        '/brands/apple.png',
+        // '/brands/apple.png',
         '/brands/samsung.png',
         '/brands/loreal.png',
         '/brands/ikea.png',
@@ -15,7 +15,7 @@ export default function Brands() {
     ];
 
     return (
-        <div className="my-14">
+        <div className="mb-8">
             <div className="my-4"><Title title={'Shop by Brands'} /></div>
             <Carousel className="relative">
                 <CarouselContent className="flex">
