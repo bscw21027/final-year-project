@@ -5,7 +5,7 @@ import Header from '../ui/Title';
 const categories1 = [
     { title: 'Shoes', items: '25k Items', imageSrc: '/categories/shoes.png', imageAlt: 'Shoes', imageWidth: 420, imageHeight: 300, colSpan: 2, className: 'justify-center pb-4 pe-4' },
     { title: 'Electronics', items: '15k Items', imageSrc: '/categories/laptopcut.png', imageAlt: 'Electronics', imageWidth: 160, imageHeight: 100, className: 'justify-end' },
-    { title: 'Sports', items: '10k Items', imageSrc: '/categories/badmintoncut.png', imageAlt: 'Sports', imageWidth: 190, imageHeight: 200, className: 'justify-start' },
+    { title: 'Sports', items: '10k Items', imageSrc: '/categories/badmintoncut.png', imageAlt: 'Sports', imageWidth: 190, imageHeight: 200, className: 'justify-end' },
 ];
 
 const categories2 = [
