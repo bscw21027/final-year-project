@@ -35,7 +35,7 @@ export default function NewArrivals() {
     };
 
     return (
-        <div className="mb-8">
+        <div className="mb-8 mt-12">
             <div className="my-4"><Title title={'New Arrivals'} /></div>
             <Carousel className="relative">
                 <CarouselContent className="flex">
