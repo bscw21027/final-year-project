@@ -5,9 +5,11 @@ import Navbar from "@/components/Navbar/Navbar";
 import NewArrivals from "@/components/NewArrivals/NewArrivals";
 import Popular from "@/components/Popular/Popular";
 import Recommended from "@/components/Recommended/Recommended";
+import Footer from "@/components/ui/Footer";
 
 export default function Home() {
   return (
+    <>
       <div className="px-14">
         <Navbar />
         <Hero />
@@ -17,5 +19,8 @@ export default function Home() {
         <Recommended />
         <Brands />
       </div>
+      <Footer />
+    </>
+
   );
 }

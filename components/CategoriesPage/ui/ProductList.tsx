@@ -70,15 +70,16 @@ const products: { [key: string]: Product[] } = {
 
 type ProductListProps = {
     category: string;
+    sortBy: string;
 };
 
-const ProductList: React.FC<ProductListProps> = ({ category }) => {
+const ProductList: React.FC<ProductListProps> = ({ category, sortBy }) => {
     const pathname = usePathname();
     const searchParams = useSearchParams();
     const filteredProducts = products[category] || [];
     const [favorites, setFavorites] = useState<{ [key: number]: boolean }>({});
     const [currentPage, setCurrentPage] = useState<number>(1);
-    const productsPerPage = 8;
+    const productsPerPage = 9;
 
     useEffect(() => {
         const queryPage = parseInt(searchParams.get('page') || '1');
@@ -89,9 +90,26 @@ const ProductList: React.FC<ProductListProps> = ({ category }) => {
         setFavorites(prev => ({ ...prev, [id]: !prev[id] }));
     };
 
+    const sortProducts = (products: Product[]) => {
+        switch (sortBy) {
+            case 'price-asc':
+                return [...products].sort((a, b) => parseFloat(a.price.replace('$', '')) - parseFloat(b.price.replace('$', '')));
+            case 'price-desc':
+                return [...products].sort((a, b) => parseFloat(b.price.replace('$', '')) - parseFloat(a.price.replace('$', '')));
+            case 'name-asc':
+                return [...products].sort((a, b) => a.name.localeCompare(b.name));
+            case 'name-desc':
+                return [...products].sort((a, b) => b.name.localeCompare(a.name));
+            default:
+                return products;
+        }
+    };
+
+    const sortedProducts = sortProducts(filteredProducts);
+
     const indexOfLastProduct = currentPage * productsPerPage;
     const indexOfFirstProduct = indexOfLastProduct - productsPerPage;
-    const currentProducts = filteredProducts.slice(indexOfFirstProduct, indexOfLastProduct);
+    const currentProducts = sortedProducts.slice(indexOfFirstProduct, indexOfLastProduct);
 
     const paginate = (pageNumber: number) => {
         setCurrentPage(pageNumber);
@@ -101,8 +119,8 @@ const ProductList: React.FC<ProductListProps> = ({ category }) => {
     };
 
     return (
-        <div>
-            <div className="grid grid-cols-4 gap-5">
+        <div className="w-full">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
                 {currentProducts.map(product => (
                     <ProductCard
                         key={product.id}
@@ -112,7 +130,7 @@ const ProductList: React.FC<ProductListProps> = ({ category }) => {
                     />
                 ))}
             </div>
-            <Pagination className="mt-6">
+            <Pagination className="mt-10">
                 <PaginationContent>
                     <PaginationPrevious
                         onClick={() => currentPage > 1 && paginate(currentPage - 1)}

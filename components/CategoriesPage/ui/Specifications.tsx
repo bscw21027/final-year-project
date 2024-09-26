@@ -5,6 +5,7 @@ import { ChevronDown, ChevronUp } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import SelectedFilters from './SelectedFilters';
 import ProductList from './ProductList';
+import SortBy from './SortBy';
 
 type Specification = {
     title: string;
@@ -64,6 +65,7 @@ const Specifications: React.FC<SpecificationsProps> = ({ category }) => {
     const [openDropdown, setOpenDropdown] = useState<string | null>(null);
     const [selectedOptions, setSelectedOptions] = useState<{ [key: string]: string[] }>({});
     const [priceRange, setPriceRange] = useState<[number, number]>([0, 10000]);
+    const [sortBy, setSortBy] = useState<string>('default');
 
     const toggleDropdown = (title: string) => {
         setOpenDropdown(openDropdown === title ? null : title);
@@ -91,9 +93,16 @@ const Specifications: React.FC<SpecificationsProps> = ({ category }) => {
         setPriceRange([0, 10000]);
     };
 
+    const handleSortChange = (sortOption: string) => {
+        setSortBy(sortOption);
+    };
+
+    const hasSelectedFilters = Object.keys(selectedOptions).some(key => selectedOptions[key].length > 0);
+    const hasPriceFilter = priceRange[0] !== 0 || priceRange[1] !== 10000;
+
     return (
         <div className="flex flex-row space-x-6">
-            <div className="min-w-44 h-full p-4 border rounded-md">
+            <div className="min-w-52 h-full p-4 border rounded-md mt-14">
                 {specifications.map((spec, index) => (
                     <div key={index} className="mb-4">
                         <div
@@ -147,14 +156,27 @@ const Specifications: React.FC<SpecificationsProps> = ({ category }) => {
                     </div>
                 ))}
             </div>
-            <div className='flex flex-col space-y-4'>
-                <SelectedFilters
-                    selectedOptions={selectedOptions}
-                    priceRange={priceRange}
-                    onRemoveFilter={handleRemoveFilter}
-                    onRemovePriceFilter={handleRemovePriceFilter}
-                />
-                <ProductList category={category as string} />
+            <div className="w-full">
+                <div className="flex justify-between items-start mb-4">
+                    <div className="flex-grow">
+                        {(hasSelectedFilters || hasPriceFilter) ? (
+                            <SelectedFilters
+                                selectedOptions={selectedOptions}
+                                priceRange={priceRange}
+                                onRemoveFilter={handleRemoveFilter}
+                                onRemovePriceFilter={handleRemovePriceFilter}
+                            />
+                        ) : (
+                            <span className="text-lg font-semibold text-primary">
+                                {/* Explore all the products */}
+                            </span>
+                        )}
+                    </div>
+                    <SortBy onSortChange={handleSortChange} />
+                </div>
+                <div className="flex flex-col space-y-4">
+                    <ProductList category={category as string} sortBy={sortBy} />
+                </div>
             </div>
         </div>
     );

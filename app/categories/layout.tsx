@@ -1,4 +1,5 @@
 import Navbar from "@/components/Navbar/Navbar";
+import Footer from "@/components/ui/Footer";
 
 export default function RootLayout({
   children,
@@ -6,9 +7,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className="px-14">
-        <Navbar />
-        {children}
-    </div>
+    <>
+      <div className="px-14">
+          <Navbar />
+          {children}
+      </div>
+      <Footer />
+    </>
   );
 }
