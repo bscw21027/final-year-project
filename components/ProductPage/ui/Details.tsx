@@ -6,16 +6,16 @@ const Details: React.FC = () => {
 
     return (
         <div className="space-y-6 mt-5 mb-8">
-            <h1 className="text-3xl font-bold text-gray-800">Air Jordan 3 Retro "Cement Grey"</h1>
+            <h1 className="text-3xl font-bold text-gray-800">Air Jordan 3 Retro &quot;Cement Grey&quot;</h1>
             <p className="text-lg text-gray-700">
-                The Air Jordan 3 Retro "Cement Grey" is a classic sneaker that combines style and comfort. This iconic shoe features a timeless design with premium materials, making it a must-have for sneaker enthusiasts and casual wearers alike.
+                The Air Jordan 3 Retro &quot;Cement Grey&quot; is a classic sneaker that combines style and comfort. This iconic shoe features a timeless design with premium materials, making it a must-have for sneaker enthusiasts and casual wearers alike.
             </p>
             <h2 className="text-2xl font-semibold text-gray-800">Features</h2>
             <ul className="list-disc list-inside space-y-2 text-gray-700">
                 <li>Premium leather upper for durability and style</li>
                 <li>Visible Air-Sole unit in the heel for cushioning</li>
                 <li>Rubber outsole with a circular traction pattern for grip</li>
-                <li>Classic "Cement Grey" colorway with black, white, and grey accents</li>
+                <li>Classic &quot;Cement Grey&quot; colorway with black, white, and grey accents</li>
                 <li>Iconic Jumpman logo on the tongue and heel</li>
             </ul>
             {showMore && (
