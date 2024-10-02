@@ -172,7 +172,7 @@ const Specifications: React.FC<SpecificationsProps> = ({ category }) => {
                             </span>
                         )}
                     </div>
-                    {/* <SortBy onSortChange={handleSortChange} /> */}
+                    <SortBy onSortChange={handleSortChange} />
                 </div>
                 <div className="flex flex-col space-y-4">
                     <ProductList category={category as string} sortBy={sortBy} />
