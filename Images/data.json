@@ -1,0 +1,1137 @@
+[
+    {
+        "name": "Shoes",
+        "products": [
+            {
+                "id": "shoe001",
+                "name": "LeBron TR 1",
+                "size": [
+                    "6",
+                    "7",
+                    "7.5",
+                    "8",
+                    "8.5",
+                    "9",
+                    "9.5",
+                    "10",
+                    "10.5",
+                    "13"
+                ],
+                "color": [
+                    "Smoke Grey/Black/Light Smoke Grey/Volt",
+                    "Court Purple/Action Grape"
+                ],
+                "type": "Men's Workout Shoes",
+                "price": 130,
+                "discountPrice": null,
+                "brand": "Nike",
+                "images": {
+                    "main": "./LeBron_TR_1_images\\LeBron TR 1_main.jpg",
+                    "others": [
+                        "./LeBron_TR_1_images\\LeBron TR 1_other_1.jpg",
+                        "./LeBron_TR_1_images\\LeBron TR 1_other_2.jpg",
+                        "./LeBron_TR_1_images\\LeBron TR 1_other_3.jpg",
+                        "./LeBron_TR_1_images\\LeBron TR 1_other_4.jpg",
+                        "./LeBron_TR_1_images\\LeBron TR 1_other_5.jpg",
+                        "./LeBron_TR_1_images\\LeBron TR 1_other_6.jpg",
+                        "./LeBron_TR_1_images\\LeBron TR 1_other_7.jpg"
+                    ]
+                },
+                "tags": [
+                    "New"
+                ],
+                "featured": true
+            },
+            {
+                "id": "shoe002",
+                "name": "LeBron Witness 8",
+                "size": [
+                    "M 7.5 / W 9",
+                    "M 8 / W 9.5",
+                    "M 8.5 / W 10",
+                    "M 9 / W 10.5",
+                    "M 9.5 / W 11",
+                    "M 10 / W 11.5",
+                    "M 10.5 / W 12",
+                    "M 11 / W 12.5",
+                    "M 11.5 / W 13",
+                    "M 12 / W 13.5",
+                    "M 12.5 / W 14",
+                    "M 13 / W 14.5",
+                    "M 14 / W 15.5"
+                ],
+                "color": [
+                    "Multi-Color/Baltic Blue/Playful Pink/Multi-Color",
+                    "Vapor Green/Light Carbon/White",
+                    "White/Light Smoke Grey/Black",
+                    "Field Purple/Dusty Cactus/Light Lemon Twist/White",
+                    "Black/Volt/White",
+                    "Total Orange/Laser Fuchsia/Vapor Green/Thunder Blue",
+                    "Armory Navy/Green Frost/Bicoastal/Cyber",
+                    "Glacier Blue/Light Armory Blue/Lilac Bloom/White",
+                    "Sail/Bicoastal/Campfire Orange/Safety Orange",
+                    "Cool Grey/Black/White",
+                    "Black/University Red/White",
+                    "White/Bright Mandarin/Aster Pink",
+                    "White/University Red/Black",
+                    "Ashen Slate/Diffused Blue/University Blue/White",
+                    "Light Crimson/Bright Crimson/Gym Red/White"
+                ],
+                "type": "Basketball Shoes",
+                "price": 110.0,
+                "discountPrice": 82.97,
+                "brand": "Nike",
+                "images": {
+                    "main": "./LeBron_Witness_8_images\\LeBron Witness 8_main.jpg",
+                    "others": [
+                        "./LeBron_Witness_8_images\\LeBron Witness 8_other_1.jpg",
+                        "./LeBron_Witness_8_images\\LeBron Witness 8_other_2.jpg",
+                        "./LeBron_Witness_8_images\\LeBron Witness 8_other_3.jpg",
+                        "./LeBron_Witness_8_images\\LeBron Witness 8_other_4.jpg",
+                        "./LeBron_Witness_8_images\\LeBron Witness 8_other_5.jpg",
+                        "./LeBron_Witness_8_images\\LeBron Witness 8_other_6.jpg",
+                        "./LeBron_Witness_8_images\\LeBron Witness 8_other_7.jpg",
+                        "./LeBron_Witness_8_images\\LeBron Witness 8_other_8.jpg"
+                    ]
+                },
+                "tags": [
+                    "New"
+                ],
+                "featured": true
+            },
+            {
+                "id": "shoe003",
+                "name": "Nike Air Zoom Generation",
+                "size": [
+                    "M 7 / W 8.5",
+                    "M 7.5 / W 9",
+                    "M 8 / W 9.5"
+                ],
+                "color": [],
+                "type": "Men's Shoes",
+                "price": 190.0,
+                "discountPrice": 113.97,
+                "brand": "Nike",
+                "images": {
+                    "main": "./Nike_Air_Zoom_Generation_images\\Nike Air Zoom Generation_main.jpg",
+                    "others": [
+                        "./Nike_Air_Zoom_Generation_images\\Nike Air Zoom Generation_other_1.jpg",
+                        "./Nike_Air_Zoom_Generation_images\\Nike Air Zoom Generation_other_2.jpg",
+                        "./Nike_Air_Zoom_Generation_images\\Nike Air Zoom Generation_other_3.jpg",
+                        "./Nike_Air_Zoom_Generation_images\\Nike Air Zoom Generation_other_4.jpg",
+                        "./Nike_Air_Zoom_Generation_images\\Nike Air Zoom Generation_other_5.jpg",
+                        "./Nike_Air_Zoom_Generation_images\\Nike Air Zoom Generation_other_6.jpg",
+                        "./Nike_Air_Zoom_Generation_images\\Nike Air Zoom Generation_other_7.jpg"
+                    ]
+                },
+                "tags": [
+                    "New"
+                ],
+                "featured": true
+            },
+            {
+                "id": "shoe004",
+                "name": "Nike Zoom LeBron 4",
+                "size": [
+                    "M 8.5 / W 10"
+                ],
+                "color": [],
+                "type": "Men's Shoes",
+                "price": 240.0,
+                "discountPrice": 180.97,
+                "brand": "Nike",
+                "images": {
+                    "main": "./Nike_Zoom_LeBron_4_images\\Nike Zoom LeBron 4_main.jpg",
+                    "others": [
+                        "./Nike_Zoom_LeBron_4_images\\Nike Zoom LeBron 4_other_1.jpg",
+                        "./Nike_Zoom_LeBron_4_images\\Nike Zoom LeBron 4_other_2.jpg",
+                        "./Nike_Zoom_LeBron_4_images\\Nike Zoom LeBron 4_other_3.jpg",
+                        "./Nike_Zoom_LeBron_4_images\\Nike Zoom LeBron 4_other_4.jpg",
+                        "./Nike_Zoom_LeBron_4_images\\Nike Zoom LeBron 4_other_5.jpg",
+                        "./Nike_Zoom_LeBron_4_images\\Nike Zoom LeBron 4_other_6.jpg",
+                        "./Nike_Zoom_LeBron_4_images\\Nike Zoom LeBron 4_other_7.jpg",
+                        "./Nike_Zoom_LeBron_4_images\\Nike Zoom LeBron 4_other_8.jpg",
+                        "./Nike_Zoom_LeBron_4_images\\Nike Zoom LeBron 4_other_9.jpg"
+                    ]
+                },
+                "tags": [
+                    "New"
+                ],
+                "featured": true
+            },
+            {
+                "id": "shoe005",
+                "name": "Nike Dunk Low",
+                "size": [
+                    "5",
+                    "5.5",
+                    "6",
+                    "6.5",
+                    "7",
+                    "7.5",
+                    "8",
+                    "8.5",
+                    "9",
+                    "9.5",
+                    "10",
+                    "10.5",
+                    "11",
+                    "11.5",
+                    "12"
+                ],
+                "color": [
+                    "Viotech/Hot Fuchsia/Khaki/Black"
+                ],
+                "type": "Women's Shoes",
+                "price": 120.0,
+                "discountPrice": null,
+                "brand": "Nike",
+                "images": {
+                    "main": "./Nike_Dunk_Low_images\\Nike Dunk Low_main.jpg",
+                    "others": [
+                        "./Nike_Dunk_Low_images\\Nike Dunk Low_other_1.jpg",
+                        "./Nike_Dunk_Low_images\\Nike Dunk Low_other_2.jpg",
+                        "./Nike_Dunk_Low_images\\Nike Dunk Low_other_3.jpg",
+                        "./Nike_Dunk_Low_images\\Nike Dunk Low_other_4.jpg",
+                        "./Nike_Dunk_Low_images\\Nike Dunk Low_other_5.jpg",
+                        "./Nike_Dunk_Low_images\\Nike Dunk Low_other_6.jpg",
+                        "./Nike_Dunk_Low_images\\Nike Dunk Low_other_7.jpg",
+                        "./Nike_Dunk_Low_images\\Nike Dunk Low_other_8.jpg"
+                    ]
+                },
+                "tags": [
+                    "New"
+                ],
+                "featured": true
+            },
+            {
+                "id": "shoe006",
+                "name": "Nike Zoom Vomero Roam",
+                "size": [
+                    "W 5 / M 3.5",
+                    "W 5.5 / M 4",
+                    "W 6 / M 4.5",
+                    "W 6.5 / M 5",
+                    "W 7 / M 5.5",
+                    "W 7.5 / M 6",
+                    "W 8 / M 6.5",
+                    "W 8.5 / M 7",
+                    "W 9 / M 7.5",
+                    "W 9.5 / M 8",
+                    "W 10 / M 8.5",
+                    "W 10.5 / M 9",
+                    "W 11 / M 9.5",
+                    "W 11.5 / M 10",
+                    "W 12 / M 10.5"
+                ],
+                "color": [
+                    "Flax/Anthracite/University Gold/Khaki",
+                    "Summit White/Light Bone/Light Iron Ore/Summit White"
+                ],
+                "type": "Women's Winterized Shoes",
+                "price": 180.0,
+                "discountPrice": null,
+                "brand": "Nike",
+                "images": {
+                    "main": "./Nike_Zoom_Vomero_Roam_images\\Nike Zoom Vomero Roam_main.jpg",
+                    "others": [
+                        "./Nike_Zoom_Vomero_Roam_images\\Nike Zoom Vomero Roam_other_1.jpg",
+                        "./Nike_Zoom_Vomero_Roam_images\\Nike Zoom Vomero Roam_other_2.jpg",
+                        "./Nike_Zoom_Vomero_Roam_images\\Nike Zoom Vomero Roam_other_3.jpg",
+                        "./Nike_Zoom_Vomero_Roam_images\\Nike Zoom Vomero Roam_other_4.jpg",
+                        "./Nike_Zoom_Vomero_Roam_images\\Nike Zoom Vomero Roam_other_5.jpg",
+                        "./Nike_Zoom_Vomero_Roam_images\\Nike Zoom Vomero Roam_other_6.jpg",
+                        "./Nike_Zoom_Vomero_Roam_images\\Nike Zoom Vomero Roam_other_7.jpg",
+                        "./Nike_Zoom_Vomero_Roam_images\\Nike Zoom Vomero Roam_other_8.jpg",
+                        "./Nike_Zoom_Vomero_Roam_images\\Nike Zoom Vomero Roam_other_9.jpg",
+                        "./Nike_Zoom_Vomero_Roam_images\\Nike Zoom Vomero Roam_other_10.jpg",
+                        "./Nike_Zoom_Vomero_Roam_images\\Nike Zoom Vomero Roam_other_11.jpg",
+                        "./Nike_Zoom_Vomero_Roam_images\\Nike Zoom Vomero Roam_other_12.jpg",
+                        "./Nike_Zoom_Vomero_Roam_images\\Nike Zoom Vomero Roam_other_13.jpg"
+                    ]
+                },
+                "tags": [
+                    "New"
+                ],
+                "featured": true
+            },
+            {
+                "id": "shoe007",
+                "name": "Nike V2K Run GORE-TEX",
+                "size": [
+                    "5",
+                    "5.5",
+                    "6",
+                    "6.5",
+                    "7",
+                    "7.5",
+                    "8",
+                    "8.5",
+                    "9",
+                    "9.5",
+                    "10",
+                    "10.5",
+                    "11",
+                    "11.5",
+                    "12",
+                    "13",
+                    "13.5",
+                    "14",
+                    "14.5",
+                    "15.5"
+                ],
+                "color": [
+                    "Black/Iron Grey/Medium Ash/Black",
+                    "Light Iron Ore/Light Bone/Khaki/Light Iron Ore"
+                ],
+                "type": "Women's Waterproof Shoes",
+                "price": 140.0,
+                "discountPrice": null,
+                "brand": "Nike",
+                "images": {
+                    "main": "./Nike_V2K_Run_GORE-TEX_images\\Nike V2K Run GORE-TEX_main.png",
+                    "others": [
+                        "./Nike_V2K_Run_GORE-TEX_images\\Nike V2K Run GORE-TEX_other_1.png",
+                        "./Nike_V2K_Run_GORE-TEX_images\\Nike V2K Run GORE-TEX_other_2.png",
+                        "./Nike_V2K_Run_GORE-TEX_images\\Nike V2K Run GORE-TEX_other_3.png",
+                        "./Nike_V2K_Run_GORE-TEX_images\\Nike V2K Run GORE-TEX_other_4.png",
+                        "./Nike_V2K_Run_GORE-TEX_images\\Nike V2K Run GORE-TEX_other_5.png",
+                        "./Nike_V2K_Run_GORE-TEX_images\\Nike V2K Run GORE-TEX_other_6.png",
+                        "./Nike_V2K_Run_GORE-TEX_images\\Nike V2K Run GORE-TEX_other_7.png",
+                        "./Nike_V2K_Run_GORE-TEX_images\\Nike V2K Run GORE-TEX_other_8.png",
+                        "./Nike_V2K_Run_GORE-TEX_images\\Nike V2K Run GORE-TEX_other_9.png",
+                        "./Nike_V2K_Run_GORE-TEX_images\\Nike V2K Run GORE-TEX_other_10.png"
+                    ]
+                },
+                "tags": [
+                    "New"
+                ],
+                "featured": true
+            },
+            {
+                "id": "shoe008",
+                "name": "Nike Force 1 Mid EasyOn",
+                "size": [
+                    "8C",
+                    "9C",
+                    "10C",
+                    "10.5C",
+                    "11C",
+                    "11.5C",
+                    "12C",
+                    "12.5C",
+                    "13C"
+                ],
+                "color": [
+                    "White/White/White"
+                ],
+                "type": "Little Kids' Shoes",
+                "price": 80.0,
+                "discountPrice": null,
+                "brand": "Nike",
+                "images": {
+                    "main": "./Nike_Force_1_Mid_EasyOn_images\\Nike Force 1 Mid EasyOn_main.png",
+                    "others": [
+                        "./Nike_Force_1_Mid_EasyOn_images\\Nike Force 1 Mid EasyOn_other_1.png",
+                        "./Nike_Force_1_Mid_EasyOn_images\\Nike Force 1 Mid EasyOn_other_2.png",
+                        "./Nike_Force_1_Mid_EasyOn_images\\Nike Force 1 Mid EasyOn_other_3.png",
+                        "./Nike_Force_1_Mid_EasyOn_images\\Nike Force 1 Mid EasyOn_other_4.png",
+                        "./Nike_Force_1_Mid_EasyOn_images\\Nike Force 1 Mid EasyOn_other_5.png",
+                        "./Nike_Force_1_Mid_EasyOn_images\\Nike Force 1 Mid EasyOn_other_6.png",
+                        "./Nike_Force_1_Mid_EasyOn_images\\Nike Force 1 Mid EasyOn_other_7.png"
+                    ]
+                },
+                "tags": [
+                    "New"
+                ],
+                "featured": true
+            },
+            {
+                "id": "shoe009",
+                "name": "Nike Force 1 LV8 3 EasyOn",
+                "size": [
+                    "8C",
+                    "9C",
+                    "10C",
+                    "11C",
+                    "12C",
+                    "13C",
+                    "1Y",
+                    "2Y",
+                    "2.5Y",
+                    "3Y"
+                ],
+                "color": [
+                    "Coconut Milk/Bicoastal/Gum Dark Brown/Vintage Green"
+                ],
+                "type": "Little Kids' Shoes",
+                "price": 85.0,
+                "discountPrice": null,
+                "brand": "Nike",
+                "images": {
+                    "main": "./Nike_Force_1_LV8_3_EasyOn_images\\Nike Force 1 LV8 3 EasyOn_main.png",
+                    "others": [
+                        "./Nike_Force_1_LV8_3_EasyOn_images\\Nike Force 1 LV8 3 EasyOn_other_1.png",
+                        "./Nike_Force_1_LV8_3_EasyOn_images\\Nike Force 1 LV8 3 EasyOn_other_2.png",
+                        "./Nike_Force_1_LV8_3_EasyOn_images\\Nike Force 1 LV8 3 EasyOn_other_3.png",
+                        "./Nike_Force_1_LV8_3_EasyOn_images\\Nike Force 1 LV8 3 EasyOn_other_4.png",
+                        "./Nike_Force_1_LV8_3_EasyOn_images\\Nike Force 1 LV8 3 EasyOn_other_5.png",
+                        "./Nike_Force_1_LV8_3_EasyOn_images\\Nike Force 1 LV8 3 EasyOn_other_6.png",
+                        "./Nike_Force_1_LV8_3_EasyOn_images\\Nike Force 1 LV8 3 EasyOn_other_7.png",
+                        "./Nike_Force_1_LV8_3_EasyOn_images\\Nike Force 1 LV8 3 EasyOn_other_8.png"
+                    ]
+                },
+                "tags": [
+                    "New"
+                ],
+                "featured": true
+            },
+            {
+                "id": "shoe010",
+                "name": "Nike Sunray Protect 2",
+                "size": [
+                    "11C",
+                    "12C",
+                    "13C",
+                    "1Y",
+                    "2Y",
+                    "3Y"
+                ],
+                "color": [
+                    "Black/White",
+                    "Signal Blue/Blue Void/Black/White"
+                ],
+                "type": "Little Kids' Sandals",
+                "price": 38.0,
+                "discountPrice": 32.97,
+                "brand": "Nike",
+                "images": {
+                    "main": "./Nike_Sunray_Protect_2_images\\Nike Sunray Protect 2_main.png",
+                    "others": [
+                        "./Nike_Sunray_Protect_2_images\\Nike Sunray Protect 2_other_1.png",
+                        "./Nike_Sunray_Protect_2_images\\Nike Sunray Protect 2_other_2.png",
+                        "./Nike_Sunray_Protect_2_images\\Nike Sunray Protect 2_other_3.png",
+                        "./Nike_Sunray_Protect_2_images\\Nike Sunray Protect 2_other_4.png",
+                        "./Nike_Sunray_Protect_2_images\\Nike Sunray Protect 2_other_5.png",
+                        "./Nike_Sunray_Protect_2_images\\Nike Sunray Protect 2_other_6.png",
+                        "./Nike_Sunray_Protect_2_images\\Nike Sunray Protect 2_other_7.png",
+                        "./Nike_Sunray_Protect_2_images\\Nike Sunray Protect 2_other_8.png"
+                    ]
+                },
+                "tags": [
+                    "New"
+                ],
+                "featured": true
+            },
+            {
+                "id": "shoe011",
+                "name": "Nike Cosmic Runner",
+                "size": [
+                    "3.5Y",
+                    "4Y",
+                    "4.5Y",
+                    "5Y",
+                    "5.5Y",
+                    "6Y",
+                    "6.5Y",
+                    "7Y"
+                ],
+                "color": [
+                    "Black/Anthracite/White",
+                    "Smokey Blue/Thunder Blue/White/University Gold",
+                    "Black/Volt/Wolf Grey",
+                    "Dark Raisin/Hydrangeas/White/Hot Fuchsia",
+                    "University Red/Black/White",
+                    "Laser Fuchsia/Black/White"
+                ],
+                "type": "Big Kids' Road Running Shoes",
+                "price": 55.0,
+                "discountPrice": null,
+                "brand": "Nike",
+                "images": {
+                    "main": "./Nike_Cosmic_Runner_images\\Nike Cosmic Runner_main.png",
+                    "others": [
+                        "./Nike_Cosmic_Runner_images\\Nike Cosmic Runner_other_1.png",
+                        "./Nike_Cosmic_Runner_images\\Nike Cosmic Runner_other_2.png",
+                        "./Nike_Cosmic_Runner_images\\Nike Cosmic Runner_other_3.png",
+                        "./Nike_Cosmic_Runner_images\\Nike Cosmic Runner_other_4.png",
+                        "./Nike_Cosmic_Runner_images\\Nike Cosmic Runner_other_5.png",
+                        "./Nike_Cosmic_Runner_images\\Nike Cosmic Runner_other_6.png",
+                        "./Nike_Cosmic_Runner_images\\Nike Cosmic Runner_other_7.png"
+                    ]
+                },
+                "tags": [
+                    "New"
+                ],
+                "featured": true
+            },
+            {
+                "id": "shoe012",
+                "name": "Nike Pegasus 41",
+                "size": [
+                    "1Y",
+                    "1.5Y",
+                    "2Y",
+                    "2.5Y",
+                    "3Y",
+                    "3.5Y",
+                    "4Y",
+                    "4.5Y",
+                    "5Y",
+                    "5.5Y",
+                    "6Y",
+                    "6.5Y",
+                    "7Y"
+                ],
+                "color": [
+                    "Summit White/Bright Crimson/Glacier Blue/Chrome",
+                    "Black/Anthracite/Anthracite/White",
+                    "Aquamarine/Black/Green Strike/Football Grey",
+                    "White/Barely Volt/Vintage Green/Black",
+                    "White/Dusty Cactus/Glacier Blue/Black",
+                    "White/Sail/Platinum Tint/Racer Blue",
+                    "Football Grey/Total Orange/Dark Obsidian",
+                    "White/Black/Beyond Pink/Hyper Violet",
+                    "Photon Dust/Ashen Slate/Black/Metallic Silver",
+                    "Light Wild Mango/Cosmic Clay/Black/Royal Pulse",
+                    "Royal Pulse/Astronomy Blue/Laser Orange/Black"
+                ],
+                "type": "Big Kids' Road Running Shoes",
+                "price": 105.0,
+                "discountPrice": null,
+                "brand": "Nike",
+                "images": {
+                    "main": "./Nike_Pegasus_41_images\\Nike Pegasus 41_main.png",
+                    "others": [
+                        "./Nike_Pegasus_41_images\\Nike Pegasus 41_other_1.png",
+                        "./Nike_Pegasus_41_images\\Nike Pegasus 41_other_2.png",
+                        "./Nike_Pegasus_41_images\\Nike Pegasus 41_other_3.png",
+                        "./Nike_Pegasus_41_images\\Nike Pegasus 41_other_4.png",
+                        "./Nike_Pegasus_41_images\\Nike Pegasus 41_other_5.png",
+                        "./Nike_Pegasus_41_images\\Nike Pegasus 41_other_6.png",
+                        "./Nike_Pegasus_41_images\\Nike Pegasus 41_other_7.png",
+                        "./Nike_Pegasus_41_images\\Nike Pegasus 41_other_8.png",
+                        "./Nike_Pegasus_41_images\\Nike Pegasus 41_other_9.png",
+                        "./Nike_Pegasus_41_images\\Nike Pegasus 41_other_10.png",
+                        "./Nike_Pegasus_41_images\\Nike Pegasus 41_other_11.png"
+                    ]
+                },
+                "tags": [
+                    "New"
+                ],
+                "featured": true
+            },
+            {
+                "id": "shoe013",
+                "name": "Nike Flex Runner 3",
+                "size": [
+                    "8C",
+                    "9C",
+                    "10C",
+                    "10.5C",
+                    "11C",
+                    "11.5C",
+                    "12C",
+                    "13C"
+                ],
+                "color": [
+                    "Burgundy Crush/Playful Pink/White",
+                    "White/Total Orange/Team Orange/Astronomy Blue",
+                    "Black/White",
+                    "White/White/Pure Platinum",
+                    "University Red/Black",
+                    "Glacier Blue/University Blue/Chlorophyll/Hyper Violet",
+                    "Platinum Violet/Violet Ore/White/Playful Pink",
+                    "Photo Blue/Vapor Green",
+                    "Football Grey/Hot Fuchsia/White/Thunder Blue",
+                    "Pure Platinum/Barely Volt/Black",
+                    "Pink Foam/White",
+                    "Black/White/Metallic Gold",
+                    "Wolf Grey/White",
+                    "Black/Black/Anthracite",
+                    "Bicoastal/Vintage Green/White",
+                    "Midnight Navy/White",
+                    "Laser Fuchsia/Black"
+                ],
+                "type": "Little Kids' Shoes",
+                "price": 50.0,
+                "discountPrice": 42.97,
+                "brand": "Nike",
+                "images": {
+                    "main": "./Nike_Flex_Runner_3_images\\Nike Flex Runner 3_main.png",
+                    "others": [
+                        "./Nike_Flex_Runner_3_images\\Nike Flex Runner 3_other_1.png",
+                        "./Nike_Flex_Runner_3_images\\Nike Flex Runner 3_other_2.png",
+                        "./Nike_Flex_Runner_3_images\\Nike Flex Runner 3_other_3.png",
+                        "./Nike_Flex_Runner_3_images\\Nike Flex Runner 3_other_4.png",
+                        "./Nike_Flex_Runner_3_images\\Nike Flex Runner 3_other_5.png",
+                        "./Nike_Flex_Runner_3_images\\Nike Flex Runner 3_other_6.png",
+                        "./Nike_Flex_Runner_3_images\\Nike Flex Runner 3_other_7.png"
+                    ]
+                },
+                "tags": [
+                    "New"
+                ],
+                "featured": true
+            },
+            {
+                "id": "shoe014",
+                "name": "Nike Burrow",
+                "size": [
+                    "5",
+                    "6",
+                    "7",
+                    "8",
+                    "9",
+                    "10",
+                    "11",
+                    "12"
+                ],
+                "color": [
+                    "Black/White",
+                    "Light Bone/Sail/Light Iron Ore/Coconut Milk"
+                ],
+                "type": "Women's Slippers",
+                "price": 60.0,
+                "discountPrice": null,
+                "brand": "Nike",
+                "images": {
+                    "main": "./Nike_Burrow_images\\Nike Burrow_main.png",
+                    "others": [
+                        "./Nike_Burrow_images\\Nike Burrow_other_1.png",
+                        "./Nike_Burrow_images\\Nike Burrow_other_2.png",
+                        "./Nike_Burrow_images\\Nike Burrow_other_3.png",
+                        "./Nike_Burrow_images\\Nike Burrow_other_4.png",
+                        "./Nike_Burrow_images\\Nike Burrow_other_5.png"
+                    ]
+                },
+                "tags": [
+                    "New"
+                ],
+                "featured": true
+            },
+            {
+                "id": "shoe015",
+                "name": "Nike Calm",
+                "size": [
+                    "W 6 / M 5",
+                    "W 7 / M 6"
+                ],
+                "color": [
+                    "Black/Black/Black",
+                    "Hyper Pink/Hyper Pink/Metallic Silver"
+                ],
+                "type": "Women's Sandals",
+                "price": 80.0,
+                "discountPrice": 68.97,
+                "brand": "Nike",
+                "images": {
+                    "main": "./Nike_Calm_images\\Nike Calm_main.png",
+                    "others": [
+                        "./Nike_Calm_images\\Nike Calm_other_1.png",
+                        "./Nike_Calm_images\\Nike Calm_other_2.png",
+                        "./Nike_Calm_images\\Nike Calm_other_3.png",
+                        "./Nike_Calm_images\\Nike Calm_other_4.png",
+                        "./Nike_Calm_images\\Nike Calm_other_5.png",
+                        "./Nike_Calm_images\\Nike Calm_other_6.png",
+                        "./Nike_Calm_images\\Nike Calm_other_7.png",
+                        "./Nike_Calm_images\\Nike Calm_other_8.png",
+                        "./Nike_Calm_images\\Nike Calm_other_9.png"
+                    ]
+                },
+                "tags": [
+                    "New"
+                ],
+                "featured": true
+            }
+        ]
+    },
+    {
+        "name": "Sports",
+        "products": [
+            {
+                "id": "sport001",
+                "name": "Nike College",
+                "specifications": {
+                    "material": "100% vulcanized rubber",
+                    "size": [
+                        "1 size"
+                    ]
+                },
+                "color": [
+                    "Team Crimson",
+                    "Apple Green/Yellow",
+                    "University Red"
+                ],
+                "type": "Mini Football",
+                "price": 15.0,
+                "discountPrice": null,
+                "brand": "Nike",
+                "images": {
+                    "main": "./Nike_College_images\\Nike College_main.png",
+                    "others": []
+                },
+                "tags": [
+                    "New"
+                ],
+                "featured": true
+            },
+            {
+                "id": "sport002",
+                "name": "Penn State",
+                "specifications": {
+                    "material": "Volcanized Rubber",
+                    "size": [
+                        "1 size"
+                    ]
+                },
+                "color": [
+                    "Crimson",
+                    "Navy"
+                ],
+                "type": "Nike College Mini Football",
+                "price": 18.0,
+                "discountPrice": null,
+                "brand": "Nike",
+                "images": {
+                    "main": "./Penn_State_images\\Penn State_main.png",
+                    "others": [
+                        "./Penn_State_images\\Penn State_other_1.png"
+                    ]
+                },
+                "tags": [
+                    "New"
+                ],
+                "featured": true
+            },
+            {
+                "id": "sport003",
+                "name": "Nike College",
+                "specifications": {
+                    "material": "100% vulcanized rubber",
+                    "size": [
+                        "1 size"
+                    ]
+                },
+                "color": [
+                    "Orange"
+                ],
+                "type": "Mini Football",
+                "price": 15.0,
+                "discountPrice": null,
+                "brand": "Nike",
+                "images": {
+                    "main": "./Nike_College_images\\Nike College_main.png",
+                    "others": []
+                },
+                "tags": [
+                    "New"
+                ],
+                "featured": true
+            },
+            {
+                "id": "sport004",
+                "name": "Nike Swim",
+                "specifications": {
+                    "material": "Lens and buckle: 100% polycarbonate. Gasket: 100% TPR. Strap: 100% silicone",
+                    "size": [
+                        "Designed to fit a wide range of face shapes and sizes"
+                    ]
+                },
+                "color": [
+                    "Volt"
+                ],
+                "type": "Universal Fit Mirrored Goggle",
+                "price": 32.0,
+                "discountPrice": null,
+                "brand": "Nike",
+                "images": {
+                    "main": "./Nike_Swim_images\\Nike Swim_main.png",
+                    "others": []
+                },
+                "tags": [
+                    "New"
+                ],
+                "featured": true
+            },
+            {
+                "id": "sport005",
+                "name": "Nike Locker",
+                "specifications": {
+                    "material": "95% thermoplastics urethanes, 5% polyethylene terephthalate",
+                    "size": "3L Capacity"
+                },
+                "color": [
+                    "Clear/Clear"
+                ],
+                "type": "Iridescent Swim Bag",
+                "price": 48.0,
+                "discountPrice": null,
+                "brand": "Nike",
+                "images": {
+                    "main": "./Nike_Locker_images\\Nike Locker_main.png",
+                    "others": [
+                        "./Nike_Locker_images\\Nike Locker_other_1.png",
+                        "./Nike_Locker_images\\Nike Locker_other_2.png",
+                        "./Nike_Locker_images\\Nike Locker_other_3.png"
+                    ]
+                },
+                "tags": [
+                    "New"
+                ],
+                "featured": true
+            },
+            {
+                "id": "sport006",
+                "name": "Jordan Jet 7.0",
+                "specifications": {
+                    "material": "Palm: 75% polyester/20% silicone/5% spandex Back: 46% nylon, 19% silicone, 16% polyester, 11% PU leather, 8% spandex Other: 63% polyester, 14% PU leather, 12% spandex, 11% nylon",
+                    "size": [
+                        "S",
+                        "M",
+                        "L",
+                        "XL",
+                        "2XL"
+                    ]
+                },
+                "color": [
+                    "Red",
+                    "Blue",
+                    "White/Black/Multi-Color",
+                    "Black",
+                    "White"
+                ],
+                "type": "Football Gloves (1 Pair)",
+                "price": 60.0,
+                "discountPrice": 46.97,
+                "brand": "Nike",
+                "images": {
+                    "main": "./Jordan_Jet_7.0_images\\Jordan Jet 7.0_main.png",
+                    "others": [
+                        "./Jordan_Jet_7.0_images\\Jordan Jet 7.0_other_1.png"
+                    ]
+                },
+                "tags": [
+                    "New"
+                ],
+                "featured": true
+            },
+            {
+                "id": "sport007",
+                "name": "Nike Diamond Elite",
+                "specifications": {
+                    "material": "36% polyethylene/25% ethylene vinyl acetate/15% polyurethane/8% polyester/8% metal/5% nylon/3% rubber",
+                    "size": [
+                        "15",
+                        "17"
+                    ]
+                },
+                "color": [
+                    "Black"
+                ],
+                "type": "Baseball Leg Guards",
+                "price": 300.0,
+                "discountPrice": null,
+                "brand": "Nike",
+                "images": {
+                    "main": "./Nike_Diamond_Elite_images\\Nike Diamond Elite_main.png",
+                    "others": []
+                },
+                "tags": [
+                    "New"
+                ],
+                "featured": true
+            },
+            {
+                "id": "sport008",
+                "name": "Nike Air Sport 2",
+                "specifications": {
+                    "material": "100% polyester",
+                    "size": []
+                },
+                "color": [
+                    "Black/White",
+                    "Anthracite/Volt",
+                    "White/Iron Grey",
+                    "Navy",
+                    "Red",
+                    "University Red/Black"
+                ],
+                "type": "Golf Bag",
+                "price": 240.0,
+                "discountPrice": null,
+                "brand": "Nike",
+                "images": {
+                    "main": "./Nike_Air_Sport_2_images\\Nike Air Sport 2_main.png",
+                    "others": [
+                        "./Nike_Air_Sport_2_images\\Nike Air Sport 2_other_1.png",
+                        "./Nike_Air_Sport_2_images\\Nike Air Sport 2_other_2.png",
+                        "./Nike_Air_Sport_2_images\\Nike Air Sport 2_other_3.png",
+                        "./Nike_Air_Sport_2_images\\Nike Air Sport 2_other_4.png",
+                        "./Nike_Air_Sport_2_images\\Nike Air Sport 2_other_5.png",
+                        "./Nike_Air_Sport_2_images\\Nike Air Sport 2_other_6.png",
+                        "./Nike_Air_Sport_2_images\\Nike Air Sport 2_other_7.png",
+                        "./Nike_Air_Sport_2_images\\Nike Air Sport 2_other_8.png",
+                        "./Nike_Air_Sport_2_images\\Nike Air Sport 2_other_9.png"
+                    ]
+                },
+                "tags": [
+                    "New"
+                ],
+                "featured": true
+            },
+            {
+                "id": "sport009",
+                "name": "Nike Championship 12P",
+                "specifications": {
+                    "material": "71% rubber/15% nonwoven synthetic leather/9% ethylene vinyl acetate/5% polyester",
+                    "size": []
+                },
+                "color": [
+                    "Brown"
+                ],
+                "type": "Volleyball",
+                "price": 60.0,
+                "discountPrice": null,
+                "brand": "Nike",
+                "images": {
+                    "main": "./Nike_Championship_12P_images\\Nike Championship 12P_main.png",
+                    "others": [
+                        "./Nike_Championship_12P_images\\Nike Championship 12P_other_1.png"
+                    ]
+                },
+                "tags": [
+                    "New"
+                ],
+                "featured": true
+            },
+            {
+                "id": "sport010",
+                "name": "Premier League Club Elite",
+                "specifications": {
+                    "material": "40% polyurethane (PU)/40% rubber/15% polyester/5% cotton",
+                    "size": []
+                },
+                "color": [
+                    "White/Bold Berry/Volt/Black",
+                    "Yellow/Disco Purple/Fierce Pink/Bright Crimson"
+                ],
+                "type": "Nike Soccer Ball",
+                "price": 67.0,
+                "discountPrice": null,
+                "brand": "Nike",
+                "images": {
+                    "main": "./Premier_League_Club_Elite_images\\Premier League Club Elite_main.png",
+                    "others": [
+                        "./Premier_League_Club_Elite_images\\Premier League Club Elite_other_1.png"
+                    ]
+                },
+                "tags": [
+                    "New"
+                ],
+                "featured": true
+            },
+            {
+                "id": "sport011",
+                "name": "Nike Academy",
+                "specifications": {
+                    "material": "40% polyurethane (PU)/40% rubber/15% polyester/5% cotton",
+                    "size": [
+                        "3"
+                    ]
+                },
+                "color": [
+                    "White/Black/Volt",
+                    "White/Black/Total Orange",
+                    "White/Black/Light Blue Fury"
+                ],
+                "type": "Soccer Ball",
+                "price": 32.0,
+                "discountPrice": 24.97,
+                "brand": "Nike",
+                "images": {
+                    "main": "./Nike_Academy_images\\Nike Academy_main.png",
+                    "others": [
+                        "./Nike_Academy_images\\Nike Academy_other_1.png"
+                    ]
+                },
+                "tags": [
+                    "New"
+                ],
+                "featured": true
+            },
+            {
+                "id": "sport012",
+                "name": "Nike Academy Elite",
+                "specifications": {
+                    "material": "40% polyurethane (PU)/40% rubber/15% polyester/5% cotton",
+                    "size": [
+                        "3"
+                    ]
+                },
+                "color": [
+                    "Atmosphere Grey/Grey/Black"
+                ],
+                "type": "Soccer Ball",
+                "price": 32.0,
+                "discountPrice": 23.97,
+                "brand": "Nike",
+                "images": {
+                    "main": "./Nike_Academy_Elite_images\\Nike Academy Elite_main.png",
+                    "others": [
+                        "./Nike_Academy_Elite_images\\Nike Academy Elite_other_1.png"
+                    ]
+                },
+                "tags": [
+                    "New"
+                ],
+                "featured": true
+            },
+            {
+                "id": "sport013",
+                "name": "Nike Flight",
+                "specifications": {
+                    "material": "40% polyurethane (PU)/40% rubber/15% polyester/5% cotton",
+                    "size": []
+                },
+                "color": [
+                    "White/Black/Bright Crimson"
+                ],
+                "type": "Soccer Ball",
+                "price": 162.0,
+                "discountPrice": 115.97,
+                "brand": "Nike",
+                "images": {
+                    "main": "./Nike_Flight_images\\Nike Flight_main.png",
+                    "others": [
+                        "./Nike_Flight_images\\Nike Flight_other_1.png"
+                    ]
+                },
+                "tags": [
+                    "New"
+                ],
+                "featured": true
+            },
+            {
+                "id": "sport014",
+                "name": "Nike Mercurial Dream Speed Lite",
+                "specifications": {
+                    "material": "40% polyurethane (PU)/40% rubber/15% polyester/5% cotton",
+                    "size": [
+                        "S",
+                        "M",
+                        "L",
+                        "XL"
+                    ]
+                },
+                "color": [
+                    "White/Barely Green/Bright Mango/Metallic Gold Coin"
+                ],
+                "type": "Soccer Shin Guards",
+                "price": 30.0,
+                "discountPrice": null,
+                "brand": "Nike",
+                "images": {
+                    "main": "./Nike_Mercurial_Dream_Speed_Lite_images\\Nike Mercurial Dream Speed Lite_main.png",
+                    "others": []
+                },
+                "tags": [
+                    "New"
+                ],
+                "featured": true
+            },
+            {
+                "id": "sport015",
+                "name": "Premier League Academy",
+                "specifications": {
+                    "material": "40% polyurethane (PU)/40% rubber/15% polyester/5% cotton",
+                    "size": [
+                        "3"
+                    ]
+                },
+                "color": [
+                    "White/Racer Blue/White",
+                    "White/Fierce Purple/White",
+                    "White/Metallic Gold Star/Black"
+                ],
+                "type": "Soccer Ball",
+                "price": 37.0,
+                "discountPrice": 24.97,
+                "brand": "Nike",
+                "images": {
+                    "main": "./Premier_League_Academy_images\\Premier League Academy_main.png",
+                    "others": [
+                        "./Premier_League_Academy_images\\Premier League Academy_other_1.png"
+                    ]
+                },
+                "tags": [
+                    "New"
+                ],
+                "featured": true
+            },
+            {
+                "id": "sport016",
+                "name": "Nike Maestro",
+                "specifications": {
+                    "material": "40% polyurethane (PU)/40% rubber/15% polyester/5% cotton",
+                    "size": [
+                        "YOUTH",
+                        "PRO"
+                    ]
+                },
+                "color": [
+                    "Light Wild Mango/Multi-Color/Barely Volt"
+                ],
+                "type": "Futsal Ball",
+                "price": 27.0,
+                "discountPrice": null,
+                "brand": "Nike",
+                "images": {
+                    "main": "./Nike_Maestro_images\\Nike Maestro_main.png",
+                    "others": [
+                        "./Nike_Maestro_images\\Nike Maestro_other_1.png"
+                    ]
+                },
+                "tags": [
+                    "New"
+                ],
+                "featured": true
+            },
+            {
+                "id": "sport017",
+                "name": "Club Am\u00e9rica",
+                "specifications": {
+                    "material": "40% polyurethane (PU)/40% rubber/15% polyester/5% cotton",
+                    "size": []
+                },
+                "color": [
+                    "Club Am\u00e9rica Nike Soccer Scarf - Multi-Color",
+                    "Tottenham Hotspur Nike Soccer Scarf - Multi-Color",
+                    "Chelsea FC Nike Soccer Scarf - Multi-Color",
+                    "Brazil Nike Soccer Scarf - Multi-Color",
+                    "Liverpool FC Nike Soccer Scarf - Multi-Color",
+                    "Canada Nike Soccer Scarf - Multi-Color",
+                    "Paris Saint-Germain Nike Soccer Scarf - Multi-Color",
+                    "USMNT Nike Soccer Scarf - Multi-Color",
+                    "USWNT Nike Soccer Scarf - Multi-Color",
+                    "FFF Nike Soccer Scarf - Multi-Color",
+                    "England Nike Soccer Scarf - Multi-Color"
+                ],
+                "type": "Nike Soccer Scarf",
+                "price": 43.0,
+                "discountPrice": null,
+                "brand": "Nike",
+                "images": {
+                    "main": "./Club_Am\u00e9rica_images\\Club Am\u00e9rica_main.png",
+                    "others": [
+                        "./Club_Am\u00e9rica_images\\Club Am\u00e9rica_other_1.png"
+                    ]
+                },
+                "tags": [
+                    "New"
+                ],
+                "featured": true
+            }
+        ]
+    }
+]
