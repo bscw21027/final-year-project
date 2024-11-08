@@ -2,6 +2,7 @@
 import React from 'react';
 import ProductCard from "@/components/Popular/ui/ProductCard";
 import { Carousel, CarouselContent, CarouselItem, CarouselButton } from "@/components/ui/carousel";
+import { useFavoritesStore } from "@/store/favorites";
 import Title from "../ui/Title";
 
 export default function NewArrivals() {
@@ -25,38 +26,31 @@ export default function NewArrivals() {
         { image: '/categories/shoes/d.png', price: '$130.00', discountedPrice: '$125.00', name: 'Jumpman MVP', company: 'Adidas' },
     ];
 
-    const [favorites, setFavorites] = React.useState<{ [key: string]: boolean }>({});
-
-    const toggleFavorite = (key: string) => {
-        setFavorites(prev => ({
-            ...prev,
-            [key]: !prev[key],
-        }));
-    };
+    const { favorites, toggleFavorite } = useFavoritesStore();
 
     return (
         <div className="mb-8 mt-12">
-            <div className="my-4"><Title title={'New Arrivals'} /></div>
-            <Carousel className="relative">
-                <CarouselContent className="flex">
-                    {products.map((product, index) => {
-                        const key = `product-${index}`;
-                        return (
-                            <CarouselItem key={key} className="flex-[0_0_25%]">
-                                <ProductCard
-                                    product={product}
-                                    isFavorite={!!favorites[key]}
-                                    toggleFavorite={() => toggleFavorite(key)}
-                                />
-                            </CarouselItem>
-                        );
-                    })}
-                </CarouselContent>
-                <div className="flex justify-end items-center mt-4 space-x-2">
-                    <CarouselButton direction="prev" />
-                    <CarouselButton direction="next" />
-                </div>
-            </Carousel>
-        </div>
+        <div className="my-4"><Title title={'New Arrivals'} /></div>
+        <Carousel className="relative">
+            <CarouselContent className="flex">
+                {products.map((product, index) => {
+                    const key = `product-${index}`;
+                    return (
+                        <CarouselItem key={key} className="flex-[0_0_25%]">
+                            <ProductCard
+                                product={product}
+                                isFavorite={!!favorites[key]}
+                                toggleFavorite={() => toggleFavorite(key)}
+                            />
+                        </CarouselItem>
+                    );
+                })}
+            </CarouselContent>
+            <div className="flex justify-end items-center mt-4 space-x-2">
+                <CarouselButton direction="prev" />
+                <CarouselButton direction="next" />
+            </div>
+        </Carousel>
+    </div>
     );
 }

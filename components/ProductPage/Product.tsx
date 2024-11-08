@@ -1,12 +1,13 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import Image from 'next/image';
 import { usePathname, useSearchParams, useRouter } from 'next/navigation';
 import ImageGallery from './ui/ImageGallery';
 import ColorSelector from './ui/ColorSelector';
 import SizeSelector from './ui/SizeSelector';
 import AddToCartButton from './ui/AddToCartButton';
+import { useProductStore } from '@/store/productStore';
 import HeartButton from './ui/HeartButton';
 import Ratings from './ui/Ratings';
 import Tabs from './ui/Tabs';
@@ -36,15 +37,26 @@ const productData = {
 };
 
 export default function Product() {
-    const [selectedImage, setSelectedImage] = useState(productData.images[0]);
-    const [selectedSize, setSelectedSize] = useState<string | null>(null);
-    const [selectedColor, setSelectedColor] = useState<string | null>(null);
-    const [isHeartRed, setIsHeartRed] = useState(false);
-    const [isAddedToCart, setIsAddedToCart] = useState(false);
+    const {
+        selectedImage,
+        selectedSize,
+        selectedColor,
+        isHeartRed,
+        isAddedToCart,
+        setSelectedImage,
+        setSelectedSize,
+        setSelectedColor,
+        toggleHeart,
+        setAddedToCart,
+    } = useProductStore();
 
     const pathname = usePathname();
     const searchParams = useSearchParams();
     const router = useRouter();
+
+    useEffect(() => {
+        setSelectedImage(productData.images[0]);
+    }, []);
 
     useEffect(() => {
         const color = searchParams.get('color');
@@ -76,13 +88,13 @@ export default function Product() {
     };
 
     const handleHeartClick = () => {
-        setIsHeartRed(!isHeartRed);
+        toggleHeart();
     };
 
     const handleAddToCartClick = () => {
-        setIsAddedToCart(true);
+        setAddedToCart(true);
         setTimeout(() => {
-            setIsAddedToCart(false);
+            setAddedToCart(false);
         }, 2000); // Reset after 2 seconds
     };
 

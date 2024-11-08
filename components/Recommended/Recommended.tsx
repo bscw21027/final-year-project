@@ -3,6 +3,7 @@ import React from 'react';
 import ProductCard from "@/components/Popular/ui/ProductCard";
 import { Carousel, CarouselContent, CarouselItem, CarouselButton } from "@/components/ui/carousel";
 import Title from "../ui/Title";
+import { useFavoritesStore } from '@/store/favorites';
 
 export default function Recommended() {
 
@@ -25,14 +26,7 @@ export default function Recommended() {
         { image: '/categories/clothes/c.png', price: '$70.00', discountedPrice: '$65.00', name: 'Knit Biker Polo', company: 'Mango' },
     ];
 
-    const [favorites, setFavorites] = React.useState<{ [key: string]: boolean }>({});
-
-    const toggleFavorite = (key: string) => {
-        setFavorites(prev => ({
-            ...prev,
-            [key]: !prev[key],
-        }));
-    };
+    const { favorites, toggleFavorite } = useFavoritesStore();
 
     return (
         <div className="mb-8">

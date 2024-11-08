@@ -1,5 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 import { Heart } from 'lucide-react';
 
 type Product = {
@@ -8,6 +9,7 @@ type Product = {
     discountedPrice?: string;
     name: string;
     company: string;
+    category: string;
 };
 
 type ProductCardProps = {
@@ -16,10 +18,20 @@ type ProductCardProps = {
     toggleFavorite: () => void;
 };
 
+const formatProductName = (name: string) => {
+    return name.toLowerCase().replace(/\s+/g, '-');
+};
+
 const ProductCard: React.FC<ProductCardProps> = ({ product, isFavorite, toggleFavorite }) => {
+    const router = useRouter();
+
+    const handleCardClick = () => {
+        router.push(`/${product.category}/${formatProductName(product.name)}`);
+    };
+
     return (
-        <div>
-            <div className="bg-[#EEEEEE] hover:bg-[#DDDDDD] hover:cursor-pointer rounded-lg relative w-full h-72 p-4 flex items-center justify-center">
+        <div onClick={handleCardClick} className="cursor-pointer">
+            <div className="bg-[#EEEEEE] hover:bg-[#DDDDDD] rounded-lg relative w-full h-72 p-4 flex items-center justify-center">
                 <div className="relative w-full h-full">
                     <Image
                         src={product.image}
@@ -30,7 +42,10 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, isFavorite, toggleFa
                     />
                     <div
                         className="absolute top-0 right-0 rounded-full p-2 bg-[#FAFAFA] cursor-pointer"
-                        onClick={toggleFavorite}
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            toggleFavorite();
+                        }}
                     >
                         <Heart
                             className={`h-5 w-5 ${isFavorite ? 'text-red-500' : 'text-primary hover:text-red-700'}`}

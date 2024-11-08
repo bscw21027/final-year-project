@@ -1,0 +1,345 @@
+[
+    {
+      "name": "Clothes",
+      "products": [
+        {
+          "id": "clth001",
+          "name": "Men's Casual Shirt",
+          "category": "Men",
+          "type": "Shirts",
+          "size": ["M", "L", "XL"],
+          "color": ["Blue", "Black"],
+          "price": 2000,
+          "discountPrice": 1500,
+          "brand": "BrandA",
+          "images": {
+            "main": "link_to_main_image_shirt_001",
+            "others": ["link_to_image_1", "link_to_image_2"]
+          },
+          "tags": ["New Arrivals", "Trending", "Popular"],
+          "featured": true
+        },
+        {
+          "id": "clth002",
+          "name": "Women's Maxi Dress",
+          "category": "Women",
+          "type": "Dresses",
+          "size": ["S", "M", "L"],
+          "color": ["Red", "Green"],
+          "price": 3500,
+          "discountPrice": 3000,
+          "brand": "BrandB",
+          "images": {
+            "main": "link_to_main_image_dress_002",
+            "others": ["link_to_image_1", "link_to_image_2"]
+          },
+          "tags": ["Trending"],
+          "featured": true
+        },
+        {
+          "id": "clth003",
+          "name": "Kids Denim Shorts",
+          "category": "Kids",
+          "type": "Shorts",
+          "size": ["XS", "S", "M"],
+          "color": ["Blue"],
+          "price": 1200,
+          "discountPrice": 1200,
+          "brand": "BrandC",
+          "images": {
+            "main": "link_to_main_image_shorts_003",
+            "others": ["link_to_image_1", "link_to_image_2"]
+          },
+          "tags": ["New Arrivals"],
+          "featured": false
+        },
+        {
+        }
+      ]
+    },
+    {
+      "name": "Shoes",
+      "products": [
+        {
+          "id": "shoe001",
+          "name": "Men's Running Shoes",
+          "size": [8, 9, 10],
+          "color": ["Black", "Red"],
+          "type": "Running Shoes",
+          "price": 4000,
+          "discountPrice": 5000,
+          "brand": "ShoeBrandA",
+          "images": {
+            "main": "link_to_main_image_shoe_001",
+            "others": ["link_to_image_1", "link_to_image_2"]
+          },
+          "tags": ["Trending"],
+          "featured": true
+        },
+        {
+          "id": "shoe002",
+          "name": "Women's Sneakers",
+          "size": [6, 7, 8],
+          "color": ["White", "Blue"],
+          "type": "Sneakers",
+          "price": 3000,
+          "discountPrice": null,
+          "brand": "ShoeBrandB",
+          "images": {
+            "main": "link_to_main_image_shoe_002",
+            "others": ["link_to_image_1", "link_to_image_2"]
+          },
+          "tags": ["Popular"],
+          "featured": false
+        },
+        {
+          "id": "shoe003",
+          "name": "Kids Sandals",
+          "size": [6, 7],
+          "color": ["Green", "Brown"],
+          "type": "Sandals",
+          "price": 1500,
+          "discountPrice": null,
+          "brand": "ShoeBrandC",
+          "images": {
+            "main": "link_to_main_image_sandal_003",
+            "others": ["link_to_image_1", "link_to_image_2"]
+          },
+          "tags": ["New Arrivals"],
+          "featured": true
+        }
+      ]
+    },
+    {
+      "name": "Electronics",
+      "products": [
+        {
+          "id": "elec001",
+          "name": "Smartphone Model X",
+          "specifications": {
+            "screenSize": "6.5 inches",
+            "battery": "4000mAh",
+            "camera": "48MP"
+          },
+          "price": 40000,
+          "discountPrice": null,
+          "brand": "BrandF",
+          "images": {
+            "main": "link_to_main_image_phone_001",
+            "others": ["link_to_image_1", "link_to_image_2"]
+          },
+          "tags": ["New Arrivals", "Trending"],
+          "featured": true
+        },
+        {
+          "id": "elec002",
+          "name": "Laptop Pro 15",
+          "specifications": {
+            "processor": "Intel i7",
+            "ram": "16GB",
+            "storage": "512GB SSD"
+          },
+          "price": 90000,
+          "discountPrice": null,
+          "brand": "BrandG",
+          "images": {
+            "main": "link_to_main_image_laptop_002",
+            "others": ["link_to_image_1", "link_to_image_2"]
+          },
+          "tags": ["Popular"],
+          "featured": false
+        },
+        {
+          "id": "elec003",
+          "name": "Wireless Earbuds",
+          "specifications": {
+            "batteryLife": "5 hours",
+            "waterResistance": "IPX4"
+          },
+          "price": 5000,
+          "discountPrice": null,
+          "brand": "BrandH",
+          "images": {
+            "main": "link_to_main_image_earbuds_003",
+            "others": ["link_to_image_1", "link_to_image_2"]
+          },
+          "tags": ["Trending"],
+          "featured": true
+        }
+      ]
+    },
+    {
+      "name": "Furniture",
+      "products": [
+        {
+          "id": "furn001",
+          "name": "Wooden Dining Table",
+          "dimensions": {
+            "length": "6ft",
+            "width": "3ft",
+            "height": "2.5ft"
+          },
+          "price": 25000,
+          "discountPrice": null,
+          "material": "Teak Wood",
+          "brand": "BrandK",
+          "images": {
+            "main": "link_to_main_image_table_001",
+            "others": ["link_to_image_1", "link_to_image_2"]
+          },
+          "tags": ["New Arrivals"],
+          "featured": true
+        },
+        {
+          "id": "furn002",
+          "name": "Leather Sofa Set",
+          "dimensions": {
+            "length": "8ft",
+            "depth": "3ft",
+            "height": "3ft"
+          },
+          "price": 55000,
+          "discountPrice": null,
+          "material": "Genuine Leather",
+          "brand": "BrandL",
+          "images": {
+            "main": "link_to_main_image_sofa_002",
+            "others": ["link_to_image_1", "link_to_image_2"]
+          },
+          "tags": ["Popular"],
+          "featured": true
+        },
+        {
+          "id": "furn003",
+          "name": "Office Chair",
+          "dimensions": {
+            "height": "Adjustable",
+            "width": "2ft"
+          },
+          "price": 7000,
+          "discountPrice": null,
+          "material": "Mesh Fabric",
+          "brand": "BrandM",
+          "images": {
+            "main": "link_to_main_image_chair_003",
+            "others": ["link_to_image_1", "link_to_image_2"]
+          },
+          "tags": ["Trending"],
+          "featured": false
+        }
+      ]
+    },
+    {
+      "name": "Sports",
+      "products": [
+        {
+          "id": "sport001",
+          "name": "Football",
+          "specifications": {
+            "material": "Synthetic Leather",
+            "size": "Standard"
+          },
+          "price": 1200,
+          "discountPrice": null,
+          "brand": "BrandP",
+          "images": {
+            "main": "link_to_main_image_football_001",
+            "others": ["link_to_image_1", "link_to_image_2"]
+          },
+          "tags": ["New Arrivals", "Popular"],
+          "featured": true
+        },
+        {
+          "id": "sport002",
+          "name": "Cricket Bat",
+          "specifications": {
+            "material": "English Willow",
+            "weight": "1.2 kg"
+          },
+          "price": 3000,
+          "discountPrice": null,
+          "brand": "BrandQ",
+          "images": {
+            "main": "link_to_main_image_bat_002",
+            "others": ["link_to_image_1", "link_to_image_2"]
+          },
+          "tags": ["Trending"],
+          "featured": true
+        },
+        {
+          "id": "sport003",
+          "name": "Tennis Racket",
+          "specifications": {
+            "frameMaterial": "Carbon Fiber",
+            "weight": "300g"
+          },
+          "price": 3500,
+          "discountPrice": null,
+          "brand": "BrandR",
+          "images": {
+            "main": "link_to_main_image_racket_003",
+            "others": ["link_to_image_1", "link_to_image_2"]
+          },
+          "tags": ["Popular"],
+          "featured": false
+        }
+      ]
+    },
+    {
+      "name": "Beauty",
+      "products": [
+        {
+          "id": "beauty001",
+          "name": "Face Cream",
+          "specifications": {
+            "skinType": "All",
+            "spf": "30"
+          },
+          "price": 800,
+          "discountPrice": null,
+          "brand": "BeautyBrandA",
+          "images": {
+            "main": "link_to_main_image_facecream_001",
+            "others": ["link_to_image_1", "link_to_image_2"]
+          },
+          "tags": ["Trending"],
+          "featured": true
+        },
+        {
+          "id": "beauty002",
+          "name": "Lipstick Set",
+          "specifications": {
+            "shades": ["Red", "Pink", "Nude"],
+            "finish": "Matte"
+          },
+          "price": 1500,
+          "discountPrice": null,
+          "brand": "BeautyBrandB",
+          "images": {
+            "main": "link_to_main_image_lipstick_002",
+            "others": ["link_to_image_1", "link_to_image_2"]
+          },
+          "tags": ["Popular"],
+          "featured": false
+        },
+        {
+          "id": "beauty003",
+          "name": "Hair Serum",
+          "specifications": {
+            "hairType": "Dry",
+            "volume": "100ml"
+          },
+          "price": 1200,
+          "discountPrice": null,
+          "brand": "BeautyBrandC",
+          "images": {
+            "main": "link_to_main_image_serum_003",
+            "others": ["link_to_image_1", "link_to_image_2"]
+          },
+          "tags": ["Trending"],
+          "featured": true
+        }
+      ]
+    }
+  ]
+  

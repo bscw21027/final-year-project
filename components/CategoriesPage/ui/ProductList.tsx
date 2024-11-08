@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
+import Link from 'next/link';
 import ProductCard from './ProductCard';
 import {
     Pagination,
@@ -118,16 +119,21 @@ const ProductList: React.FC<ProductListProps> = ({ category, sortBy }) => {
         window.history.pushState({}, '', `${pathname}?${params.toString()}`);
     };
 
+    const formatProductName = (name: string) => {
+        return name.toLowerCase().replace(/\s+/g, '-');
+    };
+
     return (
         <div className="w-full">
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
                 {currentProducts.map(product => (
-                    <ProductCard
-                        key={product.id}
-                        product={product}
-                        isFavorite={!!favorites[product.id]}
-                        toggleFavorite={() => toggleFavorite(product.id)}
-                    />
+                    <Link key={product.id} href={`/${product.category}/${formatProductName(product.name)}`}>
+                        <ProductCard
+                            product={product}
+                            isFavorite={!!favorites[product.id]}
+                            toggleFavorite={() => toggleFavorite(product.id)}
+                        />
+                    </Link>
                 ))}
             </div>
             <Pagination className="mt-10">

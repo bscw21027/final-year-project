@@ -1,15 +1,15 @@
 'use client';
 
-import { useState } from 'react';
 import Header from '../ui/Title';
 import Tabs from './ui/Tabs';
 import ProductGrid from './ui/ProductGrid';
 import Footer from './ui/Footer';
+import { usePopularStore } from '@/store/popularStore';
 
 export default function Popular() {
     const tabs = ['Clothes', 'Shoes', 'Electronics', 'Sports', 'Beauty', 'Furniture'];
-    const [activeTab, setActiveTab] = useState(tabs[0]);
-    const [favorites, setFavorites] = useState<{ [key: string]: boolean }>({});
+
+    const { activeTab, favorites, setActiveTab, toggleFavorite } = usePopularStore();
 
     type Product = {
         image: string;
@@ -60,13 +60,6 @@ export default function Popular() {
             { image: '/images/furniture3.jpg', price: '$350.00', name: 'Table', company: 'Brand BB' },
             { image: '/images/furniture4.jpg', price: '$450.00', discountedPrice: '$430.00', name: 'Bed', company: 'Brand CC' },
         ],
-    };
-
-    const toggleFavorite = (index: string) => {
-        setFavorites((prev) => ({
-            ...prev,
-            [index]: !prev[index],
-        }));
     };
 
     return (
