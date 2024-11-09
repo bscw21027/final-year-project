@@ -111,7 +111,7 @@ export default function Product() {
                     onThumbnailClick={handleThumbnailClick}
                     onMouseEnter={handleMouseEnter}
                 />
-                <div className="ps-20">
+                <div className="ps-20 w-full">
                     <div>
                         <div className="flex flex-col items-start">
                             <Image className='mb-4' src={productData.specifications.Logo} alt="Brand Logo" width={70} height={60} />

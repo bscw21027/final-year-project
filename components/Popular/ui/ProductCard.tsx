@@ -8,6 +8,7 @@ type Product = {
     discountedPrice?: string;
     name: string;
     company: string;
+    category: string;
 };
 
 type ProductCardProps = {
@@ -30,7 +31,10 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, isFavorite, toggleFa
                     />
                     <div
                         className="absolute top-0 right-0 rounded-full p-2 bg-[#FAFAFA] cursor-pointer"
-                        onClick={toggleFavorite}
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            toggleFavorite();
+                        }}
                     >
                         <Heart
                             className={` ${isFavorite ? 'text-red-500' : 'text-primary hover:text-red-700'}`}

@@ -16,6 +16,13 @@ export default function CategoriesBreadcrumbs() {
     const pathname = usePathname();
     const pathSegments = pathname.split('/').filter(segment => segment);
 
+    const formatSegment = (segment: string) => {
+        return segment
+            .split('-')
+            .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+            .join(' ');
+    };
+
     const generateBreadcrumbs = (): React.ReactNode[] => {
         const breadcrumbs: React.ReactNode[] = [];
         let accumulatedPath = '';
@@ -34,9 +41,9 @@ export default function CategoriesBreadcrumbs() {
                 breadcrumbs.push(
                     <BreadcrumbItem key={index}>
                         {isLast ? (
-                            <BreadcrumbPage className='text-base'>{segment}</BreadcrumbPage>
+                            <BreadcrumbPage className='text-base'>{formatSegment(segment)}</BreadcrumbPage>
                         ) : (
-                            <BreadcrumbLink className='text-base' href={accumulatedPath}>{segment}</BreadcrumbLink>
+                            <BreadcrumbLink className='text-base' href={accumulatedPath}>{formatSegment(segment)}</BreadcrumbLink>
                         )}
                     </BreadcrumbItem>
                 );
