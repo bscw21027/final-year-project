@@ -19,11 +19,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${inter.className} bg-[#FAFAFA]`}>
-        <div className="px-14">
-          <Navbar />
+        <div>
           {children}
         </div>
-        <Footer />
       </body>
     </html>
   );
