@@ -1,7 +1,7 @@
 import { Webhook } from "svix";
 import { headers } from "next/headers";
 import { clerkClient, WebhookEvent } from "@clerk/nextjs/server";
-import { createUser } from "@/actions/user.actions";
+import { prisma } from "@/lib/prisma"; // Ensure correct import path
 import { NextResponse } from "next/server";
 
 export async function POST(req: Request) {
@@ -60,11 +60,12 @@ export async function POST(req: Request) {
 
     console.log("Creating user:", user);
 
-    const newUser = await createUser(user);
+    const newUser = await prisma.user.create({
+      data: user,
+    });
 
     if (newUser) {
-      const client = await clerkClient();
-      await client.users.updateUserMetadata(id, {
+      await clerkClient.users.updateUserMetadata(id, {
         publicMetadata: {
           userId: newUser.id,
         },
