@@ -1,19 +1,12 @@
 'use client';
 
-import { useState } from 'react';
+import RegisterForm from "@/components/auth/RegisterForm";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Eye, EyeOff } from 'lucide-react';
 import Image from "next/image";
 import Link from "next/link";
 
 export default function Register() {
-  const [showPassword, setShowPassword] = useState(false);
-
-  const togglePasswordVisibility = () => {
-    setShowPassword(!showPassword);
-  };
-
+ 
   return (
     <div className="min-h-screen w-full">
       <div className="grid h-screen max-w-[1400px] lg:grid-cols-2">
@@ -77,58 +70,7 @@ export default function Register() {
               <span className="mx-4 text-sm text-muted-foreground">or</span>
               <div className="flex-1 border-t"></div>
             </div>
-            <form className="mb-4 grid gap-6">
-              <div>
-                <label className="mb-2 block text-sm" htmlFor="username">
-                  Username
-                </label>
-                <Input
-                  id="username"
-                  type="text"
-                  placeholder="Enter your username"
-                  className="h-12 focus:ring-2 focus:ring-primary focus:border-primary"
-                />
-              </div>
-              <div>
-                <label className="mb-2 block text-sm" htmlFor="email">
-                  Email address
-                </label>
-                <Input
-                  id="email"
-                  type="email"
-                  placeholder="example@company.com"
-                  className="h-12 focus:ring-2 focus:ring-primary focus:border-primary"
-                />
-              </div>
-              {/* Password Field */}
-              <div>
-                <div className="mb-2 flex items-center justify-between">
-                  <label className="block text-sm" htmlFor="password">
-                    Password
-                  </label>
-                </div>
-                <div className="relative">
-                  <Input
-                    id="password"
-                    type={showPassword ? "text" : "password"}
-                    placeholder="min. 8 chars"
-                    className="h-12 focus:ring-2 focus:ring-primary focus:border-primary"
-                  />
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon"
-                    className="absolute right-0 top-0 h-12 w-12"
-                    onClick={togglePasswordVisibility}
-                  >
-                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                  </Button>
-                </div>
-              </div>
-              <Button type="submit" className="h-12 text-base">
-                Register
-              </Button>
-            </form>
+            <RegisterForm />
             <p className="text-sm text-muted-foreground">
               Already have an account?{" "}
               <Link href="/login" className="text-primary hover:underline">
@@ -139,59 +81,7 @@ export default function Register() {
         </div>
         <div className="relative hidden bg-gray-900 text-white lg:flex lg:flex-col">
           <div className="flex-1 px-12 py-10">
-            <div className="pb-4">
-              {/* <h2 className="mb-2 text-3xl text-white/90">
-              Supercharge Your Shopping Experience
-              </h2>
-              <p className="text-white/80 pb-8">
-              Get exclusive deals, manage orders, and track your purchases effortlessly.
-              </p> */}
-            </div>
-            {/* <Image
-              src="/main.png"
-              width={600}
-              height={400}
-              alt="Dashboard preview"
-              className="rounded-lg"
-            /> */}
           </div>
-          {/* <div className="flex items-center justify-between px-12 py-4">
-            <Image
-              src="/placeholder.svg?height=40&width=40"
-              width={40}
-              height={40}
-              alt="WeChat"
-              className="h-8"
-            />
-            <Image
-              src="/placeholder.svg?height=40&width=120"
-              width={120}
-              height={40}
-              alt="Booking.com"
-              className="h-8"
-            />
-            <Image
-              src="/placeholder.svg?height=40&width=120"
-              width={120}
-              height={40}
-              alt="Google"
-              className="h-8"
-            />
-            <Image
-              src="/placeholder.svg?height=40&width=120"
-              width={120}
-              height={40}
-              alt="Spotify"
-              className="h-8"
-            />
-            <Image
-              src="/placeholder.svg?height=40&width=80"
-              width={80}
-              height={40}
-              alt="Stripe"
-              className="h-8"
-            />
-          </div> */}
         </div>
       </div>
     </div>

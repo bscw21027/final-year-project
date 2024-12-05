@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import LoginForm from "@/components/auth/LoginForm";
 import { Eye, EyeOff} from 'lucide-react';
 import Image from "next/image";
 import Link from "next/link";
@@ -35,7 +36,7 @@ export default function Login() {
               </p>
             </div>
             <div className="mb-4 grid gap-4 sm:grid-cols-2">
-              <Button variant="outline" className="h-12">
+              {/* <Button variant="outline" className="h-12">
                 <svg
                   className="mr-2 h-4 w-4"
                   viewBox="0 0 24 24"
@@ -58,8 +59,8 @@ export default function Login() {
                   />
                 </svg>
                 Log in with Google
-              </Button>
-              <Button variant="outline" className="h-12">
+              </Button> */}
+              {/* <Button variant="outline" className="h-12">
                 <svg
                   className="mr-2 h-4 w-4"
                   fill="#1877F2"
@@ -68,59 +69,17 @@ export default function Login() {
                   <path d="M9.945 22v-8.834H7V9.485h2.945V6.54c0-3.043 1.926-4.54 4.64-4.54 1.3 0 2.418.097 2.744.14v3.18h-1.883c-1.476 0-1.82.703-1.82 1.732v2.433h3.68l-.736 3.68h-2.944L13.685 22"></path>
                 </svg>
                 Log in with Facebook
-              </Button>
+              </Button> */}
             </div>
             <div className="mb-4 flex items-center">
               <div className="flex-1 border-t"></div>
               <span className="mx-4 text-sm text-muted-foreground">or</span>
               <div className="flex-1 border-t"></div>
             </div>
-            <form className="mb-4 grid gap-6">
-              <div>
-                <label className="mb-2 block text-sm" htmlFor="email">
-                  Email address
-                </label>
-                <Input
-                  id="email"
-                  type="email"
-                  placeholder="example@company.com"
-                  className="h-12 focus:ring-2 focus:ring-primary focus:border-primary"
-                />
-              </div>
-              <div>
-                <div className="mb-2 flex items-center justify-between">
-                  <label className="block text-sm" htmlFor="password">
-                    Password
-                  </label>
-                  <Button variant="link" className="h-auto p-0">
-                    Forgot password?
-                  </Button>
-                </div>
-                <div className="relative">
-                  <Input
-                    id="password"
-                    type={showPassword ? "text" : "password"}
-                    placeholder="min. 8 chars"
-                    className="h-12 focus:ring-2 focus:ring-primary focus:border-primary"
-                  />
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon"
-                    className="absolute right-0 top-0 h-12 w-12"
-                    onClick={togglePasswordVisibility}
-                  >
-                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                  </Button>
-                </div>
-              </div>
-              <Button type="submit" className="h-12 text-base">
-                Login
-              </Button>
-            </form>
+            <LoginForm />
             <p className="text-sm text-muted-foreground">
-              Don't have an account?{" "}
-              <Link href="/register" className="text-primary hover:underline">
+              Don't have an account?
+              <Link href="/register" className="pl-1 text-primary hover:underline">
                 Sign up
               </Link>
             </p>
@@ -128,14 +87,6 @@ export default function Login() {
         </div>
         <div className="relative hidden bg-gray-900 text-white lg:flex lg:flex-col">
           <div className="flex-1 px-12 py-10">
-            <div className="pb-4">
-              {/* <h2 className="mb-2 text-3xl text-white/90">
-              Supercharge Your Shopping Experience
-              </h2>
-              <p className="text-white/80 pb-8">
-              Get exclusive deals, manage orders, and track your purchases effortlessly.
-              </p> */}
-            </div>
             {/* <Image
               src="/main.png"
               width={600}
@@ -144,43 +95,6 @@ export default function Login() {
               className="rounded-lg"
             /> */}
           </div>
-          {/* <div className="flex items-center justify-between px-12 py-4">
-            <Image
-              src="/placeholder.svg?height=40&width=40"
-              width={40}
-              height={40}
-              alt="WeChat"
-              className="h-8"
-            />
-            <Image
-              src="/placeholder.svg?height=40&width=120"
-              width={120}
-              height={40}
-              alt="Booking.com"
-              className="h-8"
-            />
-            <Image
-              src="/placeholder.svg?height=40&width=120"
-              width={120}
-              height={40}
-              alt="Google"
-              className="h-8"
-            />
-            <Image
-              src="/placeholder.svg?height=40&width=120"
-              width={120}
-              height={40}
-              alt="Spotify"
-              className="h-8"
-            />
-            <Image
-              src="/placeholder.svg?height=40&width=80"
-              width={80}
-              height={40}
-              alt="Stripe"
-              className="h-8"
-            />
-          </div> */}
         </div>
       </div>
     </div>
