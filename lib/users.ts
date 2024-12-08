@@ -3,10 +3,15 @@ import { User } from '@prisma/client'
 
 export async function createUser(data: User) {
   try {
-    const user = await prisma.user.create({ data })
-    return { user }
+    const user = await prisma.user.upsert({
+      where: { clerkUserId: data.clerkUserId },
+      update: data,
+      create: data,
+    });
+    return { user };
   } catch (error) {
-    return { error }
+    console.error("Error creating or updating user:", error);
+    return { error };
   }
 }
 
