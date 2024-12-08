@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Badge } from "@/components/ui/badge";
 import { MessageSquare, Bell, ShoppingCart, ChevronDown, LogOut, User, Settings, UserCircle, X } from 'lucide-react';
-import { UserButton } from '@clerk/nextjs';
+import { UserButton, useUser, SignInButton, SignUpButton } from '@clerk/nextjs';
 
 interface Message {
   id: number;
@@ -70,6 +70,7 @@ function generateRandomData<T extends 'message' | 'notification' | 'cart'>(type:
 }
 
 export default function Component() {
+  const { isSignedIn } = useUser();
   const [messages] = useState<Message[]>(generateRandomData('message', 3) as Message[]);
   const [notifications] = useState<Notification[]>(generateRandomData('notification', 5) as Notification[]);
   const [cartItems] = useState<CartItem[]>(generateRandomData('cart', 2) as CartItem[]);
@@ -195,7 +196,18 @@ export default function Component() {
         </DropdownMenu>
 
         {/* Profile Dropdown */}
-        <UserButton />
+        {isSignedIn ? (
+          <UserButton />
+        ) : (
+          <>
+            <SignUpButton mode="modal">
+              <Button className='bg-primary rounded-lg text-white'>Sign Up</Button>
+            </SignUpButton>
+            <SignInButton mode="modal">
+              <Button className='bg-primary rounded-lg text-white'>Sign In</Button>
+            </SignInButton>
+          </>
+        )}
       </div>
     </div>
   );

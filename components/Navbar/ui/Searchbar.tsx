@@ -17,7 +17,6 @@ export default function Searchbar() {
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault()
     console.log(`Searching for "${searchQuery}" in category: ${category}`)
-    // Implement your search logic here
   }
 
   return (
