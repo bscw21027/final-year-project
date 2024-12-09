@@ -3,24 +3,24 @@ import { User } from '@prisma/client'
 
 export async function createUser(data: User) {
   try {
-    // Check if the user already exists
+    // First, check if the user already exists based on clerkUserId
     const existingUser = await prisma.user.findUnique({
       where: { clerkUserId: data.clerkUserId },
     });
 
     if (existingUser) {
-      // If the user exists, update it
-      const user = await prisma.user.update({
+      // If user exists, update the user
+      const updatedUser = await prisma.user.update({
         where: { clerkUserId: data.clerkUserId },
         data,
       });
-      return { user };
+      return { user: updatedUser }; // Returning the updated user
     } else {
-      // If the user does not exist, create it
-      const user = await prisma.user.create({
+      // If user does not exist, create a new user
+      const newUser = await prisma.user.create({
         data,
       });
-      return { user };
+      return { user: newUser }; // Returning the newly created user
     }
   } catch (error) {
     console.error("Error creating or updating user:", error);
