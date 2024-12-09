@@ -80,13 +80,13 @@ export default function Component() {
 
   return (
     <div className="text-foreground">
-      <div className="max-w-7xl mx-auto flex items-center justify-end space-x-4">
+      <div className="max-w-7xl mx-auto flex items-center justify-center space-x-6">
         {/* Messages Dropdown */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="icon" className="relative" aria-label="Messages">
               <MessageSquare className="h-5 w-5" />
-              {messages.length > 0 && (
+              {isSignedIn && messages.length > 0 && (
                 <Badge
                   variant="destructive"
                   className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0"
@@ -96,22 +96,24 @@ export default function Component() {
               )}
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-80">
-            <DropdownMenuLabel>Messages</DropdownMenuLabel>
-            <DropdownMenuSeparator />
-            {messages.map((message) => (
-              <DropdownMenuItem key={message.id} className="flex items-center space-x-2">
-                <Avatar className="h-8 w-8">
-                  <AvatarFallback>{message.name.charAt(0)}</AvatarFallback>
-                </Avatar>
-                <div className="flex-1">
-                  <p className="text-sm font-medium">{message.name}</p>
-                  <p className="text-xs text-muted-foreground">{message.message}</p>
-                </div>
-                <span className="text-xs text-muted-foreground">{message.time}</span>
-              </DropdownMenuItem>
-            ))}
-          </DropdownMenuContent>
+          {isSignedIn && (
+            <DropdownMenuContent align="end" className="w-80">
+              <DropdownMenuLabel>Messages</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              {messages.map((message) => (
+                <DropdownMenuItem key={message.id} className="flex items-center space-x-2">
+                  <Avatar className="h-8 w-8">
+                    <AvatarFallback>{message.name.charAt(0)}</AvatarFallback>
+                  </Avatar>
+                  <div className="flex-1">
+                    <p className="text-sm font-medium">{message.name}</p>
+                    <p className="text-xs text-muted-foreground">{message.message}</p>
+                  </div>
+                  <span className="text-xs text-muted-foreground">{message.time}</span>
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          )}
         </DropdownMenu>
 
         {/* Notifications Dropdown */}
@@ -119,7 +121,7 @@ export default function Component() {
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="icon" className="relative" aria-label="Notifications">
               <Bell className="h-5 w-5" />
-              {notifications.length > 0 && (
+              {isSignedIn && notifications.length > 0 && (
                 <Badge
                   variant="destructive"
                   className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0"
@@ -129,23 +131,25 @@ export default function Component() {
               )}
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-80">
-            <DropdownMenuLabel>Notifications</DropdownMenuLabel>
-            <DropdownMenuSeparator />
-            {notifications.map((notification) => (
-              <DropdownMenuItem key={notification.id} className="flex items-center space-x-2">
-                <Avatar className="h-8 w-8">
-                  <AvatarFallback>{notification.name.charAt(0)}</AvatarFallback>
-                </Avatar>
-                <div className="flex-1">
-                  <p className="text-sm">
-                    <span className="font-medium">{notification.name}</span> {notification.action}
-                  </p>
-                  <p className="text-xs text-muted-foreground">{notification.time}</p>
-                </div>
-              </DropdownMenuItem>
-            ))}
-          </DropdownMenuContent>
+          {isSignedIn && (
+            <DropdownMenuContent align="end" className="w-80">
+              <DropdownMenuLabel>Notifications</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              {notifications.map((notification) => (
+                <DropdownMenuItem key={notification.id} className="flex items-center space-x-2">
+                  <Avatar className="h-8 w-8">
+                    <AvatarFallback>{notification.name.charAt(0)}</AvatarFallback>
+                  </Avatar>
+                  <div className="flex-1">
+                    <p className="text-sm">
+                      <span className="font-medium">{notification.name}</span> {notification.action}
+                    </p>
+                    <p className="text-xs text-muted-foreground">{notification.time}</p>
+                  </div>
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          )}
         </DropdownMenu>
 
         {/* Cart Dropdown */}
@@ -153,7 +157,7 @@ export default function Component() {
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="icon" className="relative" aria-label="Shopping Cart">
               <ShoppingCart className="h-5 w-5" />
-              {cartItems.length > 0 && (
+              {isSignedIn && cartItems.length > 0 && (
                 <Badge
                   variant="destructive"
                   className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0"
@@ -163,36 +167,38 @@ export default function Component() {
               )}
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-80">
-            <DropdownMenuLabel>Shopping Cart</DropdownMenuLabel>
-            <DropdownMenuSeparator />
-            {cartItems.map((item) => (
-              <DropdownMenuItem key={item.id} className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-medium">{item.product}</p>
-                  <p className="text-xs text-muted-foreground">Qty: {item.quantity}</p>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <p className="text-sm">${(parseFloat(item.price) * item.quantity).toFixed(2)}</p>
-                  <Button variant="ghost" size="icon" className="h-6 w-6" aria-label="Remove Item">
-                    <X className="h-4 w-4" />
-                  </Button>
+          {isSignedIn && (
+            <DropdownMenuContent align="end" className="w-80">
+              <DropdownMenuLabel>Shopping Cart</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              {cartItems.map((item) => (
+                <DropdownMenuItem key={item.id} className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm font-medium">{item.product}</p>
+                    <p className="text-xs text-muted-foreground">Qty: {item.quantity}</p>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <p className="text-sm">${(parseFloat(item.price) * item.quantity).toFixed(2)}</p>
+                    <Button variant="ghost" size="icon" className="h-6 w-6" aria-label="Remove Item">
+                      <X className="h-4 w-4" />
+                    </Button>
+                  </div>
+                </DropdownMenuItem>
+              ))}
+              <DropdownMenuSeparator />
+              <DropdownMenuItem>
+                <div className="flex w-full justify-between items-center">
+                  <p className="text-sm font-medium">Total</p>
+                  <p className="text-sm font-bold">${totalCartPrice}</p>
                 </div>
               </DropdownMenuItem>
-            ))}
-            <DropdownMenuSeparator />
-            <DropdownMenuItem>
-              <div className="flex w-full justify-between items-center">
-                <p className="text-sm font-medium">Total</p>
-                <p className="text-sm font-bold">${totalCartPrice}</p>
-              </div>
-            </DropdownMenuItem>
-            <DropdownMenuItem>
-              <Button className="w-full" size="sm">
-                Checkout
-              </Button>
-            </DropdownMenuItem>
-          </DropdownMenuContent>
+              <DropdownMenuItem>
+                <Button className="w-full" size="sm">
+                  Checkout
+                </Button>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          )}
         </DropdownMenu>
 
         {/* Profile Dropdown */}

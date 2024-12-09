@@ -8,7 +8,7 @@ export default function Footer() {
             <div className="container mx-auto flex flex-col md:flex-row justify-between space-y-8 md:space-y-0">
                 {/* About Us */}
                 <div className="flex-1 me-24">
-                    <h1 className="text-4xl font-bold mb-4">ACME</h1>
+                    <Image src="/logo-footer.svg" alt="NexSell" width={170} height={140} className='mb-3' />
                     <p className="text-sm">
                         We are a leading e-commerce store providing a wide range of products at competitive prices. Our mission is to deliver the best online shopping experience.
                     </p>

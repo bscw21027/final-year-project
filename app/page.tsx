@@ -18,8 +18,8 @@ export default function Home() {
         <Popular />
         <Recommended />
         <Brands />
-        <Footer />
       </div>
+      <Footer />
     </>
   );
 }
