@@ -6,10 +6,10 @@ import Image from 'next/image';
 const categoryImages: { [key: string]: string } = {
     shoes: '/categories/shoes/main.png',
     clothes: '/categories/clothes/main.png',
-    electronics: '/images/electronics-hero.jpg',
-    sports: '/images/sports-hero.jpg',
-    beauty: '/images/beauty-hero.jpg',
-    furniture: '/images/furniture-hero.jpg',
+    electronics: '/categories/shoes/main.png',
+    sports: '/categories/shoes/main.png',
+    beauty: '/categories/shoes/main.png',
+    furniture: '/categories/shoes/main.png',
 };
 
 export default function CategoryHeroImage() {
