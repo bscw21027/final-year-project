@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Button } from "@/components/ui/button";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -10,7 +10,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Badge } from "@/components/ui/badge";
-import { MessageSquare, Bell, ShoppingCart, ChevronDown, LogOut, User, Settings, UserCircle, X } from 'lucide-react';
+import { MessageSquare, Bell, ShoppingCart, X } from 'lucide-react';
 import { UserButton, useUser, SignInButton, SignUpButton } from '@clerk/nextjs';
 
 interface Message {
@@ -82,21 +82,21 @@ export default function Component() {
     <div className="text-foreground">
       <div className="max-w-7xl mx-auto flex items-center justify-center space-x-6">
         {/* Messages Dropdown */}
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon" className="relative" aria-label="Messages">
-              <MessageSquare className="h-5 w-5" />
-              {isSignedIn && messages.length > 0 && (
-                <Badge
-                  variant="destructive"
-                  className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0"
-                >
-                  {messages.length}
-                </Badge>
-              )}
-            </Button>
-          </DropdownMenuTrigger>
-          {isSignedIn && (
+        {isSignedIn && (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="icon" className="relative" aria-label="Messages">
+                <MessageSquare className="h-5 w-5" />
+                {messages.length > 0 && (
+                  <Badge
+                    variant="destructive"
+                    className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0"
+                  >
+                    {messages.length}
+                  </Badge>
+                )}
+              </Button>
+            </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-80">
               <DropdownMenuLabel>Messages</DropdownMenuLabel>
               <DropdownMenuSeparator />
@@ -113,25 +113,25 @@ export default function Component() {
                 </DropdownMenuItem>
               ))}
             </DropdownMenuContent>
-          )}
-        </DropdownMenu>
+          </DropdownMenu>
+        )}
 
         {/* Notifications Dropdown */}
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon" className="relative" aria-label="Notifications">
-              <Bell className="h-5 w-5" />
-              {isSignedIn && notifications.length > 0 && (
-                <Badge
-                  variant="destructive"
-                  className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0"
-                >
-                  {notifications.length}
-                </Badge>
-              )}
-            </Button>
-          </DropdownMenuTrigger>
-          {isSignedIn && (
+        {isSignedIn && (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="icon" className="relative" aria-label="Notifications">
+                <Bell className="h-5 w-5" />
+                {notifications.length > 0 && (
+                  <Badge
+                    variant="destructive"
+                    className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0"
+                  >
+                    {notifications.length}
+                  </Badge>
+                )}
+              </Button>
+            </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-80">
               <DropdownMenuLabel>Notifications</DropdownMenuLabel>
               <DropdownMenuSeparator />
@@ -149,8 +149,8 @@ export default function Component() {
                 </DropdownMenuItem>
               ))}
             </DropdownMenuContent>
-          )}
-        </DropdownMenu>
+          </DropdownMenu>
+        )}
 
         {/* Cart Dropdown */}
         <DropdownMenu>

@@ -1,15 +1,15 @@
 'use client';
 
 import Specifications from '@/components/CategoriesPage/ui/Specifications';
-import { usePathname } from 'next/navigation';
+import { Product } from '@/types/product';
 
-const CategoryContent = () => {
-    const pathname = usePathname();
-    const category = pathname.split('/').pop();
+type CategoryContentProps = {
+  category: string;
+  products: Product[];
+};
 
-    return (
-        <Specifications category={category as string} />
-    );
+const CategoryContent: React.FC<CategoryContentProps> = ({ category, products }) => {
+  return <Specifications category={category} products={products} />;
 };
 
 export default CategoryContent;

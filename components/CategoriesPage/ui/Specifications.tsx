@@ -6,6 +6,8 @@ import { cn } from '@/lib/utils';
 import SelectedFilters from './SelectedFilters';
 import ProductList from './ProductList';
 import SortBy from './SortBy';
+import { Product } from '@/types/product';
+
 
 type Specification = {
     title: string;
@@ -15,6 +17,7 @@ type Specification = {
 
 type SpecificationsProps = {
     category: string;
+    products: Product[];
 };
 
 const specificationsData: { [key: string]: Specification[] } = {
@@ -60,7 +63,7 @@ const specificationsData: { [key: string]: Specification[] } = {
     ],
 };
 
-const Specifications: React.FC<SpecificationsProps> = ({ category }) => {
+const Specifications: React.FC<SpecificationsProps> = ({ category, products }) => {
     const specifications = specificationsData[category] || [];
     const [openDropdown, setOpenDropdown] = useState<string | null>(null);
     const [selectedOptions, setSelectedOptions] = useState<{ [key: string]: string[] }>({});
@@ -175,7 +178,7 @@ const Specifications: React.FC<SpecificationsProps> = ({ category }) => {
                     <SortBy onSortChange={handleSortChange} />
                 </div>
                 <div className="flex flex-col space-y-4">
-                    <ProductList category={category as string} sortBy={sortBy} />
+                    <ProductList category={category} sortBy={sortBy} products={products} />
                 </div>
             </div>
         </div>

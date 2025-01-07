@@ -1,112 +1,223 @@
 [
   {
-    "name": "Clothes",
-    "slug": "clothes",
-    "description": "Category for Clothes",
+    "name": "Furniture",
+    "slug": "furniture",
+    "description": "Category for Furniture",
     "imageUrl": null,
     "products": [
       {
-        "name": "Men's Casual Shirt",
-        "type": "Shirts",
-        "size": ["M", "L", "XL"],
-        "color": ["Blue", "Black"],
-        "price": 2000,
-        "discountPrice": 1500,
-        "brand": "BrandA",
-        "tags": ["New Arrivals", "Trending", "Popular"],
+        "name": "Chest Drawer",
+        "type": "Drawers",
+        "price": 25000,
+        "discountPrice": null,
+        "brand": "Ikea",
+        "tags": [
+          "New Arrivals",
+          "Popular",
+          "Trending"
+        ],
         "featured": true,
         "images": [
-          { "main": true, "url": "link_to_main_image_shirt_001" },
-          { "main": false, "url": "link_to_image_1" },
-          { "main": false, "url": "link_to_image_2" }
+          "https://www.ikea.com/us/en/images/products/hauga-2-drawer-chest-gray__1251906_pe924286_s5.jpg?f=xl",
+          "https://www.ikea.com/us/en/images/products/hauga-2-drawer-chest-gray__1251905_pe924287_s5.jpg?f=xl",
+          "https://www.ikea.com/us/en/images/products/hauga-2-drawer-chest-gray__1251904_pe924288_s5.jpg?f=xl"
         ]
       },
       {
-        "name": "Women's Maxi Dress",
-        "type": "Dresses",
-        "size": ["S", "M", "L"],
-        "color": ["Red", "Green"],
-        "price": 3500,
-        "discountPrice": 3000,
-        "brand": "BrandB",
-        "tags": ["Trending"],
+        "name": "Wooden Desk",
+        "type": "Tables",
+        "price": 9000,
+        "discountPrice": null,
+        "brand": "Ikea",
+        "tags": [
+          "Popular",
+          "Trending",
+          "New Arrivals"
+        ],
         "featured": true,
         "images": [
-          { "main": true, "url": "link_to_main_image_dress_002" },
-          { "main": false, "url": "link_to_image_1" },
-          { "main": false, "url": "link_to_image_2" }
+          "https://www.ikea.com/us/en/images/products/alex-desk-black-brown__0977660_pe813727_s5.jpg?f=xl",
+          "https://www.ikea.com/us/en/images/products/alex-desk-black-brown__0824316_pe776058_s5.jpg?f=xl",
+          "https://www.ikea.com/us/en/images/products/alex-desk-black-brown__0824317_pe776061_s5.jpg?f=xl",
+          "https://www.ikea.com/us/en/images/products/alex-desk-black-brown__0995564_pe821752_s5.jpg?f=xl"
         ]
       },
       {
-        "name": "Kids Denim Shorts",
-        "type": "Shorts",
-        "size": ["XS", "S", "M"],
-        "color": ["Blue"],
-        "price": 1200,
-        "discountPrice": 1200,
-        "brand": "BrandC",
-        "tags": ["New Arrivals"],
+        "name": "Chair",
+        "type": "Chair",
+        "price": 7000,
+        "discountPrice": null,
+        "brand": "Ikea",
+        "tags": [
+          "Trending",
+          "New Arrivals"
+        ],
         "featured": false,
         "images": [
-          { "main": true, "url": "link_to_main_image_shorts_003" },
-          { "main": false, "url": "link_to_image_1" },
-          { "main": false, "url": "link_to_image_2" }
+          "https://www.ikea.com/us/en/images/products/poaeng-armchair-birch-veneer-gunnared-light-green__1192124_pe900869_s5.jpg?f=xl",
+          "https://www.ikea.com/us/en/images/products/poaeng-armchair-birch-veneer-gunnared-light-green__1192123_pe900868_s5.jpg?f=xl",
+          "https://www.ikea.com/us/en/images/products/poaeng-armchair-birch-veneer-gunnared-light-green__1192121_pe900867_s5.jpg?f=xl",
+          "https://www.ikea.com/us/en/images/products/poaeng-armchair-birch-veneer-gunnared-light-green__1192122_pe900848_s5.jpg?f=xl"
         ]
-      }
-    ]
-  },
-  {
-    "name": "Shoes",
-    "slug": "shoes",
-    "description": "Category for Shoes",
-    "imageUrl": null,
-    "products": [
+      },
       {
-        "name": "Men's Running Shoes",
-        "type": "Running Shoes",
-        "size": ["8"," 9", "10"],
-        "color": ["Black", "Red"],
+        "name": "Plastic Chair",
+        "type": "Chairs",
         "price": 4000,
-        "discountPrice": 5000,
-        "brand": "ShoeBrandA",
-        "tags": ["Trending"],
+        "discountPrice": 3990,
+        "brand": "Ikea",
+        "tags": [
+          "Trending",
+          "New Arrivals"
+        ],
         "featured": true,
         "images": [
-          { "main": true, "url": "link_to_main_image_shoe_001" },
-          { "main": false, "url": "link_to_image_1" },
-          { "main": false, "url": "link_to_image_2" }
+          "https://www.ikea.com/us/en/images/products/adde-chair-white__0728280_pe736170_s5.jpg?f=xl",
+          "https://www.ikea.com/us/en/images/products/adde-chair-white__0872085_pe594884_s5.jpg?f=xl",
+          "https://www.ikea.com/us/en/images/products/adde-chair-white__0872092_pe716742_s5.jpg?f=xl",
+          "https://www.ikea.com/us/en/images/products/adde-chair-white__1052546_pe846201_s5.jpg?f=xl"
         ]
       },
       {
-        "name": "Women's Sneakers",
-        "type": "Sneakers",
-        "size": ["6", "7", "8"],
-        "color": ["White", "Blue"],
-        "price": 3000,
-        "discountPrice": null,
-        "brand": "ShoeBrandB",
-        "tags": ["Popular"],
+        "name": "Wing chair",
+        "type": "Chairs",
+        "price": 12000,
+        "discountPrice": 11999,
+        "brand": "Ikea",
+        "tags": [
+          "Popular",
+          "New Arrivals"
+        ],
+        "featured": true,
+        "images": [
+          "https://www.ikea.com/us/en/images/products/strandmon-wing-chair-nordvalla-dark-gray__0325432_pe517964_s5.jpg?f=xl",
+          "https://www.ikea.com/us/en/images/products/strandmon-wing-chair-nordvalla-dark-gray__1116445_pe872501_s5.jpg?f=xl",
+          "https://www.ikea.com/us/en/images/products/strandmon-wing-chair-nordvalla-dark-gray__0813424_ph166295_s5.jpg?f=xl",
+          "https://www.ikea.com/us/en/images/products/strandmon-wing-chair-nordvalla-dark-gray__0836847_pe596292_s5.jpg?f=xl"
+        ]
+      },
+      {
+        "name": "Office Armchair",
+        "type": "Chair",
+        "price": 8000,
+        "discountPrice": 7000,
+        "brand": "Ikea",
+        "tags": [
+          "Trending"
+        ],
         "featured": false,
         "images": [
-          { "main": true, "url": "link_to_main_image_shoe_002" },
-          { "main": false, "url": "link_to_image_1" },
-          { "main": false, "url": "link_to_image_2" }
+          "https://www.ikea.com/us/en/images/products/poaeng-armchair-black-brown-knisa-black__0571510_pe666941_s5.jpg?f=xl",
+          "https://www.ikea.com/us/en/images/products/poaeng-armchair-black-brown-knisa-black__0837335_pe666944_s5.jpg?f=xl",
+          "https://www.ikea.com/us/en/images/products/poaeng-armchair-black-brown-knisa-black__0837333_pe666943_s5.jpg?f=xl",
+          "https://www.ikea.com/us/en/images/products/poaeng-armchair-black-brown-knisa-black__0837331_pe666942_s5.jpg?f=xl"
         ]
       },
       {
-        "name": "Kids Sandals",
-        "type": "Sandals",
-        "size": ["6", "7"],
-        "color": ["Green", "Brown"],
-        "price": 1500,
-        "discountPrice": null,
-        "brand": "ShoeBrandC",
-        "tags": ["New Arrivals"],
+        "name": "Bed frame with storage",
+        "type": "Beds",
+        "price": 19000,
+        "discountPrice": 17999,
+        "brand": "Ikea",
+        "tags": [
+          "Trending",
+          "New Arrivals",
+          "Popular"
+        ],
         "featured": true,
         "images": [
-          { "main": true, "url": "link_to_main_image_sandal_003" },
-          { "main": false, "url": "link_to_image_1" },
-          { "main": false, "url": "link_to_image_2" }
+          "https://www.ikea.com/us/en/images/products/brimnes-bed-frame-with-storage-headboard-gray-luroey__1411048_pe973049_s5.jpg?f=xl",
+          "https://www.ikea.com/us/en/images/products/brimnes-bed-frame-with-storage-headboard-gray-luroey__1411047_pe973050_s5.jpg?f=xl",
+          "https://www.ikea.com/us/en/images/products/brimnes-bed-frame-with-storage-headboard-gray-luroey__1410990_pe973011_s5.jpg?f=xl",
+          "https://www.ikea.com/us/en/images/products/brimnes-bed-frame-with-storage-headboard-gray-luroey__1410991_pe973013_s5.jpg?f=xl"
+        ]
+      },
+      {
+        "name": "Bed with headboard",
+        "type": "Beds",
+        "price": 14000,
+        "discountPrice": 12999,
+        "brand": "Ikea",
+        "tags": [
+          "Trending",
+          "Popular"
+        ],
+        "featured": true,
+        "images": [
+          "https://www.ikea.com/us/en/images/products/nordli-bed-with-headboard-and-storage-anthracite__1151020_pe884726_s5.jpg?f=xl",
+          "https://www.ikea.com/us/en/images/products/nordli-bed-with-headboard-and-storage-anthracite__0800118_ph165864_s5.jpg?f=xl",
+          "https://www.ikea.com/us/en/images/products/nordli-bed-with-headboard-and-storage-anthracite__1101959_pe866808_s5.jpg?f=xl",
+          "https://www.ikea.com/us/en/images/products/nordli-bed-with-headboard-and-storage-anthracite__1101960_pe866885_s5.jpg?f=xl"
+        ]
+      },
+      {
+        "name": "Bed frame",
+        "type": "Beds",
+        "price": 5000,
+        "discountPrice": null,
+        "brand": "Ikea",
+        "tags": [
+          "Trending",
+          "Popular"
+        ],
+        "featured": false,
+        "images": [
+          "https://www.ikea.com/us/en/images/products/stjaernoe-bed-frame-anthracite__1298073_pe936046_s5.jpg?f=xl",
+          "https://www.ikea.com/us/en/images/products/stjaernoe-bed-frame-anthracite__1298074_pe936047_s5.jpg?f=xl",
+          "https://www.ikea.com/us/en/images/products/stjaernoe-bed-frame-anthracite__1298077_pe936050_s5.jpg?f=xl",
+          "https://www.ikea.com/us/en/images/products/stjaernoe-bed-frame-anthracite__1298076_pe936049_s5.jpg?f=xl"
+        ]
+      },
+      {
+        "name": "Sleeper Bed",
+        "type": "Beds",
+        "price": 9000,
+        "discountPrice": 8500,
+        "brand": "Ikea",
+        "tags": [
+          "Trending",
+          "New Arrivals"
+        ],
+        "featured": true,
+        "images": [
+          "https://www.ikea.com/us/en/images/products/friheten-sleeper-sectional-3-seat-w-storage-skiftebo-dark-gray__0175610_pe328883_s5.jpg?f=xl",
+          "https://www.ikea.com/us/en/images/products/friheten-sleeper-sectional-3-seat-w-storage-skiftebo-dark-gray__0779005_ph163058_s5.jpg?f=xl",
+          "https://www.ikea.com/us/en/images/products/friheten-sleeper-sectional-3-seat-w-storage-skiftebo-dark-gray__0779007_ph163064_s5.jpg?f=xl",
+          "https://www.ikea.com/us/en/images/products/friheten-sleeper-sectional-3-seat-w-storage-skiftebo-dark-gray__1089881_pe861727_s5.jpg?f=xl"
+        ]
+      },
+      {
+        "name": "Sleeper sofa",
+        "type": "Sofas",
+        "price": 8000,
+        "discountPrice": 7950,
+        "brand": "Ikea",
+        "tags": [
+          "New Arrivals",
+          "Popular"
+        ],
+        "featured": true,
+        "images": [
+          "https://www.ikea.com/us/en/images/products/morabo-sleeper-sofa-grann-bomstad-golden-brown-wood__1170151_pe892700_s5.jpg?f=xl",
+          "https://www.ikea.com/us/en/images/products/morabo-sleeper-sofa-grann-bomstad-golden-brown-wood__1170150_pe892687_s5.jpg?f=xl",
+          "https://www.ikea.com/us/en/images/products/morabo-sleeper-sofa-grann-bomstad-golden-brown-wood__0813409_ph166492_s5.jpg?f=xl",
+          "https://www.ikea.com/us/en/images/products/morabo-sleeper-sofa-grann-bomstad-golden-brown-wood__1170148_pe892686_s5.jpg?f=xl"
+        ]
+      },
+      {
+        "name": "Sleeper Bed Grey",
+        "type": "Beds",
+        "price": 15000,
+        "discountPrice": 14000,
+        "brand": "Ikea",
+        "tags": [
+          "New Arrivals"
+        ],
+        "featured": true,
+        "images": [
+          "https://www.ikea.com/us/en/images/products/friheten-sleeper-sectional-3-seat-w-storage-skiftebo-dark-gray__0175610_pe328883_s5.jpg?f=xl",
+          "https://www.ikea.com/us/en/images/products/friheten-sleeper-sectional-3-seat-w-storage-skiftebo-dark-gray__0779005_ph163058_s5.jpg?f=xl",
+          "https://www.ikea.com/us/en/images/products/friheten-sleeper-sectional-3-seat-w-storage-skiftebo-dark-gray__0779007_ph163064_s5.jpg?f=xl"
         ]
       }
     ]
@@ -118,145 +229,220 @@
     "imageUrl": null,
     "products": [
       {
-        "name": "Smartphone Model X",
-        "type": "Smartphones",
+        "name": "Garage-Ready Chest Freezer",
+        "type": "Freezers",
         "price": 40000,
         "discountPrice": null,
-        "brand": "BrandF",
-        "tags": ["New Arrivals", "Trending"],
+        "brand": "Insignia",
+        "tags": [
+          "New Arrivals",
+          "Trending"
+        ],
         "featured": true,
         "images": [
-          { "main": true, "url": "link_to_main_image_phone_001" },
-          { "main": false, "url": "link_to_image_1" },
-          { "main": false, "url": "link_to_image_2" }
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/8389/8389389_rd.jpg;maxHeight=2000;maxWidth=2000;format=webp",
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/8389/8389389cv11d.jpg;maxHeight=2000;maxWidth=2000;format=webp",
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/8389/8389389_rd.jpg;maxHeight=2000;maxWidth=2000;format=webp"
         ]
       },
       {
-        "name": "Laptop Pro 15",
+        "name": "Moto G-power 2024 5G",
+        "type": "Smartphones",
+        "price": 90000,
+        "discountPrice": 85000,
+        "brand": "Motorola",
+        "tags": [
+          "Popular",
+          "New Arrivals"
+        ],
+        "featured": true,
+        "images": [
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6572/6572573_sd.jpg;maxHeight=2000;maxWidth=2000;format=webp",
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6572/6572573_rd.jpg;maxHeight=2000;maxWidth=2000;format=webp",
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6572/6572573_bd.jpg;maxHeight=2000;maxWidth=2000;format=webp",
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6572/6572573cv16d.jpg;maxHeight=2000;maxWidth=2000;format=webp"
+        ]
+      },
+      {
+        "name": "Galaxy S22 Ultra 5G",
+        "type": "Smartphones",
+        "price": 150000,
+        "discountPrice": 140000,
+        "brand": "Samsung",
+        "tags": [
+          "Trending",
+          "Popular",
+          "New Arrivals"
+        ],
+        "featured": true,
+        "images": [
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/daaf2df4-15b7-46e8-b4e4-5a6e99657092.jpg;maxHeight=2000;maxWidth=2000;format=webp",
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/591813e0-68ed-47ec-aa52-d575cc050d42.jpg;maxHeight=2000;maxWidth=2000;format=webp",
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/23690177-34c2-4d8e-865f-48f35c0da563.jpg;maxHeight=2000;maxWidth=2000;format=webp",
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/9a358637-0d4c-44ab-9225-1007c1b2e0c6.jpg;maxHeight=2000;maxWidth=2000;format=webp"
+        ]
+      },
+      {
+        "name": "Galaxy A15 5G 128GB",
+        "type": "Smartphones",
+        "price": 90000,
+        "discountPrice": 80000,
+        "brand": "Samsung",
+        "tags": [
+          "Trending",
+          "Popular",
+          "New Arrivals"
+        ],
+        "featured": false,
+        "images": [
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6569/6569030_sd.jpg;maxHeight=2000;maxWidth=2000;format=webp",
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/1ff6be49-28b8-4244-a61b-3cbfca529e73.jpg;maxHeight=2000;maxWidth=2000;format=webp",
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/1cd58b5b-eec8-4f3c-9e4d-0edf03b410a0.jpg;maxHeight=2000;maxWidth=2000;format=webp",
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/cba0331b-6cf7-40f1-a077-eabf34108bbb.jpg;maxHeight=2000;maxWidth=2000;format=webp"
+        ]
+      },
+      {
+        "name": "Barista Elite Espresso Station",
+        "type": "Coffee Makers",
+        "price": 120000,
+        "discountPrice": 110000,
+        "brand": "Breville",
+        "tags": [
+          "Trending",
+          "New Arrivals"
+        ],
+        "featured": true,
+        "images": [
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/b92b0249-4986-4f83-9dc8-4b64a1573d2b.jpg;maxHeight=2000;maxWidth=2000;format=webp",
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/b478594d-5969-430c-b37c-2a69d3d9c4b0.jpg;maxHeight=2000;maxWidth=2000;format=webp",
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/b83587ac-c809-4223-af07-7732a8f2e647.jpg;maxHeight=2000;maxWidth=2000;format=webp",
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/2597f142-4863-441b-ad93-cf8087419a90.jpg;maxHeight=2000;maxWidth=2000;format=webp"
+        ]
+      },
+      {
+        "name": "IPhone 16 Pro Max",
+        "type": "Smartphones",
+        "price": 190000,
+        "discountPrice": null,
+        "brand": "Apple",
+        "tags": [
+          "Trending",
+          "Popular"
+        ],
+        "featured": true,
+        "images": [
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/019cf921-6f51-46bf-8f61-b43b08c2b6da.jpg;maxHeight=2000;maxWidth=2000;format=webp",
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/ef6c9245-0dc3-4471-83ed-507ae9776b1b.jpg;maxHeight=2000;maxWidth=2000;format=webp",
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/fa06bef9-0666-4a56-8ffd-f1d94de52d8d.jpg;maxHeight=2000;maxWidth=2000;format=webp"
+        ]
+      },
+      {
+        "name": "HP - 15.6' Touch-Screen Laptop",
         "type": "Laptops",
         "price": 90000,
-        "discountPrice": null,
-        "brand": "BrandG",
-        "tags": ["Popular"],
+        "discountPrice": 85000,
+        "brand": "HP",
+        "tags": [
+          "Trending",
+          "Popular",
+          "New Arrivals"
+        ],
         "featured": false,
         "images": [
-          { "main": true, "url": "link_to_main_image_laptop_002" },
-          { "main": false, "url": "link_to_image_1" },
-          { "main": false, "url": "link_to_image_2" }
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/d888bea2-f367-4692-b2a3-b534322133b6.jpg;maxHeight=2000;maxWidth=2000;format=webp",
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6569/6569668_rd.jpg;maxHeight=2000;maxWidth=2000;format=webp",
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6569/6569668ld.jpg;maxHeight=2000;maxWidth=2000;format=webp",
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6569/6569668cv1d.jpg;maxHeight=2000;maxWidth=2000;format=webp"
         ]
       },
       {
-        "name": "Wireless Earbuds",
-        "type": "Earbuds",
-        "price": 5000,
-        "discountPrice": null,
-        "brand": "BrandH",
-        "tags": ["Trending"],
-        "featured": true,
-        "images": [
-          { "main": true, "url": "link_to_main_image_earbuds_003" },
-          { "main": false, "url": "link_to_image_1" },
-          { "main": false, "url": "link_to_image_2" }
-        ]
-      }
-    ]
-  },
-  {
-    "name": "Furniture",
-    "slug": "furniture",
-    "description": "Category for Furniture",
-    "imageUrl": null,
-    "products": [
-      {
-        "name": "Wooden Dining Table",
-        "type": "Tables",
-        "price": 25000,
-        "discountPrice": null,
-        "brand": "BrandK",
-        "tags": ["New Arrivals"],
-        "featured": true,
-        "images": [
-          { "main": true, "url": "link_to_main_image_table_001" },
-          { "main": false, "url": "link_to_image_1" },
-          { "main": false, "url": "link_to_image_2" }
-        ]
-      },
-      {
-        "name": "Leather Sofa Set",
-        "type": "Sofas",
-        "price": 55000,
-        "discountPrice": null,
-        "brand": "BrandL",
-        "tags": ["Popular"],
-        "featured": true,
-        "images": [
-          { "main": true, "url": "link_to_main_image_sofa_002" },
-          { "main": false, "url": "link_to_image_1" },
-          { "main": false, "url": "link_to_image_2" }
-        ]
-      },
-      {
-        "name": "Office Chair",
-        "type": "Chairs",
-        "price": 7000,
-        "discountPrice": null,
-        "brand": "BrandM",
-        "tags": ["Trending"],
+        "name": "French Door Refrigerator",
+        "type": "Refrigerators",
+        "price": 90000,
+        "discountPrice": 78000,
+        "brand": "Samsung",
+        "tags": [
+          "New Arrivals"
+        ],
         "featured": false,
         "images": [
-          { "main": true, "url": "link_to_main_image_chair_003" },
-          { "main": false, "url": "link_to_image_1" },
-          { "main": false, "url": "link_to_image_2" }
-        ]
-      }
-    ]
-  },
-  {
-    "name": "Sports",
-    "slug": "sports",
-    "description": "Category for Sports",
-    "imageUrl": null,
-    "products": [
-      {
-        "name": "Football",
-        "type": "Balls",
-        "price": 1200,
-        "discountPrice": null,
-        "brand": "BrandP",
-        "tags": ["New Arrivals", "Popular"],
-        "featured": true,
-        "images": [
-          { "main": true, "url": "link_to_main_image_football_001" },
-          { "main": false, "url": "link_to_image_1" },
-          { "main": false, "url": "link_to_image_2" }
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6486/6486389_sd.jpg;maxHeight=2000;maxWidth=2000;format=webp",
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6486/6486389_rd.jpg;maxHeight=2000;maxWidth=2000;format=webp",
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6486/6486389cv1d.jpg;maxHeight=2000;maxWidth=2000;format=webp",
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6486/6486389cv3d.jpg;maxHeight=2000;maxWidth=2000;format=webp"
         ]
       },
       {
-        "name": "Cricket Bat",
-        "type": "Bats",
-        "price": 3000,
-        "discountPrice": null,
-        "brand": "BrandQ",
-        "tags": ["Trending"],
+        "name": "Freestanding Electric Oven",
+        "type": "Ovens",
+        "price": 50000,
+        "discountPrice": 45000,
+        "brand": "Samsung",
+        "tags": [
+          "Trending",
+          "Popular",
+          "New Arrivals"
+        ],
         "featured": true,
         "images": [
-          { "main": true, "url": "link_to_main_image_bat_002" },
-          { "main": false, "url": "link_to_image_1" },
-          { "main": false, "url": "link_to_image_2" }
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6447/6447922_sd.jpg;maxHeight=2000;maxWidth=2000;format=webp",
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6447/6447922cv11d.jpg;maxHeight=2000;maxWidth=2000;format=webp",
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6447/6447922cv13d.jpg;maxHeight=2000;maxWidth=2000;format=webp",
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6447/6447922cv17d.jpg;maxHeight=2000;maxWidth=2000;format=webp"
         ]
       },
       {
-        "name": "Tennis Racket",
-        "type": "Rackets",
-        "price": 3500,
-        "discountPrice": null,
-        "brand": "BrandR",
-        "tags": ["Popular"],
+        "name": "iPad - Latest Model",
+        "type": "Tablets",
+        "price": 50000,
+        "discountPrice": 45000,
+        "brand": "Apple",
+        "tags": [
+          "Trending",
+          "Popular"
+        ],
         "featured": false,
         "images": [
-          { "main": true, "url": "link_to_main_image_racket_003" },
-          { "main": false, "url": "link_to_image_1" },
-          { "main": false, "url": "link_to_image_2" }
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/5200/5200800_sd.jpg;maxHeight=2000;maxWidth=2000;format=webp",
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/5200/5200800cv1d.jpg;maxHeight=2000;maxWidth=2000;format=webp",
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/5200/5200800cv11d.jpg;maxHeight=2000;maxWidth=2000;format=webp",
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/5200/5200800cv14d.jpg;maxHeight=2000;maxWidth=2000;format=webp"
+        ]
+      },
+      {
+        "name": "Galaxy Tab A9+",
+        "type": "Tablets",
+        "price": 80000,
+        "discountPrice": null,
+        "brand": "Samsung",
+        "tags": [
+          "Popular"
+        ],
+        "featured": false,
+        "images": [
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6566/6566196_sd.jpg;maxHeight=2000;maxWidth=2000;format=webp",
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6566/6566196cv11d.jpg;maxHeight=2000;maxWidth=2000;format=webp",
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6566/6566196cv12d.jpg;maxHeight=2000;maxWidth=2000;format=webp",
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6566/6566196cv13d.jpg;maxHeight=2000;maxWidth=2000;format=webp"
+        ]
+      },
+      {
+        "name": "Tab Plus",
+        "type": "Tablets",
+        "price": 70000,
+        "discountPrice": null,
+        "brand": "Lenovo",
+        "tags": [
+          "Trending",
+          "Popular",
+          "New Arrivals"
+        ],
+        "featured": true,
+        "images": [
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/471520fd-107f-4de5-8596-aadc573a8a41.jpg;maxHeight=2000;maxWidth=2000;format=webp",
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/e418c310-6d3c-4d22-ba4c-f7b39b9de334.jpg;maxHeight=2000;maxWidth=2000;format=webp",
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/285ced2f-6b35-44b4-b8e5-c39556f68d07.jpg;maxHeight=2000;maxWidth=2000;format=webp",
+          "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/69abf744-42ae-44c7-9d83-755d8ccd361a.jpg;maxHeight=2000;maxWidth=2000;format=webp"
         ]
       }
     ]
@@ -268,45 +454,435 @@
     "imageUrl": null,
     "products": [
       {
-        "name": "Face Cream",
-        "type": "Creams",
+        "name": "Charlotte Tilbury",
+        "type": "Filter",
         "price": 800,
-        "discountPrice": null,
-        "brand": "BeautyBrandA",
-        "tags": ["Trending"],
+        "discountPrice": 780,
+        "brand": "Sephora",
+        "tags": [
+          "Trending",
+          "Popular",
+          "New Arrivals"
+        ],
         "featured": true,
         "images": [
-          { "main": true, "url": "link_to_main_image_facecream_001" },
-          { "main": false, "url": "link_to_image_1" },
-          { "main": false, "url": "link_to_image_2" }
+          "https://www.sephora.com/productimages/sku/s2419786-main-zoom.jpg?imwidth=1224",
+          "https://www.sephora.com/productimages/sku/s2419786-av-12-zoom.jpg?imwidth=1224",
+          "https://www.sephora.com/productimages/sku/s2419786-av-13-zoom.jpg?imwidth=1224"
         ]
       },
       {
-        "name": "Lipstick Set",
-        "type": "Lipsticks",
+        "name": "Super Serum Skin",
+        "type": "Serums",
         "price": 1500,
-        "discountPrice": null,
-        "brand": "BeautyBrandB",
-        "tags": ["Popular"],
+        "discountPrice": 1400,
+        "brand": "Sephora",
+        "tags": [
+          "Popular",
+          "New Arrivals"
+        ],
         "featured": false,
         "images": [
-          { "main": true, "url": "link_to_main_image_lipstick_002" },
-          { "main": false, "url": "link_to_image_1" },
-          { "main": false, "url": "link_to_image_2" }
+          "https://www.sephora.com/productimages/sku/s2333607-main-zoom.jpg?imwidth=1224",
+          "https://www.sephora.com/productimages/sku/s2333607-av-39-zoom.jpg?imwidth=1224",
+          "https://www.sephora.com/productimages/sku/s2333607-av-40-zoom.jpg?imwidth=1224"
         ]
       },
       {
-        "name": "Hair Serum",
-        "type": "Serums",
+        "name": "Lip Butter Balm",
+        "type": "Lip Balm",
         "price": 1200,
         "discountPrice": null,
-        "brand": "BeautyBrandC",
-        "tags": ["Trending"],
+        "brand": "Rare Beauty",
+        "tags": [
+          "Trending",
+          "Popular"
+        ],
         "featured": true,
         "images": [
-          { "main": true, "url": "link_to_main_image_serum_003" },
-          { "main": false, "url": "link_to_image_1" },
-          { "main": false, "url": "link_to_image_2" }
+          "https://www.sephora.com/productimages/sku/s2495505-main-zoom.jpg?imwidth=1224",
+          "https://www.sephora.com/productimages/sku/s2495505-av-12-zoom.jpg?imwidth=1224",
+          "https://www.sephora.com/productimages/sku/s2495505-av-13-zoom.jpg?imwidth=1224",
+          "https://www.sephora.com/productimages/sku/s2495505-av-14-zoom.jpg?imwidth=1224"
+        ]
+      },
+      {
+        "name": "No Limits Cream",
+        "type": "Moisturizer",
+        "price": 2000,
+        "discountPrice": null,
+        "brand": "Rare Beauty",
+        "tags": [
+          "Trending",
+          "Popular",
+          "New Arrivals"
+        ],
+        "featured": true,
+        "images": [
+          "https://www.sephora.com/productimages/sku/s2564292-main-zoom.jpg?imwidth=1224",
+          "https://www.sephora.com/productimages/sku/s2564292-av-3-zoom.jpg?imwidth=1224",
+          "https://www.sephora.com/productimages/sku/s2564292-av-1-zoom.jpg?imwidth=1224",
+          "https://www.sephora.com/productimages/sku/s2564292-av-2-zoom.jpg?imwidth=1224"
+        ]
+      },
+      {
+        "name": "Mini Radiant Creamy Concealer",
+        "type": "Concealer",
+        "price": 1000,
+        "discountPrice": 980,
+        "brand": "Sephora",
+        "tags": [
+          "Trending"
+        ],
+        "featured": true,
+        "images": [
+          "https://www.sephora.com/productimages/sku/s2245363-main-zoom.jpg?imwidth=1224",
+          "https://www.sephora.com/productimages/sku/s2245363-av-03-zoom.jpg?imwidth=1224",
+          "https://www.sephora.com/productimages/sku/s2245363-av-04-zoom.jpg?imwidth=1224",
+          "https://www.sephora.com/productimages/sku/s2245363-av-07-zoom.jpg?imwidth=1224"
+        ]
+      },
+      {
+        "name": "Crème & Powder Blush Duo",
+        "type": "Blush",
+        "price": 1500,
+        "discountPrice": 1300,
+        "brand": "Rare Beauty",
+        "tags": [
+          "Trending",
+          "Popular",
+          "New Arrivals"
+        ],
+        "featured": true,
+        "images": [
+          "https://www.sephora.com/productimages/sku/s2742567-main-zoom.jpg?imwidth=1224",
+          "https://www.sephora.com/productimages/sku/s2742567-av-1-zoom.jpg?imwidth=1224",
+          "https://www.sephora.com/productimages/sku/s2742567-av-2-zoom.jpg?imwidth=1224",
+          "https://www.sephora.com/productimages/sku/s2742567-av-3-zoom.jpg?imwidth=1224"
+        ]
+      },
+      {
+        "name": "Cream Bronzer Stick",
+        "type": "Bronzer",
+        "price": 1200,
+        "discountPrice": null,
+        "brand": "Rare Beauty",
+        "tags": [
+          "Trending",
+          "Popular",
+          "New Arrivals"
+        ],
+        "featured": false,
+        "images": [
+          "https://www.sephora.com/productimages/sku/s2518934-main-zoom.jpg?imwidth=1224",
+          "https://www.sephora.com/productimages/sku/s2518934-av-27-zoom.jpg?imwidth=1224",
+          "https://www.sephora.com/productimages/sku/s2518934-av-26-zoom.jpg?imwidth=1224",
+          "https://www.sephora.com/productimages/sku/s2518934-av-15-zoom.jpg?imwidth=1224"
+        ]
+      },
+      {
+        "name": "Liquid Cream Blush",
+        "type": "Blush",
+        "price": 799,
+        "discountPrice": 499,
+        "brand": "Rare Beauty",
+        "tags": [
+          "Trending",
+          "Popular",
+          "New Arrivals"
+        ],
+        "featured": true,
+        "images": [
+          "https://www.sephora.com/productimages/sku/s2742989-main-zoom.jpg?imwidth=1224",
+          "https://www.sephora.com/productimages/sku/s2784932-av-22-zoom.jpg?imwidth=1224",
+          "https://www.sephora.com/productimages/sku/s2742989-av-3-zoom.jpg?imwidth=1224",
+          "https://www.sephora.com/productimages/sku/s2784932-av-21-zoom.jpg?imwidth=1224"
+        ]
+      },
+      {
+        "name": "Lip Glowy Lightweight",
+        "type": "Lip Balm",
+        "price": 780,
+        "discountPrice": null,
+        "brand": "Sephora",
+        "tags": [
+          "Trending",
+          "Popular",
+          "New Arrivals"
+        ],
+        "featured": true,
+        "images": [
+          "https://www.sephora.com/productimages/sku/s2743342-main-zoom.jpg?imwidth=1224",
+          "https://www.sephora.com/productimages/product/p443563-av-1-zoom.jpg?imwidth=1224",
+          "https://www.sephora.com/productimages/sku/s2743342-av-2-zoom.jpg?imwidth=1224",
+          "https://www.sephora.com/productimages/sku/s2743342-av-3-zoom.jpg?imwidth=1224"
+        ]
+      },
+      {
+        "name": "Lash and Brow Serum",
+        "type": "Serums",
+        "price": 1200,
+        "discountPrice": 1100,
+        "brand": "Sephora",
+        "tags": [
+          "Trending",
+          "Popular",
+          "New Arrivals"
+        ],
+        "featured": true,
+        "images": [
+          "https://www.sephora.com/productimages/sku/s2532588-main-zoom.jpg?imwidth=1224",
+          "https://www.sephora.com/productimages/sku/s2532588-av-01-zoom.jpg?imwidth=1224",
+          "https://www.sephora.com/productimages/sku/s2532588-av-02-zoom.jpg?imwidth=1224",
+          "https://www.sephora.com/productimages/sku/s2532588-av-03-zoom.jpg?imwidth=1224"
+        ]
+      },
+      {
+        "name": "Silky Touch Highlighter",
+        "type": "Highlighter",
+        "price": 1200,
+        "discountPrice": 1100,
+        "brand": "Rare Beauty",
+        "tags": [
+          "Popular",
+          "New Arrivals"
+        ],
+        "featured": true,
+        "images": [
+          "https://www.sephora.com/productimages/sku/s2629483-main-zoom.jpg?imwidth=1224",
+          "https://www.sephora.com/productimages/sku/s2629483-av-3-zoom.jpg?imwidth=1224",
+          "https://www.sephora.com/productimages/sku/s2629483-av-4-zoom.jpg?imwidth=1224",
+          "https://www.sephora.com/productimages/sku/s2629483-av-5-zoom.jpg?imwidth=1224"
+        ]
+      },
+      {
+        "name": "Lip Cheat Lip Liner",
+        "type": "Lip Liner",
+        "price": 800,
+        "discountPrice": 780,
+        "brand": "Rare Beauty",
+        "tags": [
+          "Trending",
+          "Popular"
+        ],
+        "featured": true,
+        "images": [
+          "https://www.sephora.com/productimages/sku/s2765618-main-zoom.jpg?imwidth=1224",
+          "https://www.sephora.com/productimages/sku/s2765618-av-1-zoom.jpg?imwidth=1224",
+          "https://www.sephora.com/productimages/sku/s2765618-av-2-zoom.jpg?imwidth=1224",
+          "https://www.sephora.com/productimages/sku/s2765618-av-3-zoom.jpg?imwidth=1224"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Sports",
+    "slug": "sports",
+    "description": "Category for Sports",
+    "imageUrl": null,
+    "products": [
+      {
+        "name": "Slow Pitch Softball Bat",
+        "type": "Bats",
+        "price": 48000,
+        "discountPrice": 4670,
+        "brand": "Gray Nicolls",
+        "tags": [
+          "New Arrivals",
+          "Popular"
+        ],
+        "featured": true,
+        "images": [
+          "https://i5.walmartimages.com/seo/Miken-Vicious-14-Balanced-Dual-Stamp-Slow-Pitch-Softball-Bat-MV14B1-34-26-oz_c96363f1-5d79-4ae6-bb0f-8d6fb589f8e8.59c8b1e61d6adc4a24d90c7ced34d6c5.jpeg?odnHeight=2000&odnWidth=2000&odnBg=FFFFFF",
+          "https://i5.walmartimages.com/asr/793af5be-f9cb-4342-83c2-48ec4338fdb0.cda83f79904b2240095cd8d6ce4e02f0.jpeg?odnHeight=2000&odnWidth=2000&odnBg=FFFFFF",
+          "https://i5.walmartimages.com/asr/e78d9d2c-0aed-4f9f-9cb6-5cff2f9b0dab.9f1971f565038c1213760eec8cafba75.jpeg?odnHeight=2000&odnWidth=2000&odnBg=FFFFFF"
+        ]
+      },
+      {
+        "name": "Green Golf Club Set",
+        "type": "Golf Clubs",
+        "price": 150000,
+        "discountPrice": 140000,
+        "brand": "Callaway",
+        "tags": [
+          "Trending",
+          "Popular",
+          "New Arrivals"
+        ],
+        "featured": true,
+        "images": [
+          "https://i5.walmartimages.com/seo/PGA-Tour-G1-Series-Kids-Green-Golf-Club-Set-With-3-Clubs-Carry-Bag-5-Total-Pieces-Heights-3-6-4-1-Ages-3-5_8a55aad0-46d8-4d2e-b1c5-c8a68d571120.4b7abbc6025013a77b2f63f1758035d5.jpeg?odnHeight=2000&odnWidth=2000&odnBg=FFFFFF",
+          "https://i5.walmartimages.com/asr/0e987795-3576-4fd9-897d-c99070498ebc.08cfb9788e9fdbb7dbe4b34f17f5fe3f.jpeg?odnHeight=2000&odnWidth=2000&odnBg=FFFFFF",
+          "https://i5.walmartimages.com/asr/8b79be46-3b27-4c28-ba72-b96e0e951e25.c9c2e76897d58ca12ff74f37d8528319.jpeg?odnHeight=2000&odnWidth=2000&odnBg=FFFFFF"
+        ]
+      },
+      {
+        "name": "NFL Prestige Composite Football",
+        "type": "Footballs",
+        "price": 5000,
+        "discountPrice": 4500,
+        "brand": "Wilson",
+        "tags": [
+          "Popular",
+          "New Arrivals"
+        ],
+        "featured": true,
+        "images": [
+          "https://i5.walmartimages.com/seo/Wilson-NFL-Prestige-Football-JR_b9eae896-2b55-4cf6-9538-21b1645e39c0.a7a400c558e3303c155827e184bb4c76.png?odnHeight=2000&odnWidth=2000&odnBg=FFFFFF",
+          "https://i5.walmartimages.com/asr/9be0dd79-2819-481d-a7a6-12244fd3dfb5.d8d0946d5a5390a59652381528246f30.png?odnHeight=2000&odnWidth=2000&odnBg=FFFFFF",
+          "https://i5.walmartimages.com/asr/bec75ef4-cc64-4a10-9fc8-162fcad9c7b4.293a253063c58e741128c04e1a368789.png?odnHeight=2000&odnWidth=2000&odnBg=FFFFFF"
+        ]
+      },
+      {
+        "name": "NFL Football Gloves",
+        "type": "Football Gloves",
+        "price": 3000,
+        "discountPrice": 2800,
+        "brand": "Nike",
+        "tags": [
+          "Popular",
+          "New Arrivals"
+        ],
+        "featured": true,
+        "images": [
+          "https://i5.walmartimages.com/seo/New-Orleans-Saints-Franklin-Sports-Youth-Receiver-Gloves_3c318bc4-040c-4015-ab1b-d5b9f8ed00f5.25443049e2cf29f95ac0bb2d26121fb9.jpeg?odnHeight=2000&odnWidth=2000&odnBg=FFFFFF",
+          "https://i5.walmartimages.com/asr/97c9da48-2829-48d4-b65f-9fc9f244f248.e00887184d83f6bd1b90fd30ea35a3ca.jpeg?odnHeight=2000&odnWidth=2000&odnBg=FFFFFF",
+          "https://i5.walmartimages.com/asr/c3c70f35-eb38-4f6c-b81f-b39b5f05c62c.ed5dd5fe24033432742ca71db8c917aa.jpeg?odnHeight=2000&odnWidth=2000&odnBg=FFFFFF"
+        ]
+      },
+      {
+        "name": "Blackhawk Soccer Goal",
+        "type": "Soccer Goals",
+        "price": 10000,
+        "discountPrice": 9000,
+        "brand": "Blackhawk",
+        "tags": [
+          "Popular",
+          "New Arrivals"
+        ],
+        "featured": true,
+        "images": [
+          "https://i5.walmartimages.com/seo/Franklin-Sports-Blackhawk-Soccer-Goal-Pop-Up-Backyard-Nets-Foldable-Indoor-Outdoor-Goals-Portable-Adult-Kids-4-x-3-Mini-Net-Yellow_b12ef69a-0a79-4134-a85d-0ca3767ff560.515d3f618e0ef1ed6f5eb487f508b971.jpeg?odnHeight=2000&odnWidth=2000&odnBg=FFFFFF",
+          "https://i5.walmartimages.com/asr/8d1e6431-fd30-4599-b1af-c19702edefac_2.8c9d575bba7426da0d37e0c1686ea1fe.jpeg?odnHeight=717&odnWidth=717&odnBg=FFFFFF",
+          "https://i5.walmartimages.com/asr/d495ef88-028b-43f7-a4f4-aeec5ab93c30_2.e57aaad2f179c78903404377d034698a.jpeg?odnHeight=717&odnWidth=717&odnBg=FFFFFF"
+        ]
+      },
+      {
+        "name": "Viper Size 5 Soccer Ball",
+        "type": "Footballs",
+        "price": 2000,
+        "discountPrice": null,
+        "brand": "Viper",
+        "tags": [
+          "New Arrivals"
+        ],
+        "featured": true,
+        "images": [
+          "https://i5.walmartimages.com/seo/Umbro-Scorpion-Size-5-Soccer-Ball-Blue_ce94d881-1194-4e9d-8ab7-222b2f520a31.0ab5ac0bbd181501aa9c69f35a5c31d7.jpeg?odnHeight=2000&odnWidth=2000&odnBg=FFFFFF",
+          "https://i5.walmartimages.com/asr/077e5b26-0f5b-44e5-9fb9-31bb62ba7aee.abf3e91405b715680ae96b106521357d.jpeg?odnHeight=2000&odnWidth=2000&odnBg=FFFFFF",
+          "https://i5.walmartimages.com/asr/c260cfd0-a387-4731-a214-af7ba7a7db10.34b8dfc711df3e82fdeeecbf9588641e.jpeg?odnHeight=2000&odnWidth=2000&odnBg=FFFFFF"
+        ]
+      },
+      {
+        "name": "Recreational Soccer Ball",
+        "type": "Footballs",
+        "price": 1500,
+        "discountPrice": null,
+        "brand": "Nike",
+        "tags": [
+          "New Arrivals",
+          "Trending"
+        ],
+        "featured": true,
+        "images": [
+          "https://i5.walmartimages.com/seo/Athletic-Works-Size-1-Recreational-Soccer-Ball-Blue-Orange_dbcc217a-5e3c-4fbe-860c-38d732b3585a.fdc63e29f92337eadec443aa8efe6e95.jpeg?odnHeight=2000&odnWidth=2000&odnBg=FFFFFF",
+          "https://i5.walmartimages.com/asr/53d22e0d-0b7d-4992-898f-f2b2b4832426.fd805e51020b272e612f1a0acf99b642.jpeg?odnHeight=2000&odnWidth=2000&odnBg=FFFFFF",
+          "https://i5.walmartimages.com/asr/53d22e0d-0b7d-4992-898f-f2b2b4832426.fd805e51020b272e612f1a0acf99b642.jpeg?odnHeight=2000&odnWidth=2000&odnBg=FFFFFF"
+        ]
+      },
+      {
+        "name": "Certified Tempest Soccer Ball",
+        "type": "Footballs",
+        "price": 2000,
+        "discountPrice": 1800,
+        "brand": "Certified",
+        "tags": [
+          "Trending",
+          "Popular"
+        ],
+        "featured": true,
+        "images": [
+          "https://i5.walmartimages.com/seo/Umbro-NFHS-Tempest-Soccer-Ball_6a496a74-137d-4047-925c-5d6fe924974e.4e820ecc96b2daad58cb96f9a8e39947.jpeg?odnHeight=2000&odnWidth=2000&odnBg=FFFFFF",
+          "https://i5.walmartimages.com/asr/67dfd896-9fd2-4a71-903a-b185443eac39.65b34dbd7ea8740d284d6d6b31be0527.jpeg?odnHeight=2000&odnWidth=2000&odnBg=FFFFFF",
+          "https://i5.walmartimages.com/asr/81058c04-366b-4feb-b9d8-4c32b4b1ce20.aed3c5fb425991ee2a22b7d0894bd165.jpeg?odnHeight=2000&odnWidth=2000&odnBg=FFFFFF"
+        ]
+      },
+      {
+        "name": "Heavy Plastic Cricket Bat",
+        "type": "Bats",
+        "price": 1500,
+        "discountPrice": null,
+        "brand": "SG",
+        "tags": [
+          "Popular",
+          "New Arrivals"
+        ],
+        "featured": true,
+        "images": [
+          "https://i5.walmartimages.com/seo/Dhruvine-Turf-Plastic-Tennis-Cricket-Bat-For-Mens-Heavy-Bats-With-Grip-Gully-Tournament-Match-Standard-Full-Size-Black_77df2df3-0812-4d21-a342-a76ea9735c30.3ff82382ea31231e7318e311cb8e3db7.jpeg?odnHeight=2000&odnWidth=2000&odnBg=FFFFFF",
+          "https://i5.walmartimages.com/asr/16800e9e-5e51-4498-a343-b71a2fea7286.e17ffb4c1f8d7845ed7748b2b70d06a9.jpeg?odnHeight=2000&odnWidth=2000&odnBg=FFFFFF",
+          "https://i5.walmartimages.com/asr/cbb53b30-c2c6-4fb6-8ed2-6d32d3901269.f2f3f9cadda95cf5a6c5fa96368670eb.jpeg?odnHeight=2000&odnWidth=2000&odnBg=FFFFFF"
+        ]
+      },
+      {
+        "name": "Kashmir Willow Cricket Bat",
+        "type": "Bats",
+        "price": 9000,
+        "discountPrice": 8000,
+        "brand": "SS",
+        "tags": [
+          "Popular",
+          "New Arrivals"
+        ],
+        "featured": true,
+        "images": [
+          "https://i5.walmartimages.com/seo/S-S-Magnet-Kashmir-Willow-Cricket-Bat-SH_5bb1490b-9016-456c-a4e6-8cf08cdaae63.907415885cfdbb2002c4027c43b68d46.jpeg?odnHeight=2000&odnWidth=2000&odnBg=FFFFFF",
+          "https://i5.walmartimages.com/asr/6865f700-2085-4cc2-a138-2218bfb32a64.6c33f4cabae94ada3ae8650c929923dd.jpeg?odnHeight=2000&odnWidth=2000&odnBg=FFFFFF",
+          "https://i5.walmartimages.com/asr/0349bd22-9398-4f72-a5b6-3200eba4dc52.b78f1b7e06f35408a55ccf73ce218b4b.jpeg?odnHeight=2000&odnWidth=2000&odnBg=FFFFFF"
+        ]
+      },
+      {
+        "name": "Soft Tennis Ball Bat",
+        "type": "Bats",
+        "price": 4000,
+        "discountPrice": 3000,
+        "brand": "GM",
+        "tags": [
+          "Popular",
+          "New Arrivals"
+        ],
+        "featured": true,
+        "images": [
+          "https://i5.walmartimages.com/seo/Cricket-Bat-Tape-Ball-Soft-Tennis-Ball-Green-Thick-Edge-44mm-Light-Weight-ADULT_8871dab9-668d-4cb5-a35f-8b7c424df25f_1.623a814c2092330ce34b0b3ac549bba1.jpeg?odnHeight=2000&odnWidth=2000&odnBg=FFFFFF",
+          "https://i5.walmartimages.com/asr/25f71923-e19b-4aae-ae29-5bdd0e92cd85_1.930b42097f0c19809c76044acb67b2f8.jpeg?odnHeight=2000&odnWidth=2000&odnBg=FFFFFF",
+          "https://i5.walmartimages.com/asr/41975a37-3614-469f-b8dd-3efb81ef8fba_1.c47f12e985e76a7d7f4dc32ecf94a98d.jpeg?odnHeight=2000&odnWidth=2000&odnBg=FFFFFF"
+        ]
+      },
+      {
+        "name": "SpeedFlex Youth Helmet",
+        "type": "Helmets",
+        "price": 20000,
+        "discountPrice": 18000,
+        "brand": "Riddell",
+        "tags": [
+          "Popular",
+          "New Arrivals"
+        ],
+        "featured": true,
+        "images": [
+          "https://i5.walmartimages.com/seo/Riddell-SpeedFlex-Youth-Helmet-Black-Small_cf93789f-eb83-4b55-b269-a4ce55508d6e.73c83dcc70eb3d4bc03769ed69e0bafa.jpeg?odnHeight=2000&odnWidth=2000&odnBg=FFFFFF",
+          "https://i5.walmartimages.com/asr/b8a7e43a-413b-40a3-8568-e6c122aeb47e.8ba8edd82dae9ae322311e97ab31c318.jpeg?odnHeight=2000&odnWidth=2000&odnBg=FFFFFF",
+          "https://i5.walmartimages.com/asr/a9cc0b63-71c3-41e8-aa96-44d86cc9c12a.3dd2b8d4ffe5bcbdb3ccddd79c2f03fd.jpeg?odnHeight=2000&odnWidth=2000&odnBg=FFFFFF"
         ]
       }
     ]
