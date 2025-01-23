@@ -7,7 +7,7 @@ type BrandCoverPhotoProps = {
 
 const BrandCoverPhoto: React.FC<BrandCoverPhotoProps> = ({ coverPhotoUrl }) => {
   return (
-    <div className="relative w-full h-80 overflow-hidden shadow-lg rounded-lg">
+    <div className="relative w-full h-80 overflow-hidden shadow-lg rounded-lg mb-16">
       <Image
         src={coverPhotoUrl}
         alt="Brand Cover Photo"

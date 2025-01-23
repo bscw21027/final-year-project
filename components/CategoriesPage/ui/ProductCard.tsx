@@ -4,7 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { Heart } from 'lucide-react';
-import { Product } from '@/types/product';
+import { Product } from '@/types/Product';
 
 type ProductCardProps = {
   product: Product;

@@ -10,7 +10,7 @@ import {
   PaginationPrevious,
   PaginationNext,
 } from '@/components/ui/pagination';
-import { Product } from '@/types/product';
+import { Product } from '@/types/Product';
 
 type ProductListProps = {
   category: string;

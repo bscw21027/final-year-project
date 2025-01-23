@@ -1,27 +1,22 @@
 import Title from "../ui/Title";
 import BrandLogo from "./ui/BrandLogo";
-import { Carousel, CarouselContent, CarouselItem, CarouselButton } from "@/components/ui/carousel"; // Assuming the carousel component is in the ui folder
+import { Carousel, CarouselContent, CarouselItem, CarouselButton } from "@/components/ui/carousel";
+import { getBrands } from '@/actions/getBrands';
+import Link from 'next/link';
 
-export default function Brands() {
-    const brandImages = [
-        '/brands/adidas.png',
-        '/brands/nike.png',
-        // '/brands/apple.png',
-        '/brands/samsung.png',
-        '/brands/loreal.png',
-        '/brands/ikea.png',
-        '/brands/zara.png',
-        '/brands/puma.png',
-    ];
+export default async function Brands() {
+    const brands = await getBrands();
 
     return (
         <div className="mb-8">
             <div className="my-4"><Title title={'Shop by Brands'} /></div>
             <Carousel className="relative">
                 <CarouselContent className="flex">
-                    {brandImages.map((image, index) => (
+                    {brands.map((brand, index) => (
                         <CarouselItem key={index} className="flex-[0_0_20%]">
-                            <BrandLogo image={image} />
+                            <Link href={`/brand/${encodeURIComponent(brand.name.toLowerCase().replace(/\s+/g, '-'))}`} passHref>
+                                    <BrandLogo image={brand.profilePicUrl} />
+                            </Link>
                         </CarouselItem>
                     ))}
                 </CarouselContent>

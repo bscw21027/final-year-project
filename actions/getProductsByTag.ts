@@ -8,6 +8,7 @@ export async function getProductsByTag(tag: string) {
           has: tag,
         },
       },
+      
       include: {
         category: true, 
       },

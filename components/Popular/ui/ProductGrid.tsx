@@ -1,17 +1,7 @@
 import React from 'react';
 import ProductCard from '@/components/CategoriesPage/ui/ProductCard';
 import Link from 'next/link';
-
-type Product = {
-  id: string;
-  name: string;
-  mainImage: string;
-  images: string[];
-  price: number;
-  discountPrice?: number | null;
-  brand: string;
-  category: string;
-};
+import { Product } from '@/types/Product';
 
 type ProductGridProps = {
   products: Product[];

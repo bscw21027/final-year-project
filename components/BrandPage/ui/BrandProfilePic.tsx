@@ -7,7 +7,7 @@ type BrandProfilePicProps = {
 
 const BrandProfilePic: React.FC<BrandProfilePicProps> = ({ profilePicUrl }) => {
   return (
-    <div className="relative w-32 h-32 rounded-lg bg-slate-200 overflow-hidden border-4 border-white shadow-lg">
+    <div className="relative w-32 h-32 rounded-lg bg-white overflow-hidden border-2 border-primary shadow-lg">
       <Image
         src={profilePicUrl}
         alt="Brand Profile Picture"

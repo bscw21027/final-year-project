@@ -27,17 +27,24 @@ model Category {
   products    Product[] @relation("CategoryProducts")
 }
 
+model Brand {
+  id            String    @id @default(auto()) @map("_id") @db.ObjectId
+  name          String    @unique
+  profilePicUrl String?
+  coverPhotoUrl String?
+}
+
 model Product {
   id           String    @id @default(auto()) @map("_id") @db.ObjectId
   name         String
   category     Category? @relation("CategoryProducts", fields: [categoryId], references: [id], onDelete: Cascade)
   categoryId   String?   @db.ObjectId
+  brand        String
   type         String
   size         String[]
   color        String[]
   price        Float
   discountPrice Float?
-  brand        String
   images       String[] 
   tags         String[]
   rating       Float?

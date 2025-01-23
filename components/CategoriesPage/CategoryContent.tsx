@@ -1,7 +1,7 @@
 'use client';
 
 import Specifications from '@/components/CategoriesPage/ui/Specifications';
-import { Product } from '@/types/product';
+import { Product } from '@/types/Product';
 
 type CategoryContentProps = {
   category: string;

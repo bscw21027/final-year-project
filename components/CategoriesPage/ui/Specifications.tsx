@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 import SelectedFilters from './SelectedFilters';
 import ProductList from './ProductList';
 import SortBy from './SortBy';
-import { Product } from '@/types/product';
+import { Product } from '@/types/Product';
 
 
 type Specification = {

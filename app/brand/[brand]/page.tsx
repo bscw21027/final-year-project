@@ -1,5 +1,9 @@
 import BrandProfilePic from '@/components/BrandPage/ui/BrandProfilePic';
 import BrandCoverPhoto from '@/components/BrandPage/ui/BrandCoverPhoto';
+import BrandProducts from '@/components/BrandPage/BrandProducts';
+import { getBrandByName } from '@/actions/getBrandByName';
+import { getProductsByBrand } from '@/actions/getProductsByBrand';
+import { BrandProduct } from '@/types/BrandProduct';
 
 type BrandPageProps = {
   params: {
@@ -7,19 +11,24 @@ type BrandPageProps = {
   };
 };
 
-export default function BrandPage({ params }: BrandPageProps) {
+export default async function BrandPage({ params }: BrandPageProps) {
   const { brand } = params;
-  const profilePicUrl = '/brands/adidas.png'; 
-  const coverPhotoUrl = '/categories/shoes/main.png'; 
+  const brandData = await getBrandByName(brand);
+  const products: BrandProduct[] = await getProductsByBrand(brand);
+
+  if (!brandData) {
+    return <div>Brand not found</div>;
+  }
 
   return (
     <div className="space-y-6 mt-2 mb-12">
       <div className="relative">
-        <BrandCoverPhoto coverPhotoUrl={coverPhotoUrl} />
+        <BrandCoverPhoto coverPhotoUrl={brandData.coverPhotoUrl} />
         <div className="absolute left-8 bottom-[-40px]">
-          <BrandProfilePic profilePicUrl={profilePicUrl} />
+          <BrandProfilePic profilePicUrl={brandData.profilePicUrl} />
         </div>
       </div>
+      <BrandProducts products={products} />
     </div>
   );
 }
