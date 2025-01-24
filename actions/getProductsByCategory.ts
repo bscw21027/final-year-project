@@ -1,4 +1,5 @@
 import { prisma } from '@/lib/prisma';
+
 import { Product } from '@/types/Product';
 
 export async function getProductsByCategory(categorySlug: string): Promise<Product[]> {
