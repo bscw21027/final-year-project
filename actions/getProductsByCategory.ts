@@ -1,6 +1,24 @@
 import { prisma } from '@/lib/prisma';
 
-import { Product } from '@/types/Product';
+type Product = {
+  id: string;
+  name: string;
+  mainImage: string;
+  images: string[];
+  price: number;
+  discountPrice: number | null;
+  brand: string;
+  category: string; // Include the category name as a string
+  type: string;
+  size: string[];
+  color: string[];
+  tags: string[];
+  rating: number | null;
+  ratingCount: number;
+  featured: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+};
 
 export async function getProductsByCategory(categorySlug: string): Promise<Product[]> {
   try {
