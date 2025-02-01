@@ -20,7 +20,6 @@ const ReviewActions: React.FC<ReviewActionsProps> = ({
     disliked,
     handleLike,
     handleDislike,
-    handleReplyClick,
 }) => {
     return (
         <div className="flex items-center justify-between mt-2 text-gray-500 text-sm">
@@ -40,9 +39,6 @@ const ReviewActions: React.FC<ReviewActionsProps> = ({
                 >
                     <AiOutlineDislike className="w-5 h-5" />
                     <span>{dislikes}</span>
-                </button>
-                <button className="text-blue-500 font-semibold" onClick={() => handleReplyClick(reviewId)}>
-                    Reply
                 </button>
             </div>
         </div>

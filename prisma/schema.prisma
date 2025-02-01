@@ -36,7 +36,7 @@ model Brand {
 
 model Product {
   id           String    @id @default(auto()) @map("_id") @db.ObjectId
-  name         String
+  name         String    @unique
   category     Category? @relation("CategoryProducts", fields: [categoryId], references: [id], onDelete: Cascade)
   categoryId   String?   @db.ObjectId
   brand        String
@@ -48,6 +48,8 @@ model Product {
   images       String[] 
   tags         String[]
   rating       Float?
+  description  String?   
+  features     String[]
   ratingCount  Int       @default(0)
   featured     Boolean   @default(false)
   createdAt    DateTime  @default(now())

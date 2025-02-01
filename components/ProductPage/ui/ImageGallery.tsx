@@ -10,15 +10,8 @@ interface ImageGalleryProps {
 
 const ImageGallery: React.FC<ImageGalleryProps> = ({ images, selectedImage, onThumbnailClick, onMouseEnter }) => {
     return (
-        <div className="flex flex-col items-center space-y-4">
-            <Image
-                className="rounded-lg transition-transform duration- ease-in-out"
-                src={selectedImage}
-                alt="Product Image"
-                width={600}
-                height={500}
-            />
-            <div className="flex space-x-2 overflow-x-auto whitespace-nowrap no-scrollbar w-full">
+        <div className="flex flex-row items-start space-x-2">
+            <div className="flex flex-col space-y-2 overflow-x-auto whitespace-nowrap no-scrollbar w-full">
                 {images.map((image, index) => (
                     <div
                         key={index}
@@ -29,13 +22,20 @@ const ImageGallery: React.FC<ImageGalleryProps> = ({ images, selectedImage, onTh
                         <Image
                             src={image}
                             alt={`Thumbnail ${index + 1}`}
-                            width={100}
-                            height={80}
+                            width={140}
+                            height={140}
                             className={`rounded-md transition-transform duration-500 ease-in-out ${selectedImage === image ? 'border-2 border-blue-500' : ''}`}
                         />
                     </div>
                 ))}
             </div>
+            <Image
+                className="rounded-lg transition-transform w-full h-full"
+                src={selectedImage}
+                alt="Product Image"
+                width={800}
+                height={800}
+            />
         </div>
     );
 };

@@ -3,7 +3,6 @@ import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import Ratings from '../Ratings';
 import { formatDistanceToNow, parseISO } from 'date-fns';
 import ReplyItem from './ReplyItem';
-import ReplyForm from './ReplyForm';
 import ReviewActions from './ReviewActions';
 
 interface Review {
@@ -38,8 +37,6 @@ const ReviewItem: React.FC<ReviewItemProps> = ({
     review,
     liked,
     disliked,
-    activeReplyId,
-    replyText,
     visibleReplies,
     handleLike,
     handleDislike,
@@ -78,13 +75,6 @@ const ReviewItem: React.FC<ReviewItemProps> = ({
                 handleDislike={handleDislike}
                 handleReplyClick={handleReplyClick}
             />
-            {activeReplyId === review.id && (
-                <ReplyForm
-                    replyText={replyText}
-                    setReplyText={setReplyText}
-                    handleReplySubmit={() => handleReplySubmit(review.id)}
-                />
-            )}
             {review.replies && (
                 <>
                     {review.replies

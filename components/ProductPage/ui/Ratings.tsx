@@ -2,11 +2,15 @@ import React from 'react';
 import { AiFillStar, AiOutlineStar } from 'react-icons/ai';
 
 interface RatingsProps {
-    rating: number;
+    rating: number | null; // Allow this field to be null
     size: number;
 }
 
 const Ratings: React.FC<RatingsProps> = ({ rating, size }) => {
+    if (rating === null) {
+        return <div>No rating available</div>; // Handle the null case
+    }
+
     const fullStars = Math.floor(rating);
     const halfStar = rating % 1 !== 0;
     const emptyStars = 5 - fullStars - (halfStar ? 1 : 0);

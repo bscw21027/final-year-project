@@ -26,19 +26,6 @@ const initialReviews: Review[] = [
         time: '10:30 AM',
         likes: 12,
         dislikes: 1,
-        replies: [
-            {
-                id: 3,
-                avatar: '/avatars/b.jpg',
-                name: 'Alice Johnson',
-                rating: 4,
-                comment: 'I agree! These shoes are amazing.',
-                date: '2023-10-02T12:00:00Z',
-                time: '12:00 PM',
-                likes: 5,
-                dislikes: 0,
-            },
-        ],
     },
     {
         id: 2,
@@ -75,14 +62,13 @@ const initialReviews: Review[] = [
     },
 ];
 
-const Reviews: React.FC = () => {
+const Reviews: React.FC<{ showMore: boolean }> = ({ showMore }) => {
     const [reviews, setReviews] = useState<Review[]>(initialReviews);
     const [replyText, setReplyText] = useState('');
     const [activeReplyId, setActiveReplyId] = useState<number | null>(null);
     const [liked, setLiked] = useState<{ [key: number]: boolean }>({});
     const [disliked, setDisliked] = useState<{ [key: number]: boolean }>({});
     const [visibleReplies, setVisibleReplies] = useState<{ [key: number]: number }>({});
-    const [showMore, setShowMore] = useState(false);
     const [newReview, setNewReview] = useState({ rating: 0, comment: '' });
     const [showReviewForm, setShowReviewForm] = useState(false);
 
@@ -276,16 +262,6 @@ const Reviews: React.FC = () => {
                         onClick={() => setShowReviewForm(!showReviewForm)}
                     >
                         Add a Review
-                    </button>
-                </div>
-            )}
-            {reviews.length > REVIEWS_TO_SHOW && (
-                <div className="flex justify-center mt-4">
-                    <button
-                        className="text-lg text-blue-500 font-semibold hover:underline"
-                        onClick={() => setShowMore(!showMore)}
-                    >
-                        {showMore ? 'See Less' : 'See More'}
                     </button>
                 </div>
             )}
