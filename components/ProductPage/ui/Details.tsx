@@ -66,6 +66,14 @@ const Details: React.FC<DetailsProps> = ({ product, showMore }) => {
                 <th className="px-4 py-2 font-medium text-gray-800 border-r border-gray-500">Price</th>
                 <td className="px-4 py-2 text-gray-700 border-r border-gray-500">Rs. {product.price}</td>
               </tr>
+              {
+                product.discountPrice && (
+                    <tr className="bg-white border-t border-gray-500">
+                        <th className="px-4 py-2 font-medium text-gray-800 border-r border-gray-500">Discounted Price</th>
+                        <td className="px-4 py-2 text-gray-700 border-r border-gray-500">Rs. {product.discountPrice}</td>
+                    </tr>
+                    )   
+              }
             </tbody>
           </table>
           <h2 className="text-2xl font-semibold text-gray-800">Gallery</h2>

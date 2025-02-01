@@ -12,6 +12,7 @@ import Ratings from '@/components/ProductPage/ui/Ratings';
 import Tabs from '@/components/ProductPage/ui/Tabs';
 import Recommended from '@/components/Recommended/Recommended';
 import { useProductStore } from '@/store/productStore';
+import { FaStar, FaFire, FaTag } from 'react-icons/fa'; // Import icons from react-icons
 
 type ProductProps = {
   product: Product;
@@ -110,12 +111,37 @@ const Product: React.FC<ProductProps> = ({ product }) => {
         <div className="ps-20 w-full flex items-center justify-start">
           <div>
             <div className="flex flex-row items-start ">
-              {product.brandImage && (
-                <Image className='mb-4 rounded-md' src={product.brandImage} alt="Brand Logo" width={50} height={40} />
-              )}
-              <div className='flex flex-col items-start justify-start ml-4'>
-                <div><span className='text-2xl font-semibold'>{product.name}</span></div>
-                <div><span className='font-semibold text-md'>{product.category?.name}</span></div>
+              <div className="flex flex-col items-start justify-start">
+                {/* Tags Section */}
+                <div className="flex flex-row space-x-2 mb-2">
+                  {product.featured && (
+                    <div className="flex items-center space-x-1 bg-yellow-200 text-yellow-800 px-2 py-1 rounded-md">
+                      <FaStar />
+                      <span>Featured</span>
+                    </div>
+                  )}
+                  {product.tags.includes('New Arrivals') && (
+                    <div className="flex items-center space-x-1 bg-green-200 text-green-800 px-2 py-1 rounded-md">
+                      <FaFire />
+                      <span>New Arrivals</span>
+                    </div>
+                  )}
+                  {product.discountPrice && (
+                    <div className="flex items-center space-x-1 bg-red-200 text-red-800 px-2 py-1 rounded-md">
+                      <FaTag />
+                      <span>Sale</span>
+                    </div>
+                  )}
+                </div>
+                <div className="flex flex-row items-start mt-4">
+                  {product.brandImage && (
+                    <Image className='mb-4 rounded-md' src={product.brandImage} alt="Brand Logo" width={50} height={40} />
+                  )}
+                  <div className='flex flex-col items-start justify-start ml-4'>
+                    <div><span className='text-2xl font-semibold'>{product.name}</span></div>
+                    <div><span className='font-semibold text-md'>{product.category?.name}</span></div>
+                  </div>
+                </div>
               </div>
             </div>
             <div className='my-2'>
