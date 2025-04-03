@@ -1,6 +1,8 @@
+'use client';
+
 import React, { useState } from 'react';
 import Details from './Details';
-import Reviews from './Reviews';
+import ReviewsWrapper from './ReviewsWrapper'; // Import the server component
 
 type Product = {
   id: string;
@@ -39,7 +41,8 @@ const Tabs: React.FC<TabsProps> = ({ product }) => {
       case 'Details':
         return <Details product={product} showMore={showMore} />;
       case 'Reviews':
-        return <Reviews showMore={showMore} />;
+        // Pass the product ID to the ReviewsWrapper component
+        return <ReviewsWrapper productId={product.id} />;
       default:
         return null;
     }
@@ -51,16 +54,16 @@ const Tabs: React.FC<TabsProps> = ({ product }) => {
         {['Details', 'Reviews'].map((tab) => (
           <button
             key={tab}
-            className={`py-2 px-4 font-semibold ${activeTab === tab ? 'border-b-2 border-primary text-primary' : 'text-gray-500'}`}
+            className={`py-2 px-4 font-semibold ${
+              activeTab === tab ? 'border-b-2 border-primary text-primary' : 'text-gray-500'
+            }`}
             onClick={() => setActiveTab(tab)}
           >
             {tab}
           </button>
         ))}
       </div>
-      <div className="mt-4">
-        {renderContent()}
-      </div>
+      <div className="mt-4">{renderContent()}</div>
       <div className="flex justify-center mt-4">
         <button
           className="text-lg text-blue-500 font-semibold hover:underline"

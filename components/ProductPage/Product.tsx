@@ -2,7 +2,6 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
 import ImageGallery from '@/components/ProductPage/ui/ImageGallery';
 import ColorSelector from '@/components/ProductPage/ui/ColorSelector';
 import SizeSelector from '@/components/ProductPage/ui/SizeSelector';
@@ -44,7 +43,7 @@ type Product = {
   updatedAt: Date;
 };
 
-const Product: React.FC<ProductProps> = ({ product }) => {
+export default function Product({ product }: ProductProps) {
   const {
     selectedImage,
     selectedSize,
@@ -184,14 +183,12 @@ const Product: React.FC<ProductProps> = ({ product }) => {
           </div>
         </div>
       </div>
-      <div className='mt-12 mb-6'>
+      {/* <div className='mt-12 mb-6'>
         <Tabs product={product} />
       </div>
       <div className='mt-8'>
         <Recommended />
-      </div>
+      </div> */}
     </div>
   );
 };
-
-export default Product;
