@@ -1,6 +1,7 @@
 'use client';
 
-// import { useState } from 'react';
+import { useState, useTransition } from 'react';
+import { useUser } from '@clerk/nextjs';
 import { addReview } from '@/actions/addReview';
 import { AiFillStar, AiOutlineStar } from 'react-icons/ai';
 
@@ -20,53 +21,58 @@ export default function Reviews({
   productId: string;
   initialReviews: Review[];
 }) {
+  const { user } = useUser();
   const [reviews, setReviews] = useState(initialReviews);
   const [newReview, setNewReview] = useState({ rating: 0, comment: '' });
   const [showReviewForm, setShowReviewForm] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [isPending, startTransition] = useTransition();
 
-  const handleAddReview = async () => {
-    if (!newReview.comment.trim() || newReview.rating === 0) return;
-
-    try {
-      const userId = 'currentUserId'; // Replace with actual user ID
-      const name = 'currentUserName'; // Replace with actual user name
-      const avatar = '/avatars/a.jpg'; // Replace with actual user avatar
-
-      const review = await addReview({
-        productId,
-        userId,
-        name,
-        avatar,
-        rating: newReview.rating,
-        comment: newReview.comment,
-      });
-
-      setReviews([{ ...review, date: review.date.toISOString() }, ...reviews]); // Add the new review to the list
-      setNewReview({ rating: 0, comment: '' }); // Reset form
-      setShowReviewForm(false);
-    } catch (error) {
-      console.error('Error adding review:', error);
+  const handleAddReview = () => {
+    if (!newReview.comment.trim() || newReview.rating === 0) {
+      setErrorMessage('Rating and comment are required.');
+      return;
     }
+
+    if (!user) {
+      setErrorMessage('You must be logged in to add a review.');
+      return;
+    }
+
+    startTransition(async () => {
+      try {
+        const review = await addReview({
+          productId,
+          userId: user.id,
+          name: user.fullName || 'Anonymous',
+          avatar: user.imageUrl || '/default-avatar.png',
+          rating: newReview.rating,
+          comment: newReview.comment,
+        });
+
+        setReviews([{ ...review, date: new Date(review.date).toISOString() }, ...reviews]);
+        setNewReview({ rating: 0, comment: '' });
+        setShowReviewForm(false);
+        setErrorMessage(null);
+      } catch (error: any) {
+        setErrorMessage(error.message || 'Failed to add review.');
+      }
+    });
   };
 
   return (
     <div className="space-y-6 mt-6">
-      <h2 className="text-2xl font-semibold">Reviews</h2>
+
+      {/* Display Error Message */}
+      {errorMessage && <p className="text-red-500">{errorMessage}</p>}
 
       {/* Display Reviews */}
       <div>
         {reviews.length > 0 ? (
           reviews.map((review) => (
-            <div
-              key={review.id}
-              className="border-b border-gray-300 pb-4 mb-4"
-            >
+            <div key={review.id} className="border-b border-gray-300 pb-4 mb-4">
               <div className="flex items-center space-x-2">
-                <img
-                  src={review.avatar}
-                  alt={review.name}
-                  className="w-8 h-8 rounded-full"
-                />
+                <img src={review.avatar} alt={review.name} className="w-8 h-8 rounded-full" />
                 <strong>{review.name}</strong>
               </div>
               <div className="flex items-center space-x-1">
@@ -81,9 +87,7 @@ export default function Reviews({
                 ))}
               </div>
               <p className="text-gray-700">{review.comment}</p>
-              <div className="text-sm text-gray-500">
-                {new Date(review.date).toLocaleString()}
-              </div>
+              <div className="text-sm text-gray-500">{new Date(review.date).toLocaleString()}</div>
             </div>
           ))
         ) : (
@@ -92,7 +96,7 @@ export default function Reviews({
       </div>
 
       {/* Add Review Form */}
-      {showReviewForm ? (
+      {user && showReviewForm ? (
         <div className="space-y-4 mt-4 max-w-lg">
           <h3 className="text-xl font-semibold">Add a Review</h3>
           <div className="flex space-x-2">
@@ -118,9 +122,7 @@ export default function Reviews({
             className="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             placeholder="Write your review..."
             value={newReview.comment}
-            onChange={(e) =>
-              setNewReview({ ...newReview, comment: e.target.value })
-            }
+            onChange={(e) => setNewReview({ ...newReview, comment: e.target.value })}
             rows={3}
             style={{ resize: 'none' }}
           />
@@ -134,12 +136,13 @@ export default function Reviews({
             <button
               className="px-6 py-2 bg-primary text-white font-semibold rounded-lg hover:bg-blue-950 focus:outline-none transition duration-200 ease-in-out"
               onClick={handleAddReview}
+              disabled={isPending}
             >
-              Submit Review
+              {isPending ? 'Submitting...' : 'Submit Review'}
             </button>
           </div>
         </div>
-      ) : (
+      ) : user ? (
         <div className="flex justify-start">
           <button
             className="px-6 py-2 bg-primary hover:bg-blue-950 focus:outline-none text-white font-semibold rounded-lg shadow-md focus:ring-2 focus:ring-blue-400 focus:ring-opacity-75 transition duration-200 ease-in-out"
@@ -148,6 +151,8 @@ export default function Reviews({
             Add a Review
           </button>
         </div>
+      ) : (
+        <p className="text-gray-500">Please log in to add a review.</p>
       )}
     </div>
   );

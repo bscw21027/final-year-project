@@ -1,6 +1,15 @@
+'use server';
+
 import { prisma } from '@/lib/prisma';
 
-export async function addReview(data: {
+export async function addReview({
+  productId,
+  userId,
+  name,
+  avatar,
+  rating,
+  comment,
+}: {
   productId: string;
   userId: string;
   name: string;
@@ -8,9 +17,20 @@ export async function addReview(data: {
   rating: number;
   comment: string;
 }) {
-  const { productId, userId, name, avatar, rating, comment } = data;
-
   try {
+    // Check if the user has already reviewed the product
+    const existingReview = await prisma.review.findFirst({
+      where: {
+        productId,
+        userId,
+      },
+    });
+
+    if (existingReview) {
+      throw new Error('You have already reviewed this product.');
+    }
+
+    // Create a new review
     const review = await prisma.review.create({
       data: {
         productId,
@@ -24,7 +44,12 @@ export async function addReview(data: {
 
     return review;
   } catch (error) {
-    console.error('Error adding review:', error);
-    throw new Error('Failed to add review');
+    if (error instanceof Error) {
+      console.error('Error adding review:', error.message);
+      throw new Error(error.message);
+    } else {
+      console.error('Error adding review:', error);
+      throw new Error('Failed to add review');
+    }
   }
 }

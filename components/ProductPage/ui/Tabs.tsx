@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Details from './Details';
-import ReviewsWrapper from './ReviewsWrapper'; // Import the server component
+import Reviews from './Reviews';
 
 type Product = {
   id: string;
@@ -30,19 +30,18 @@ type Product = {
 
 type TabsProps = {
   product: Product;
+  reviews: any[]; // Accept reviews as a prop
 };
 
-const Tabs: React.FC<TabsProps> = ({ product }) => {
+const Tabs: React.FC<TabsProps> = ({ product, reviews }) => {
   const [activeTab, setActiveTab] = useState('Details');
-  const [showMore, setShowMore] = useState(false);
 
   const renderContent = () => {
     switch (activeTab) {
       case 'Details':
-        return <Details product={product} showMore={showMore} />;
+        return <Details product={product} showMore={false} />;
       case 'Reviews':
-        // Pass the product ID to the ReviewsWrapper component
-        return <ReviewsWrapper productId={product.id} />;
+        return <Reviews productId={product.id} initialReviews={reviews} />; // Pass reviews to Reviews
       default:
         return null;
     }
@@ -64,14 +63,6 @@ const Tabs: React.FC<TabsProps> = ({ product }) => {
         ))}
       </div>
       <div className="mt-4">{renderContent()}</div>
-      <div className="flex justify-center mt-4">
-        <button
-          className="text-lg text-blue-500 font-semibold hover:underline"
-          onClick={() => setShowMore(!showMore)}
-        >
-          {showMore ? 'See Less' : 'See More'}
-        </button>
-      </div>
     </div>
   );
 };

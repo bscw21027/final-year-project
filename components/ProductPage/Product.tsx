@@ -7,9 +7,7 @@ import ColorSelector from '@/components/ProductPage/ui/ColorSelector';
 import SizeSelector from '@/components/ProductPage/ui/SizeSelector';
 import AddToCartButton from '@/components/ProductPage/ui/AddToCartButton';
 import HeartButton from '@/components/ProductPage/ui/HeartButton';
-import Ratings from '@/components/ProductPage/ui/Ratings';
-import Tabs from '@/components/ProductPage/ui/Tabs';
-import Recommended from '@/components/Recommended/Recommended';
+import Ratings from '@/components/ProductPage/ui/Ratings';;
 import { useProductStore } from '@/store/productStore';
 import { FaStar, FaFire, FaTag } from 'react-icons/fa'; // Import icons from react-icons
 
@@ -25,7 +23,7 @@ type Product = {
   price: number;
   discountPrice: number | null;
   brand: string;
-  brandImage: string | null; // Include the brand image
+  brandImage: string | null; 
   category: {
     id: string;
     name: string;
@@ -34,10 +32,10 @@ type Product = {
   size: string[];
   color: string[];
   tags: string[];
-  rating: number | null; // Allow this field to be null
+  rating: number | null; 
   ratingCount: number;
   featured: boolean;
-  description: string | null; // Allow this field to be null
+  description: string | null; 
   features: string[];
   createdAt: Date;
   updatedAt: Date;

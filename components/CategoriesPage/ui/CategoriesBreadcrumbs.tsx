@@ -14,7 +14,7 @@ import React from 'react';
 
 export default function CategoriesBreadcrumbs() {
     const pathname = usePathname();
-    const pathSegments = pathname.split('/').filter(segment => segment);
+    const pathSegments = (pathname?.split('/').filter(segment => segment)) || [];
 
     const formatSegment = (segment: string) => {
         return segment
@@ -28,7 +28,7 @@ export default function CategoriesBreadcrumbs() {
         let accumulatedPath = '';
 
         pathSegments.forEach((segment, index) => {
-            accumulatedPath += `/${segment}`;
+            accumulatedPath += `/${segment.toLowerCase()}`; // Ensure lowercase paths
             const isLast = index === pathSegments.length - 1;
 
             if (index === 2 && pathSegments.length > 3) {

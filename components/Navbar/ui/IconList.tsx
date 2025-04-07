@@ -34,7 +34,6 @@ interface CartItem {
   quantity: number;
 }
 
-// Helper function to generate random data with proper type constraints
 function generateRandomData<T extends 'message' | 'notification' | 'cart'>(type: T, count: number): T extends 'message' ? Message[] : T extends 'notification' ? Notification[] : CartItem[] {
   const data = [];
   const names = ['Alice', 'Bob', 'Charlie', 'David', 'Eva'];
