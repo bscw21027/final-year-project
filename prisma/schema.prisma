@@ -59,7 +59,7 @@ model Product {
 model Review {
   id          String   @id @default(auto()) @map("_id") @db.ObjectId
   productId   String   @db.ObjectId
-  userId      String   // Changed from @db.ObjectId to String
+  userId      String   
   name        String
   avatar      String
   rating      Int
