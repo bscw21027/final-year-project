@@ -10,8 +10,9 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Badge } from "@/components/ui/badge";
-import { MessageSquare, Bell, ShoppingCart, X } from 'lucide-react';
+import { MessageSquare, Bell, ShoppingCart, X, EllipsisVertical } from 'lucide-react';
 import { UserButton, useUser, SignInButton, SignUpButton } from '@clerk/nextjs';
+
 
 interface Message {
   id: number;
@@ -211,6 +212,25 @@ export default function Component() {
             <SignInButton mode="modal">
               <Button className='bg-primary rounded-lg text-white'>Sign In</Button>
             </SignInButton>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="icon" aria-label="More Options">
+                <EllipsisVertical className="h-5 w-5" />
+              </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+              <DropdownMenuItem asChild className="w-full bg-white text-primary cursor-pointer mb-1">
+                <SignUpButton mode="modal" unsafeMetadata={{ signUpAs: 'seller' }}>
+                  <Button>Sign Up as Seller</Button>
+                </SignUpButton>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild className="w-full bg-white text-primary cursor-pointer">
+                <SignInButton mode="modal">
+                  <Button>Sign In as Seller</Button>
+                </SignInButton>
+              </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </>
         )}
       </div>
