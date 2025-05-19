@@ -19,6 +19,7 @@ const nextConfig = {
       "www.flashfly.net",
       "addcovers.com",
       "i.pinimg.com",
+      'utfs.io'
     ],
   },
 };
