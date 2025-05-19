@@ -1,7 +1,7 @@
 export {}
 
 // Create a type for the roles
-export type Roles = 'customer' | 'seller'
+export type Roles = 'admin'
 
 declare global {
   interface CustomJwtSessionClaims {

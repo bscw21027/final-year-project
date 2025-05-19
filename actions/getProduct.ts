@@ -17,7 +17,9 @@ export async function getProduct(urlName: string) {
   });
 
   if (!product) {
-    throw new Error('Product not found');
+    // Instead of throwing, return null or a custom error
+    return null;
+    // or: return { error: 'Product not found' }
   }
 
   const brand = await getBrand(product.brand);

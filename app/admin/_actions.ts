@@ -6,8 +6,8 @@ import { clerkClient } from '@clerk/nextjs/server'
 export async function setRole(formData: FormData) {
   const client = await clerkClient()
 
-  // Check that the user trying to set the role is an seller
-  if (!checkRole('seller')) {
+  // Check that the user trying to set the role is an admin
+  if (!checkRole('admin')) {
     return { message: 'Not Authorized' }
   }
 

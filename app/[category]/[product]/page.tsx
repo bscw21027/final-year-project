@@ -12,6 +12,10 @@ type PageProps = {
 
 export default async function Page({ params }: PageProps) {
   const product = await getProduct(params.product);
+  if (!product) {
+    // Show a not found message or redirect
+    return <div>Product not found.</div>;
+  }
   const reviews = await getReviews(product.id); 
 
   return (
