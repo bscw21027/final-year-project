@@ -25,7 +25,7 @@ def drop_existing_indexes(db):
 
 def create_text_indexes():
     try:
-        client = MongoClient(os.getenv("MONGO_URI"))
+        client = MongoClient(os.getenv("DATABASE_URL"))
         db = client.fyp
 
         # Drop existing indexes first
@@ -93,7 +93,7 @@ def create_text_indexes():
 def verify_indexes():
     """Check if indexes exist with enhanced verification"""
     try:
-        client = MongoClient(os.getenv("MONGO_URI"))
+        client = MongoClient(os.getenv("DATABASE_URL"))
         db = client.fyp
         
         required_indexes = {

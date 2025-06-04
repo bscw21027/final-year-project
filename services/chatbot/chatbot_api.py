@@ -27,7 +27,7 @@ app.add_middleware(
 
 # MongoDB connection
 try:
-    client = MongoClient(os.getenv("MONGO_URI"))
+    client = MongoClient(os.getenv("DATABASE_URL"))
     db = client.fyp
     logger.info("Connected to MongoDB")
 except Exception as e:
