@@ -205,39 +205,33 @@ async def chat(chat_message: ChatMessage):
             if details:
                 responses.append(format_response(details))
         
-        prompt = f"""
-        You are a friendly shopping assistant for our e-commerce store that sells clothing, 
-        shoes, furniture, electronics, beauty products, and sports equipment.
-        
-        A customer asks: "{chat_message.message}"
-
-        Here are relevant products:
-        {chr(10).join(responses)}
-
-        Please respond naturally like a helpful salesperson:
-        1. Start with a friendly acknowledgment of their request
-        2. Present 1-3 most relevant products (prioritize featured/on sale items)
+        # Generate more natural response
+        prompt = f"""Create a friendly shopping assistant response with these guidelines:
+        1. Start with a warm greeting acknowledging the query
+        2. Present 1-3 most relevant products in bullet points
         3. For each product:
-           - Mention the type (shirt, shoes, furniture, etc.)
-           - Highlight key features they might care about
-           - Note any discounts/savings
-           - Keep it concise (1-2 sentences per product)
-        4. Never mention product IDs or technical details
-        5. Offer help if they need more info or want to see other options
-
-        Example good response:
-        "I'd be happy to help! We have some great options:
-        - The Nike Air Max running shoes are on sale for Rs. 8000 (save Rs. 500) and feature comfortable memory foam insoles
-        - For a more casual look, check out our Fitted polo shirts starting at Rs. 3000 in various colors
-        Let me know if you'd like more details about any of these!"
-
-        Response:
+           - Lead with its name and type
+           - Highlight 1-2 most relevant features
+           - Clearly show pricing
+        4. End with an offer for more help
+        
+        Query: "{chat_message.message}"
+        
+        Products:
+        {chr(10).join(responses)}
+        
+        Example response:
+        "Hi there! Based on your request, I recommend:
+        - Nike Air Max: Premium running shoes with cushioned soles (Rs. 8,500)
+        - Adidas Ultraboost: Lightweight design with great arch support (Rs. 9,200)
+        Need more details on any of these?"
         """
         
         ai_response = client_openai.chat.completions.create(
             model="gpt-3.5-turbo",
             messages=[{"role": "user", "content": prompt}],
-            temperature=0.7  # Slightly more creative responses
+            temperature=0.6  # Slightly more creative responses
+            max_tokens=300
         )
         
         return {
