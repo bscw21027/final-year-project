@@ -1,3 +1,5 @@
+"use client";
+
 import { auth } from '@clerk/nextjs/server';
 import { getProductsByBrand } from '@/actions/getProductsByBrand';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
@@ -8,6 +10,9 @@ import type { BrandProduct } from '@/types/BrandProduct';
 import Image from 'next/image';
 import AddProductDialog from '@/components/BrandPage/AddProductDialog';
 import { getAllCategories } from '@/actions/getAllCategories';
+import { getBrand } from '@/actions/getBrand';
+import EditBrandDialog from '@/components/BrandPage/EditBrandDialog';
+import { useRouter } from 'next/navigation';
 
 const initialProduct = {
   name: '',
@@ -39,6 +44,8 @@ export default async function SellerDashboardClient() {
   // Get products for this brand
   const products: BrandProduct[] = await getProductsByBrand(brandName);
   const categories = await getAllCategories();
+  const brandDetails = await getBrand(brandName);
+  const router = useRouter();
 
   // AddProductDialog should always be visible, and onProductAdded should refresh productList
   // Use productList for all product displays
@@ -88,20 +95,16 @@ export default async function SellerDashboardClient() {
         </Card>
         {/* Brand Card */}
         <Card className="flex-1 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-lg rounded-2xl transition-all hover:shadow-xl min-w-[180px] max-w-[280px]">
-          <CardHeader className="pb-2 flex flex-row items-center justify-between">
+            <CardHeader className="pb-2 flex flex-row items-center justify-between">
             <CardTitle className="text-gray-900 dark:text-gray-100 text-sm font-semibold">Brand</CardTitle>
-            <button
-              className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-gray-200 hover:bg-gray-300 dark:bg-gray-800 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-100 text-xs font-semibold shadow transition"
-              type="button"
-            >
-              {/* Edit icon from react-icons */}
-              <span className="text-base">
-            <svg className="hidden" /> {/* fallback for SSR */}
-            {require('react').createElement(require('react-icons/md').MdEdit)}
-              </span>
-              Edit
-            </button>
-          </CardHeader>
+            <EditBrandDialog
+              brandId={brandDetails?.id || ''}
+              brandName={brandDetails?.name || brandName}
+              profilePicUrl={brandDetails?.profilePicUrl || brandProfilePicUrl}
+              coverPhotoUrl={brandDetails?.coverPhotoUrl || '/images/brand-cover-placeholder.jpg'}
+              onBrandUpdated={() => router.refresh()}
+            />
+            </CardHeader>
           <CardContent>
             <div className="text-base font-semibold text-gray-900 dark:text-gray-100 truncate">{brandName}</div>
             <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">Your Brand</div>
