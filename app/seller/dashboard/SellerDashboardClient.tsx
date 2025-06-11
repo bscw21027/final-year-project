@@ -1,5 +1,3 @@
-"use client";
-
 import { auth } from '@clerk/nextjs/server';
 import { getProductsByBrand } from '@/actions/getProductsByBrand';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
@@ -12,7 +10,6 @@ import AddProductDialog from '@/components/BrandPage/AddProductDialog';
 import { getAllCategories } from '@/actions/getAllCategories';
 import { getBrand } from '@/actions/getBrand';
 import EditBrandDialog from '@/components/BrandPage/EditBrandDialog';
-import { useRouter } from 'next/navigation';
 
 const initialProduct = {
   name: '',
@@ -45,7 +42,6 @@ export default async function SellerDashboardClient() {
   const products: BrandProduct[] = await getProductsByBrand(brandName);
   const categories = await getAllCategories();
   const brandDetails = await getBrand(brandName);
-  const router = useRouter();
 
   // AddProductDialog should always be visible, and onProductAdded should refresh productList
   // Use productList for all product displays
@@ -99,11 +95,9 @@ export default async function SellerDashboardClient() {
             <CardTitle className="text-gray-900 dark:text-gray-100 text-sm font-semibold">Brand</CardTitle>
             <EditBrandDialog
               brandId={brandDetails?.id || ''}
-              brandName={brandDetails?.name || brandName}
-              profilePicUrl={brandDetails?.profilePicUrl || brandProfilePicUrl}
-              coverPhotoUrl={brandDetails?.coverPhotoUrl || '/images/brand-cover-placeholder.jpg'}
-              onBrandUpdated={() => router.refresh()}
-            />
+              brandName={brandName}
+              profilePicUrl={brandProfilePicUrl}
+              coverPhotoUrl={brandDetails?.coverPhotoUrl || '/images/brand-cover-placeholder.jpg'} />
             </CardHeader>
           <CardContent>
             <div className="text-base font-semibold text-gray-900 dark:text-gray-100 truncate">{brandName}</div>

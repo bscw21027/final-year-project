@@ -25,7 +25,6 @@ export default function EditBrandDialog({ brandId, brandName, profilePicUrl, cov
   const [error, setError] = useState("");
   const [updatingProfilePic, setUpdatingProfilePic] = useState(false);
   const [updatingCoverPhoto, setUpdatingCoverPhoto] = useState(false);
-  const [open, setOpen] = useState(false);
 
   const profileUploadBtnRef = useRef<HTMLDivElement>(null);
   const coverUploadBtnRef = useRef<HTMLDivElement>(null);
@@ -50,7 +49,6 @@ export default function EditBrandDialog({ brandId, brandName, profilePicUrl, cov
         throw new Error(error.error || "Failed to update brand");
       }
       onBrandUpdated && onBrandUpdated();
-      setOpen(false); // Close the dialog after successful update
     } catch (err) {
       if (err instanceof Error) {
         setError(err.message);
@@ -63,18 +61,19 @@ export default function EditBrandDialog({ brandId, brandName, profilePicUrl, cov
   };
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog>
       <DialogTrigger asChild>
-        <Button
-          className="flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-md transition"
-          type="button"
-          onClick={() => setOpen(true)}
-        >
-          <span className="text-lg">
+        <button
+              className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-gray-300 hover:bg-gray-400 text-primary text-xs font-semibold shadow transition"
+              type="button"
+            >
+              {/* Plus icon from react-icons */}
+              <span className="text-base">
+            <svg className="hidden" /> {/* fallback for SSR */}
             {require('react').createElement(require('react-icons/md').MdEdit)}
-          </span>
-          Edit Brand
-        </Button>
+              </span>
+              Edit
+            </button>
       </DialogTrigger>
       <DialogContent className="max-w-lg w-full p-0 overflow-hidden rounded-2xl shadow-2xl bg-white dark:bg-gray-900">
         <form onSubmit={handleSubmit} className="p-8 space-y-6">
