@@ -47,72 +47,46 @@ const BrandProductCard: React.FC<BrandProductCardProps> = ({ product, isFavorite
     }
   };
 
-  const borderClass = product.category && (product.category.name.toLowerCase() === 'shoes' || product.category.name.toLowerCase() === 'clothes')
-    ? ''
-    : 'border border-gray-300';
-
-  const fit = product.category && (product.category.name.toLowerCase() === 'shoes' || product.category.name.toLowerCase() === 'clothes')
-    ? 'object-fit'
-    : 'object-contain';
-
-  const padding = product.category && product.category.name.toLowerCase() === 'furniture'
-    ? 'p-4'
-    : product.category && product.category.name.toLowerCase() === 'electronics'
-    ? 'p-12'
-    : product.category && product.category.name.toLowerCase() === 'sports'
-    ? 'p-6'
-    : product.category && product.category.name.toLowerCase() === 'beauty'
-    ? 'p-8'
-    : '';
-
   return (
-    <div onClick={handleCardClick} className={`cursor-pointer group`}>
-      <div className="rounded-lg relative w-full h-5/6 flex items-center justify-center">
-        <div className={`relative w-full h-full rounded-lg ${borderClass}`}>
-          <Image
-            src={product.mainImage}
-            alt={product.name}
-            width={300}
-            height={300}
-            className={`rounded-lg object-fit  ${fit} ${padding}`}
+    <div onClick={handleCardClick} className="hover:bg-[#F5F5F5] hover:cursor-pointer rounded-xl relative w-full h-80 p-4 flex flex-col items-center justify-between transition group bg-[#FAFAFA]">
+      <div className="relative w-full h-44 flex items-center justify-center">
+        <Image
+          src={product.mainImage}
+          alt={product.name}
+          width={200}
+          height={200}
+          className="object-contain rounded-lg w-full h-full max-h-44 bg-white"
+        />
+        <div
+          className="absolute top-2 right-2 rounded-full p-2 bg-[#FAFAFA] cursor-pointer z-10"
+          onClick={(e) => {
+            e.stopPropagation();
+            toggleFavorite();
+          }}
+        >
+          <Heart
+            className={` ${isFavorite ? 'text-red-500' : 'text-primary hover:text-red-700'}`}
+            strokeWidth={1.5}
+            fill={isFavorite ? 'red' : 'none'}
           />
-          <div
-            className="absolute top-4 right-4 rounded-full p-2 bg-[#FAFAFA] cursor-pointer"
-            onClick={(e) => {
-              e.stopPropagation();
-              toggleFavorite();
-            }}
-          >
-            <Heart
-              className={`h-5 w-5 ${isFavorite ? 'text-red-500' : 'text-primary hover:text-red-700'}`}
-              strokeWidth={1.5}
-              fill={isFavorite ? 'red' : 'none'}
-            />
-          </div>
-          {product.discountPrice && (
-            <div className="absolute top-4 left-4 bg-primary text-white text-sm px-2 py-1 rounded-lg">
-              SALE!
-            </div>
-          )}
         </div>
+        {product.discountPrice && (
+          <div className="absolute top-2 left-2 bg-primary text-white text-xs px-2 py-1 rounded-lg z-10">
+            SALE!
+          </div>
+        )}
       </div>
-      <div className="mt-2">
-        <div className='flex flex-row justify-between items-start'>
-          <div>
-            <div className="text-md font-semibold group-hover:underline">{product.name}</div>
-            <div className="text-md text-gray-600">{product.brand}</div>
+      <div className="mt-2 w-full">
+        {product.discountPrice ? (
+          <div className="text-md font-semibold">
+            <span className="text-primary">Rs. {product.discountPrice}</span>
+            <span className="ml-2 line-through text-gray-400">Rs. {product.price}</span>
           </div>
-          <div className="text-right">
-            {product.discountPrice ? (
-              <div className="text-md font-semibold">
-                <div><span className="text-primary"><span className="text-sm">Rs. </span> {product.discountPrice}</span></div>
-                <div><span className="text-md font-normal line-through text-gray-400">{product.price}</span></div>
-              </div>
-            ) : (
-              <div className="text-md font-semibold"><span className="text-sm">Rs. </span> {product.price}</div>
-            )}
-          </div>
-        </div>
+        ) : (
+          <div className="text-md font-semibold">Rs. {product.price}</div>
+        )}
+        <div className="text-md font-semibold line-clamp-1">{product.name}</div>
+        <div className="text-sm text-gray-600 line-clamp-1">{product.brand}</div>
       </div>
     </div>
   );

@@ -62,3 +62,21 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 });
   }
 }
+
+export async function GET(req: NextRequest) {
+  try {
+    const { searchParams } = new URL(req.url);
+    const brand = searchParams.get('brand');
+    if (!brand) {
+      return NextResponse.json({ error: 'Missing brand parameter' }, { status: 400 });
+    }
+    const products = await prisma.product.findMany({
+      where: { brand: { equals: brand, mode: 'insensitive' } },
+      orderBy: { createdAt: 'desc' },
+    });
+    return NextResponse.json(products);
+  } catch (error: any) {
+    console.error('Error fetching products:', error);
+    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 });
+  }
+}

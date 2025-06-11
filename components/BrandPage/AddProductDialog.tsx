@@ -14,10 +14,11 @@ type Category = {
 interface AddProductDialogProps {
   categories: Category[];
   brandName: string;
+  type: string;
   onProductAdded?: () => void;
 }
 
-export default function AddProductDialog({ categories, brandName, onProductAdded }: AddProductDialogProps) {
+export default function AddProductDialog({ categories, brandName, type, onProductAdded }: AddProductDialogProps) {
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({
     name: "",
@@ -132,9 +133,27 @@ export default function AddProductDialog({ categories, brandName, onProductAdded
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="default" className="flex items-center gap-2">
-          <span>+ Add Product</span>
-        </Button>
+        {type === 'a' ? (
+          <button
+              className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow transition"
+              type="button"
+            >
+              {/* Plus icon from react-icons */}
+              <span className="text-base">
+            <svg className="hidden" /> {/* fallback for SSR */}
+            {require('react').createElement(require('react-icons/md').MdAdd)}
+              </span>
+              Add
+            </button>
+        ) : (
+          <Button variant="default" className="flex items-center gap-2">
+        <span className="text-base">
+            <svg className="hidden" /> {/* fallback for SSR */}
+            {require('react').createElement(require('react-icons/md').MdAdd)}
+              </span>
+              Add Product
+          </Button>
+        )}
       </DialogTrigger>
       <DialogContent className="max-w-4xl w-full ">
         <form onSubmit={handleSubmit} className="space-y-4">

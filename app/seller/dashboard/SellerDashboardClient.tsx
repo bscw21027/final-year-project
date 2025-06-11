@@ -40,55 +40,46 @@ export default async function SellerDashboardClient() {
   const products: BrandProduct[] = await getProductsByBrand(brandName);
   const categories = await getAllCategories();
 
+  // AddProductDialog should always be visible, and onProductAdded should refresh productList
+  // Use productList for all product displays
   return (
     <main className="flex-1 py-8">
-    <section className="mb-8 rounded-xl overflow-hidden bg-gradient-to-br from-blue-800 via-blue-700 to-blue-600 text-white shadow-md relative border border-blue-900">
-      <div className="absolute inset-0 opacity-5 bg-[url('/images/dashboard-bg.svg')] bg-cover bg-center pointer-events-none" />
-      <div className="relative z-10 flex flex-col md:flex-row items-center gap-6 px-8 py-6">
-        <div className="flex-shrink-0">
-          <Image
-            src={brandProfilePicUrl}
-            alt="Brand Logo"
-            width={80}
-            height={80}
-            className="w-20 h-20 object-cover rounded-full border-2 border-white/70 shadow bg-white/70"
-            priority
-          />
+      <section className="mb-8 rounded-xl overflow-hidden bg-gradient-to-br from-blue-800 via-blue-700 to-blue-600 text-white shadow-md relative border border-blue-900">
+        <div className="absolute inset-0 opacity-5 bg-[url('/images/dashboard-bg.svg')] bg-cover bg-center pointer-events-none" />
+        <div className="relative z-10 flex flex-col md:flex-row items-center gap-6 px-8 py-6">
+          <div className="flex-shrink-0">
+            <Image
+              src={brandProfilePicUrl}
+              alt="Brand Logo"
+              width={80}
+              height={80}
+              className="w-20 h-20 object-cover rounded-full border-2 border-white/70 shadow bg-white/70"
+              priority
+            />
+          </div>
+          <div className="flex-1">
+            <h1 className="text-2xl md:text-3xl font-bold mb-1 tracking-tight flex items-center gap-2">
+              {user.firstName ? (
+                <>
+                  Welcome, <span className="text-blue-100">{user.firstName}</span>
+                </>
+              ) : (
+                'Welcome'
+              )}
+              <span className="inline-block animate-wave origin-[70%_70%]">👋</span>
+            </h1>
+            <p className="text-base text-blue-100/80 mb-1">
+              Manage your <span className="font-semibold text-yellow-50">{brandName}</span> store dashboard.
+            </p>
+          </div>
         </div>
-        <div className="flex-1">
-          <h1 className="text-2xl md:text-3xl font-bold mb-1 tracking-tight flex items-center gap-2">
-            {user.firstName ? (
-              <>
-                Welcome, <span className="text-blue-100">{user.firstName}</span>
-              </>
-            ) : (
-              'Welcome'
-            )}
-            <span className="inline-block animate-wave origin-[70%_70%]">👋</span>
-          </h1>
-          <p className="text-base text-blue-100/80 mb-1">
-            Manage your <span className="font-semibold text-yellow-50">{brandName}</span> store dashboard.
-          </p>
-        </div>
-      </div>
-    </section>
-      {/* Linear cards row aligned to extreme left */}
+      </section>
       <div className="flex gap-4 mb-8 w-full max-w-2xl">
         {/* Products Card */}
         <Card className="flex-1 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-lg rounded-2xl transition-all hover:shadow-xl min-w-[180px] max-w-[280px]">
           <CardHeader className="pb-2 flex flex-row items-center justify-between">
             <CardTitle className="text-gray-900 dark:text-gray-100 text-sm font-semibold">Products</CardTitle>
-            <button
-              className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow transition"
-              type="button"
-            >
-              {/* Plus icon from react-icons */}
-              <span className="text-base">
-            <svg className="hidden" /> {/* fallback for SSR */}
-            {require('react').createElement(require('react-icons/md').MdAdd)}
-              </span>
-              Add
-            </button>
+            <AddProductDialog categories={categories} brandName={brandName} type='a' />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-blue-700 dark:text-blue-400">{products.length}</div>
@@ -116,14 +107,11 @@ export default async function SellerDashboardClient() {
             <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">Your Brand</div>
           </CardContent>
         </Card>
-          </div>
-      {/* Products section below cards */}
+      </div>
       <div className="w-full">
         <div className="mb-6 flex items-center justify-between">
           <h2 className="text-2xl font-semibold">Products</h2>
-          {products.length > 0 && (
-            <AddProductDialog categories={categories} brandName={brandName} />
-          )}
+          <AddProductDialog categories={categories} brandName={brandName} type='b' />
         </div>
         <div className="mt-8">
           {products.length === 0 ? (
@@ -133,7 +121,7 @@ export default async function SellerDashboardClient() {
               </svg>
               <div className="text-xl font-semibold text-gray-700 dark:text-gray-200 mb-2">No products found</div>
               <div className="text-base text-gray-500 dark:text-gray-400 mb-4">Start by adding your first product to your brand!</div>
-              <AddProductDialog categories={categories} brandName={brandName} />
+              <AddProductDialog categories={categories} brandName={brandName} type='b' />
             </div>
           ) : (
             <BrandProducts products={products} />
