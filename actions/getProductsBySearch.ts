@@ -1,3 +1,4 @@
+import { getCategoryId } from '@/lib/categories'
 import { Product } from "@/types/Product"
 
 export async function getProductsBySearch(query: string, category: string): Promise<Product[]> {
@@ -9,13 +10,37 @@ export async function getProductsBySearch(query: string, category: string): Prom
       throw new Error('Elasticsearch configuration missing')
     }
 
-    const categoryFilter = category !== 'all' ? [
-      {
-        term: {
-          "categoryId": category
+    const categoryId = category !== 'all' ? getCategoryId(category) : null
+
+    const body: Record<string, any> = {
+      query: {
+        bool: {
+          must: [
+            {
+              bool: {
+                should: [
+                  {
+                    multi_match: {
+                      query: query,
+                      fields: ["name^3", "brand^2", "type", "tags", "description"],
+                      fuzziness: "AUTO"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
         }
-      }
-    ] : []
+      },
+      size: 100
+    }
+
+    // Add category filter if provided
+    if (categoryId) {
+      body.query.bool.must.push({
+        term: { "categoryId": categoryId }
+      })
+    }
 
     const response = await fetch(`${elasticsearchUrl}/products_1/_search`, {
       method: 'POST',
@@ -23,28 +48,7 @@ export async function getProductsBySearch(query: string, category: string): Prom
         'Content-Type': 'application/json',
         'Authorization': `Basic ${Buffer.from(`elastic:${elasticsearchPassword}`).toString('base64')}`
       },
-      body: JSON.stringify({
-        query: {
-          bool: {
-            must: [
-              {
-                bool: {
-                  should: [
-                    {
-                      multi_match: {
-                        query: query,
-                        fields: ["name^3", "brand^2", "type", "tags", "description"],
-                        fuzziness: "AUTO"
-                      }
-                    }
-                  ]
-                }
-              },
-              ...categoryFilter
-            ]
-          }
-        }
-      })
+      body: JSON.stringify(body)
     })
 
     if (!response.ok) {
@@ -55,12 +59,8 @@ export async function getProductsBySearch(query: string, category: string): Prom
     return data.hits.hits.map((hit: any) => ({
       id: hit._id,
       ...hit._source,
-      // Ensure the returned data matches your Product type
-      category: hit._source.categoryId || 'unknown',
-      mainImage: hit._source.images?.[0] || '/default-product-image.jpg',
-      price: hit._source.price || 0,
-      discountPrice: hit._source.discountPrice || null,
-      // Add any other required fields from your Product type
+      category: category, // Use the category name from the mapping
+      mainImage: hit._source.images?.[0] || '/default-product-image.jpg'
     }))
   } catch (error) {
     console.error('Search error:', error)

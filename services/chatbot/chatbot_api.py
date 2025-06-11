@@ -230,7 +230,7 @@ async def chat(chat_message: ChatMessage):
         ai_response = client_openai.chat.completions.create(
             model="gpt-3.5-turbo",
             messages=[{"role": "user", "content": prompt}],
-            temperature=0.6  # Slightly more creative responses
+            temperature=0.6,  # Slightly more creative responses
             max_tokens=300
         )
         

@@ -34,3 +34,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# python
+__pycache__/
+.pyc
+*.cfg
+*.bat
+*.ps1
+*.exe
+
