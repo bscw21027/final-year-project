@@ -6,6 +6,8 @@ import { redirect } from 'next/navigation';
 import { getUserById } from '@/lib/users';
 import type { BrandProduct } from '@/types/BrandProduct';
 import Image from 'next/image';
+import AddProductDialog from '@/components/BrandPage/AddProductDialog';
+import { getAllCategories } from '@/actions/getAllCategories';
 
 const initialProduct = {
   name: '',
@@ -36,6 +38,7 @@ export default async function SellerDashboardClient() {
 
   // Get products for this brand
   const products: BrandProduct[] = await getProductsByBrand(brandName);
+  const categories = await getAllCategories();
 
   return (
     <main className="flex-1 py-8">
@@ -119,15 +122,7 @@ export default async function SellerDashboardClient() {
         <div className="mb-6 flex items-center justify-between">
           <h2 className="text-2xl font-semibold">Products</h2>
           {products.length > 0 && (
-            <button
-              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow transition"
-              type="button"
-            >
-              <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" className="w-4 h-4">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4v16m8-8H4" />
-              </svg>
-              Add Product
-            </button>
+            <AddProductDialog categories={categories} brandName={brandName} />
           )}
         </div>
         <div className="mt-8">
@@ -138,12 +133,7 @@ export default async function SellerDashboardClient() {
               </svg>
               <div className="text-xl font-semibold text-gray-700 dark:text-gray-200 mb-2">No products found</div>
               <div className="text-base text-gray-500 dark:text-gray-400 mb-4">Start by adding your first product to your brand!</div>
-              <button
-                className="px-5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow transition"
-                type="button"
-              >
-                Add Product
-              </button>
+              <AddProductDialog categories={categories} brandName={brandName} />
             </div>
           ) : (
             <BrandProducts products={products} />
