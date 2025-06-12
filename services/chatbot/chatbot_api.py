@@ -13,14 +13,17 @@ import logging
 load_dotenv()
 app = FastAPI()
 
-# Simple logging
-logging.basicConfig(level=logging.INFO)
+# Enhanced logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+)
 logger = logging.getLogger(__name__)
 
 # CORS (allow your Next.js frontend)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],  # Change to your frontend URL
+    allow_origins=["http://localhost:3000"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -42,153 +45,167 @@ class ChatMessage(BaseModel):
     message: str
     conversation_id: Optional[str] = None
 
-# Core chatbot functions
+# Enhanced product search
 def search_products(query: str) -> List[dict]:
-    """Enhanced text search for products with better relevance scoring"""
-    return list(db.Product.find(
-        {"$text": {"$search": query}},
-        {"score": {"$meta": "textScore"}}
-    ).sort([
-        ("featured", -1),  # Featured products first
-        ("score", {"$meta": "textScore"}),
-        ("rating", -1)  # Higher rated products first
-    ]).limit(5))  # Return more products for better selection
+    """Enhanced text search with better relevance scoring"""
+    return list(db.Product.aggregate([
+        {
+            "$match": {
+                "$text": {"$search": query},
+                "price": {"$gt": 0}  # Ensure valid products
+            }
+        },
+        {
+            "$lookup": {
+                "from": "Brand",
+                "localField": "brand",
+                "foreignField": "name",
+                "as": "brand_info"
+            }
+        },
+        {
+            "$lookup": {
+                "from": "Category",
+                "localField": "categoryId",
+                "foreignField": "_id",
+                "as": "category_info"
+            }
+        },
+        {
+            "$addFields": {
+                "score": {"$meta": "textScore"},
+                "brand_info": {"$arrayElemAt": ["$brand_info", 0]},
+                "category_info": {"$arrayElemAt": ["$category_info", 0]},
+                "discountPercent": {
+                    "$cond": [
+                        {"$gt": ["$discountPrice", 0]},
+                        {"$round": [
+                            {"$multiply": [
+                                {"$divide": [
+                                    {"$subtract": ["$price", "$discountPrice"]},
+                                    "$price"
+                                ]},
+                                100
+                            ]},
+                            0
+                        ]},
+                        0
+                    ]
+                }
+            }
+        },
+        {
+            "$sort": {
+                "featured": -1,
+                "score": {"$meta": "textScore"},
+                "rating": -1,
+                "ratingCount": -1
+            }
+        },
+        {"$limit": 5}
+    ]))
 
-def get_product_details(product_id) -> dict:
-    """Get product with related info"""
-    product = db.Product.find_one({"_id": product_id})
-    if not product:
-        return None
-    
-    return {
-        "product": product,
-        "brand": db.Brand.find_one({"name": product.get("brand")}),
-        "category": db.Category.find_one({"_id": product.get("categoryId")}),
-        "reviews": list(db.Review.find({"productId": product_id}).limit(3))  # Get more reviews
-    }
+def get_product_reviews(product_id) -> List[dict]:
+    """Get top positive reviews for a product"""
+    return list(db.Review.find(
+        {"productId": product_id, "rating": {"$gte": 4}}
+    ).sort("rating", -1).limit(2))
 
-def get_product_type_description(product_type: str) -> str:
-    """Returns a friendly description for different product types"""
-    type_mapping = {
-        "Polo": "polo shirt",
-        "Running Shoes": "running shoes",
-        "Sneakers": "sneakers",
-        "Shoes": "shoes",
-        "Sweater": "sweater",
-        "Drawers": "chest of drawers",
-        "Tables": "desk",
-        "Chair": "chair",
-        "Chairs": "chair",
-        "Beds": "bed",
-        "Sofas": "sofa",
-        "Freezers": "freezer",
-        "Smartphones": "smartphone",
-        "Coffee Makers": "coffee maker",
-        "Refrigerators": "refrigerator",
-        "Ovens": "oven",
-        "Tablets": "tablet",
-        "Filter": "beauty filter product",
-        "Serums": "serum",
-        "Lip Balm": "lip balm",
-        "Moisturizer": "moisturizer",
-        "Concealer": "concealer",
-        "Blush": "blush",
-        "Bronzer": "bronzer",
-        "Highlighter": "highlighter",
-        "Lip Liner": "lip liner",
-        "Bats": "bat",
-        "Golf Clubs": "golf club set",
-        "Footballs": "football",
-        "Football Gloves": "football gloves",
-        "Soccer Goals": "soccer goal",
-        "Helmets": "helmet"
-    }
-    return type_mapping.get(product_type, product_type.lower())
+def format_price(price: Optional[float]) -> str:
+    """Safely format price, handling None values"""
+    if price is None:
+        return "Price not available"
+    return "Rs. {:,}".format(price)
 
-def format_response(product_data: dict) -> str:
-    """Enhanced natural language product description"""
-    p = product_data["product"]
-    product_type = get_product_type_description(p.get("type", ""))
+def format_product_response(product: dict) -> str:
+    """Enhanced natural language product description with better formatting"""
+    # Basic info
+    response = f"✨ {product.get('name', 'Unnamed Product')}"
+    if product.get('type'):
+        response += f" ({product['type']})"
     
-    # Start with product name and type
-    description = f"We have the '{p.get('name', 'this item')}' {product_type}"
+    # Brand info if available
+    if product.get('brand_info', {}).get('name'):
+        response += f"\n🏷️ Brand: {product['brand_info']['name']}"
     
-    # Add brand information if available
-    if product_data["brand"]:
-        brand_name = product_data["brand"].get("name")
-        description += f" from {brand_name}" if brand_name else ""
+    # Safely handle pricing information
+    price = product.get('price')
+    discount_price = product.get('discountPrice')
     
-    # Add price information
-    if p.get('discountPrice'):
-        savings = p.get('price', 0) - p.get('discountPrice', 0)
-        description += f", currently on sale for Rs. {p.get('discountPrice')} (save Rs. {savings})"
+    if discount_price is not None and price is not None and price > 0:
+        try:
+            discount_percent = round(((price - discount_price) / price) * 100)
+            response += (
+                f"\n💰 Price: {format_price(discount_price)} "
+                f"(SAVE {discount_percent}% from {format_price(price)})"
+            )
+        except (TypeError, ZeroDivisionError):
+            response += f"\n💰 Price: {format_price(price)}"
+    elif price is not None:
+        response += f"\n💰 Price: {format_price(price)}"
     else:
-        description += f", priced at Rs. {p.get('price')}"
+        response += "\n💰 Price: Not available"
     
-    # Add variants if applicable to product type
+    # Variants - made more robust
     variant_info = []
-    if p.get('color'):
-        colors = p['color']
-        if len(colors) > 3:
-            variant_info.append(f"{len(colors)} color options")
-        else:
-            variant_info.append(f"{', '.join(colors)} color{'s' if len(colors) > 1 else ''}")
+    if product.get('color'):
+        colors = [c for c in product['color'] if c]  # Filter out None/empty
+        if colors:
+            variant_info.append(f"🎨 Colors: {', '.join(colors[:3])}" + 
+                              ("..." if len(colors) > 3 else ""))
     
-    if p.get('size') and p['type'] not in ['Smartphones', 'Tablets', 'Electronics']:
-        sizes = p['size']
-        if len(sizes) > 3:
-            variant_info.append(f"{len(sizes)} size options")
-        else:
-            variant_info.append(f"size{'s' if len(sizes) > 1 else ''} {', '.join(sizes)}")
+    if product.get('size'):
+        sizes = [str(s) for s in product['size'] if s is not None]  # Convert to string and filter
+        if sizes:
+            variant_info.append(f"📏 Sizes: {', '.join(sizes[:3])}" + 
+                              ("..." if len(sizes) > 3 else ""))
     
     if variant_info:
-        description += f", available in {' and '.join(variant_info)}"
+        response += "\n" + " | ".join(variant_info)
     
-    # Add key features for different product categories
-    if p.get('features'):
-        notable_features = []
-        for feature in p['features'][:3]:  # Show max 3 features
-            if "water" in feature.lower() or "weather" in feature.lower():
-                notable_features.append("weather-resistant")
-            elif "memory" in feature.lower() and "foam" in feature.lower():
-                notable_features.append("memory foam comfort")
-            elif "lightweight" in feature.lower():
-                notable_features.append("lightweight design")
-            elif "durable" in feature.lower():
-                notable_features.append("durable construction")
-            else:
-                notable_features.append(feature)
-        
-        description += f". Key features include: {', '.join(notable_features)}"
+    # Key features - made more robust
+    if product.get('features'):
+        features = [f for f in product['features'] if f]  # Filter out None/empty
+        if features:
+            response += "\n🔍 Features:"
+            for feature in features[:3]:
+                try:
+                    response += f"\n   • {feature.capitalize()}"
+                except AttributeError:
+                    continue  # Skip if feature isn't a string
     
-    # Add rating if available
-    if p.get('rating'):
-        rating = p.get('rating')
-        rating_count = p.get('ratingCount', 0)
-        
-        if rating >= 4.5 and rating_count >= 10:
-            description += f". Highly rated with {rating}/5 stars"
-        elif rating >= 4 and rating_count >= 5:
-            description += f". Well-rated with {rating}/5 stars"
-        elif rating_count > 0:
-            description += f". Rated {rating}/5 stars"
-        
-        if rating_count >= 50:
-            description += f" from {rating_count} happy customers"
-        elif rating_count >= 10:
-            description += f" from {rating_count} reviews"
+    # Ratings - made more robust
+    rating = product.get('rating')
+    rating_count = product.get('ratingCount')
     
-    # Add notable reviews if available
-    if product_data["reviews"]:
-        positive_reviews = [r for r in product_data["reviews"] if r.get("rating", 0) >= 4]
-        if positive_reviews:
-            description += ". Customers say:"
-            for review in positive_reviews[:2]:  # Show max 2 positive reviews
-                description += f"\n- \"{review.get('comment', 'Great product').strip()}\""
+    if rating is not None and rating_count is not None:
+        try:
+            stars = "⭐" * int(round(float(rating)))
+            response += (
+                f"\n🌟 Rating: {stars} ({rating}/5 from "
+                f"{rating_count} reviews)"
+            )
+        except (TypeError, ValueError):
+            pass  # Skip if rating isn't numeric
     
-    return description
+    # Reviews - made more robust
+    reviews = product.get('reviews', [])
+    if reviews:
+        response += "\n💬 What customers say:"
+        for review in reviews[:2]:  # Limit to 2 reviews
+            if review.get('comment'):
+                comment = str(review['comment']).strip()
+                if comment:
+                    response += f"\n   - \"{comment[:100]}" + \
+                               ("...\"" if len(comment) > 100 else "\"")
+    
+    # Category context
+    if product.get('category_info', {}).get('name'):
+        response += f"\n📦 Category: {product['category_info']['name']}"
+    
+    return response
 
-# API Endpoint
+# Enhanced API Endpoint
 @app.post("/chat")
 async def chat(chat_message: ChatMessage):
     try:
@@ -196,68 +213,77 @@ async def chat(chat_message: ChatMessage):
         
         if not products:
             return {
-                "response": "I couldn't find any matching products. Could you describe what you're looking for differently?"
+                "response": "I couldn't find matching products. Could you try different words or ask about:\n"
+                           "- Specific brands\n- Product types\n- Price ranges\n- Features you want?"
             }
         
-        responses = []
+        # Format products for display
+        formatted_products = []
         for product in products[:3]:  # Show top 3 most relevant
-            details = get_product_details(product["_id"])
-            if details:
-                responses.append(format_response(details))
+            formatted_products.append({
+                "id": str(product["_id"]),
+                "summary": format_product_response(product),
+                "images": product.get("images", [])[:1]  # First image for preview
+            })
         
-        # Generate more natural response
-        prompt = f"""Create a friendly shopping assistant response with these guidelines:
-        1. Start with a warm greeting acknowledging the query
-        2. Present 1-3 most relevant products in bullet points
-        3. For each product:
-           - Lead with its name and type
-           - Highlight 1-2 most relevant features
-           - Clearly show pricing
-        4. End with an offer for more help
-        
-        Query: "{chat_message.message}"
-        
+        # Generate AI response
+        prompt = f"""You're a helpful shopping assistant. Format responses with these rules:
+        1. Start with a brief friendly acknowledgment (1 sentence max)
+        2. Present 2-3 best options with:
+        - Clear bullet points (use •)
+        - 1-2 key features only
+        - Show both original and discounted prices when available
+        - Rating if above 3.5/5 unless rating of product is asked directly
+        3. Keep entire response under 100 words
+        4. Never list more than 3 products
+        5. End by offering help
+
+        Example format:
+        "Great choice! Here are our top picks:
+        • Nike Air Max (Rs. 8,000 → Rs. 7,200) - Lightweight with arch support ★4.2
+        • Adidas Runner (Rs. 6,500) - Cushioned soles, breathable 
+
+        Current query: "{chat_message.message}"
+
         Products:
-        {chr(10).join(responses)}
-        
-        Example response:
-        "Hi there! Based on your request, I recommend:
-        - Nike Air Max: Premium running shoes with cushioned soles (Rs. 8,500)
-        - Adidas Ultraboost: Lightweight design with great arch support (Rs. 9,200)
-        Need more details on any of these?"
-        """
+        {"---".join([p['summary'] for p in formatted_products])}
+
+        Response:"""
         
         ai_response = client_openai.chat.completions.create(
             model="gpt-3.5-turbo",
             messages=[{"role": "user", "content": prompt}],
-            temperature=0.6,  # Slightly more creative responses
+            temperature=0.7,
             max_tokens=300
         )
         
         return {
-            "response": ai_response.choices[0].message.content
+            "response": ai_response.choices[0].message.content,
+            "products": formatted_products
         }
     
     except Exception as e:
-        logger.error(f"Chat error: {e}")
+        logger.error(f"Chat error: {e}", exc_info=True)
         return {
-            "response": "I'm having trouble answering right now. Please try again later."
+            "response": "Sorry, I'm having trouble answering. Please try again later or ask differently.",
+            "products": []
         }
 
 # Health check
 @app.get("/health")
 async def health_check():
     try:
-        client_openai.models.list()  # Test OpenAI connection
+        client_openai.models.list()
         return {
             "status": "ok",
             "database": "connected",
             "openai": "connected"
         }
-    except:
+    except Exception as e:
+        logger.error(f"Health check failed: {e}")
         return {
-            "status": "partial",
-            "database": "connected",
+            "status": "error",
+            "database": "connected" if db else "disconnected",
             "openai": "disconnected"
         }
 
