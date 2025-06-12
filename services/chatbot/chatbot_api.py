@@ -8,6 +8,7 @@ from dotenv import load_dotenv
 from pymongo import MongoClient
 from openai import OpenAI
 import logging
+import httpx
 
 # Basic setup
 load_dotenv()
@@ -23,7 +24,7 @@ logger = logging.getLogger(__name__)
 # CORS (allow your Next.js frontend)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=["https://fypmarket.vercel.app"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -38,7 +39,10 @@ except Exception as e:
     raise
 
 # OpenAI setup
-client_openai = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+client_openai = OpenAI(
+    api_key=os.getenv("OPENAI_API_KEY"),
+    http_client=httpx.Client(timeout=60.0)  # Added timeout
+)
 
 # Data models
 class ChatMessage(BaseModel):
