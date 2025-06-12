@@ -87,13 +87,18 @@ export default function ChatWindow({ onClose }: { onClose: () => void }) {
           messages.map((msg, index) => (
             <div
               key={index}
-              className={`mb-3 p-3 rounded-lg max-w-[80%] ${
+              className={`mb-3 p-3 rounded-lg max-w-[80%] text-sm ${
                 msg.sender === "user"
                   ? "ml-auto bg-blue-100 text-blue-900"
                   : "mr-auto bg-gray-100 text-gray-900"
               }`}
             >
-              {msg.text}
+              {msg.text.split("\n").map((line, i) => (
+                <span key={i}>
+                  {line}
+                  <br />
+                </span>
+              ))}
             </div>
           ))
         )}
