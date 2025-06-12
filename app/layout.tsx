@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { ClerkProvider } from "@clerk/nextjs";
-import Chatbot from "@/components/Chatbot/chatbot";
+import Chatbot from "@/components/Chatbot/Chatbot";
 
 const inter = Inter({ subsets: ["latin"] });
 
