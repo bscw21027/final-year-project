@@ -63,8 +63,28 @@ const specificationsData: { [key: string]: Specification[] } = {
     ],
 };
 
+const mergeAllSpecifications = () => {
+    const merged: { [title: string]: Specification } = {};
+    Object.values(specificationsData).forEach(specArr => {
+        specArr.forEach(spec => {
+            if (spec.isSlider) {
+                merged[spec.title] = { ...spec, isSlider: true };
+            } else if (spec.options) {
+                if (!merged[spec.title]) {
+                    merged[spec.title] = { ...spec, options: [...spec.options] };
+                } else {
+                    merged[spec.title].options = Array.from(new Set([...(merged[spec.title].options || []), ...spec.options]))
+                }
+            }
+        });
+    });
+    return Object.values(merged);
+};
+
 const Specifications: React.FC<SpecificationsProps> = ({ category, products }) => {
-    const specifications = specificationsData[category] || [];
+    const specifications = category === 'all'
+        ? mergeAllSpecifications()
+        : specificationsData[category] || [];
     const [openDropdown, setOpenDropdown] = useState<string | null>(null);
     const [selectedOptions, setSelectedOptions] = useState<{ [key: string]: string[] }>({});
     const [priceRange, setPriceRange] = useState<[number, number]>([0, 10000]);

@@ -1,12 +1,22 @@
-export const CATEGORY_MAP: Record<string, string> = {
-    clothing: '6773125d313458ceb6bbe931',
-    shoes: '6773125d313458ceb6bbe935',
-    electronics: '6773125e313458ceb6bbe939',
-    furniture: '6773125e313458ceb6bbe93d',
-    sports: '6773125e313458ceb6bbe941',
-    beauty: '6773125f313458ceb6bbe945'
+import { getAllCategories } from '@/actions/getAllCategories'
+
+// Returns a map of category names to IDs from the database
+export async function getAllCategoriesMap(): Promise<Record<string, string>> {
+    const categories = await getAllCategories();
+    const map: Record<string, string> = {};
+    for (const cat of categories) {
+        map[cat.name] = cat.id;
+    }
+    return map;
 }
 
-export function getCategoryId(categoryName: string): string | null {
-    return CATEGORY_MAP[categoryName] || null
+// Returns the category ID for a given name, or null if not found
+export async function getCategoryId(categoryNameOrId: string): Promise<string | null> {
+    const categories = await getAllCategories();
+    // If it's already an ID, return it if it exists
+    const byId = categories.find(cat => cat.id === categoryNameOrId);
+    if (byId) return byId.id;
+    // Otherwise, try by name
+    const byName = categories.find(cat => cat.name === categoryNameOrId);
+    return byName ? byName.id : null;
 }

@@ -68,7 +68,7 @@ export async function GET(request: Request) {
       })
     }
 
-    console.log('Request body:', JSON.stringify(body, null, 2)) // Debug log
+    // console.log('Request body:', JSON.stringify(body, null, 2)) // Debug log
 
     const response = await fetch(searchUrl, {
       method: 'POST',
@@ -86,7 +86,7 @@ export async function GET(request: Request) {
     }
 
     const data = await response.json()
-    console.log('Elasticsearch response:', data) // Debug log
+    // console.log('Elasticsearch response:', data) // Debug log
 
     const suggestions = data.hits.hits.map((hit: any) => {
       const source = hit._source

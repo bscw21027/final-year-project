@@ -10,7 +10,8 @@ export async function getProductsBySearch(query: string, category: string): Prom
       throw new Error('Elasticsearch configuration missing')
     }
 
-    const categoryId = category !== 'all' ? getCategoryId(category) : null
+    const categoryId = category !== 'all' ? await getCategoryId(category) : null
+    // console.log('Search query:', query, '| category:', category, '| categoryId:', categoryId)
 
     const body: Record<string, any> = {
       query: {
@@ -20,13 +21,22 @@ export async function getProductsBySearch(query: string, category: string): Prom
               bool: {
                 should: [
                   {
+                    wildcard: {
+                      name: {
+                        value: `*${query.toLowerCase().split('').join('*')}*`,
+                        case_insensitive: true
+                      }
+                    }
+                  },
+                  {
                     multi_match: {
                       query: query,
                       fields: ["name^3", "brand^2", "type", "tags", "description"],
                       fuzziness: "AUTO"
                     }
                   }
-                ]
+                ],
+                minimum_should_match: 1
               }
             }
           ]
@@ -41,8 +51,13 @@ export async function getProductsBySearch(query: string, category: string): Prom
         term: { "categoryId": categoryId }
       })
     }
+    // Debug: log the final query body
+    // console.log('Elasticsearch query body:', JSON.stringify(body, null, 2));
 
-    const response = await fetch(`${elasticsearchUrl}/products_1/_search`, {
+    // Ensure no double slash in URL
+    const url = `${elasticsearchUrl}`.replace(/\/+$/, '') + '/products_1/_search';
+    // console.log('Elasticsearch final URL:', url);
+    const response = await fetch(url, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -52,10 +67,13 @@ export async function getProductsBySearch(query: string, category: string): Prom
     })
 
     if (!response.ok) {
+      const errorText = await response.text();
+      // console.error('Elasticsearch error response:', errorText);
       throw new Error('Search request failed')
     }
 
     const data = await response.json()
+    // console.log('Elasticsearch search response:', JSON.stringify(data, null, 2));
     return data.hits.hits.map((hit: any) => ({
       id: hit._id,
       ...hit._source,

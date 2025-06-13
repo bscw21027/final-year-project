@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState, useEffect } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
@@ -26,7 +28,7 @@ const ProductList: React.FC<ProductListProps> = ({ category, products, sortBy })
   const productsPerPage = 9;
 
   useEffect(() => {
-    const queryPage = parseInt(searchParams.get('page') || '1');
+    const queryPage = parseInt(searchParams?.get('page') || '1');
     setCurrentPage(queryPage);
   }, [searchParams]);
 
@@ -57,7 +59,7 @@ const ProductList: React.FC<ProductListProps> = ({ category, products, sortBy })
 
   const paginate = (pageNumber: number) => {
     setCurrentPage(pageNumber);
-    const params = new URLSearchParams(searchParams.toString());
+    const params = new URLSearchParams((searchParams ? searchParams.toString() : ""));
     params.set('page', pageNumber.toString());
     window.history.pushState({}, '', `${pathname}?${params.toString()}`);
   };

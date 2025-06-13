@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { getCategoryId, CATEGORY_MAP } from '@/lib/categories'
 import {
   Select,
   SelectContent,
@@ -10,15 +9,41 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { SearchIcon, Shirt, Footprints, Monitor, Dumbbell, WandSparkles, Sofa, List } from 'lucide-react'
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 
 export default function Searchbar() {
   const router = useRouter()
+  const searchParams = useSearchParams()
   const [category, setCategory] = useState('all')
   const [suggestions, setSuggestions] = useState<any[]>([])
   const [searchQuery, setSearchQuery] = useState('')
   const [isSuggestionsOpen, setIsSuggestionsOpen] = useState(false)
+  const [categorySlugMap, setCategorySlugMap] = useState<Record<string, string>>({})
+  const [categories, setCategories] = useState<{ name: string; id: string }[]>([])
   const searchRef = useRef<HTMLDivElement>(null)
+
+  // Fetch categories from API on mount
+  useEffect(() => {
+    async function fetchCategories() {
+      try {
+        const res = await fetch('/api/categories')
+        const data = await res.json()
+        // Build array for dropdown
+        const catArr = Object.entries(data.map || {}).map(([name, id]) => ({ name, id: String(id) }))
+        setCategories(catArr)
+        // Build reverse map: id -> name
+        const slugMap: Record<string, string> = {}
+        for (const [name, id] of Object.entries(data.map || {})) {
+          slugMap[id as string] = name
+        }
+        setCategorySlugMap(slugMap)
+      } catch (e) {
+        setCategories([])
+        setCategorySlugMap({})
+      }
+    }
+    fetchCategories()
+  }, [])
 
   // Close suggestions when clicking outside
   useEffect(() => {
@@ -45,6 +70,15 @@ export default function Searchbar() {
     return () => clearTimeout(timer)
   }, [searchQuery])
 
+  // Set category from URL on mount (for search page), but only if category is 'all' (default)
+  useEffect(() => {
+    if (!searchParams) return;
+    const urlCategory = searchParams.get('category')
+    if (urlCategory && category === 'all') {
+      setCategory(urlCategory)
+    }
+  }, [searchParams])
+
   const fetchSuggestions = async (query: string) => {
     if (!query) {
       setSuggestions([])
@@ -52,7 +86,10 @@ export default function Searchbar() {
     }
 
     try {
-      const categoryId = category !== 'all' ? getCategoryId(category) : null
+      let categoryId: string | null = null
+      if (category !== 'all') {
+        categoryId = category
+      }
       const response = await fetch(
         `/api/search/autocomplete?q=${encodeURIComponent(query)}${categoryId ? `&categoryId=${categoryId}` : ''}`
       )
@@ -73,10 +110,7 @@ export default function Searchbar() {
 
   // Helper to get category slug by categoryId
   function getCategorySlugById(categoryId: string): string {
-    for (const [slug, id] of Object.entries(CATEGORY_MAP)) {
-      if (id === categoryId) return slug
-    }
-    return 'all'
+    return categorySlugMap[categoryId] || 'all'
   }
 
   const handleSuggestionClick = (suggestion: any) => {
@@ -112,24 +146,17 @@ export default function Searchbar() {
               <SelectItem value="all">
                 <List className="inline-block mr-2" /> All Categories
               </SelectItem>
-              <SelectItem value="clothing">
-                <Shirt className="inline-block mr-2" /> Clothes
-              </SelectItem>
-              <SelectItem value="shoes">
-                <Footprints className="inline-block mr-2" /> Shoes
-              </SelectItem>
-              <SelectItem value="electronics">
-                <Monitor className="inline-block mr-2" /> Electronics
-              </SelectItem>
-              <SelectItem value="sports">
-                <Dumbbell className="inline-block mr-2" /> Sports
-              </SelectItem>
-              <SelectItem value="beauty">
-                <WandSparkles className="inline-block mr-2" /> Beauty
-              </SelectItem>
-              <SelectItem value="furniture">
-                <Sofa className="inline-block mr-2" /> Furniture
-              </SelectItem>
+              {categories.map((cat) => (
+                <SelectItem key={cat.id} value={cat.id}>
+                  {cat.name === 'Clothes' && <Shirt className="inline-block mr-2" />}
+                  {cat.name === 'Shoes' && <Footprints className="inline-block mr-2" />}
+                  {cat.name === 'Electronics' && <Monitor className="inline-block mr-2" />}
+                  {cat.name === 'Sports' && <Dumbbell className="inline-block mr-2" />}
+                  {cat.name === 'Furniture' && <Sofa className="inline-block mr-2" />}
+                  {cat.name === 'Beauty' && <WandSparkles className="inline-block mr-2" />}
+                  {cat.name}
+                </SelectItem>
+              ))}
             </SelectContent>
           </Select>
 
