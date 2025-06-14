@@ -13,6 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { MessageSquare, Bell, ShoppingCart, X, EllipsisVertical } from 'lucide-react';
 import { UserButton, useUser, SignInButton, SignUpButton } from '@clerk/nextjs';
 import { useRouter } from 'next/navigation';
+import { useCartStore } from '@/store/cartStore';
 
 
 interface Message {
@@ -75,11 +76,31 @@ export default function Component() {
   const router = useRouter();
   const [messages] = useState<Message[]>(generateRandomData('message', 3) as Message[]);
   const [notifications] = useState<Notification[]>(generateRandomData('notification', 5) as Notification[]);
-  const [cartItems] = useState<CartItem[]>(generateRandomData('cart', 2) as CartItem[]);
+  // Use Zustand cart store
+  const cartItems = useCartStore((state) => state.items);
+  const addToCart = useCartStore((state) => state.addToCart);
+  const removeFromCart = useCartStore((state) => state.removeFromCart);
+  const updateQuantity = useCartStore((state) => state.updateQuantity);
+  const clearCart = useCartStore((state) => state.clearCart);
+  const loadCartFromServer = useCartStore((state) => state.loadCartFromServer);
+  const syncCartToServer = useCartStore((state) => state.syncCartToServer);
+
+  // Load cart from server on login
+  useEffect(() => {
+    if (isSignedIn && user) {
+      loadCartFromServer(user);
+    }
+  }, [isSignedIn, user, loadCartFromServer]);
+
+  // Sync cart to server on cart changes (for logged-in users)
+  useEffect(() => {
+    if (isSignedIn && user) {
+      syncCartToServer(user);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cartItems, isSignedIn, user]);
+
   const [loadingSeller, setLoadingSeller] = useState(false);
-  const totalCartPrice = cartItems
-    .reduce((total, item) => total + parseFloat(item.price) * item.quantity, 0)
-    .toFixed(2);
 
   useEffect(() => {
     const handleRouteChange = () => setLoadingSeller(false);
@@ -107,6 +128,12 @@ export default function Component() {
       setLoadingSeller(false);
     }
   };
+
+  // Calculate total cart price
+  const totalCartPrice = cartItems.reduce(
+    (total, item) => total + ((item.discountPrice ?? item.price) * item.quantity),
+    0
+  ).toFixed(2);
 
   return (
     <div className="text-foreground">
@@ -187,7 +214,7 @@ export default function Component() {
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="icon" className="relative" aria-label="Shopping Cart">
               <ShoppingCart className="h-5 w-5" />
-              {isSignedIn && cartItems.length > 0 && (
+              {cartItems.length > 0 && (
                 <Badge
                   variant="destructive"
                   className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0"
@@ -197,38 +224,40 @@ export default function Component() {
               )}
             </Button>
           </DropdownMenuTrigger>
-          {isSignedIn && (
-            <DropdownMenuContent align="end" className="w-80">
-              <DropdownMenuLabel>Shopping Cart</DropdownMenuLabel>
-              <DropdownMenuSeparator />
-              {cartItems.map((item) => (
-                <DropdownMenuItem key={item.id} className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm font-medium">{item.product}</p>
-                    <p className="text-xs text-muted-foreground">Qty: {item.quantity}</p>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <p className="text-sm">${(parseFloat(item.price) * item.quantity).toFixed(2)}</p>
-                    <Button variant="ghost" size="icon" className="h-6 w-6" aria-label="Remove Item">
-                      <X className="h-4 w-4" />
-                    </Button>
-                  </div>
-                </DropdownMenuItem>
-              ))}
-              <DropdownMenuSeparator />
-              <DropdownMenuItem>
-                <div className="flex w-full justify-between items-center">
-                  <p className="text-sm font-medium">Total</p>
-                  <p className="text-sm font-bold">${totalCartPrice}</p>
+          <DropdownMenuContent align="end" className="w-80">
+            <DropdownMenuLabel>Shopping Cart</DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            {cartItems.length === 0 ? (
+              <div className="text-center text-gray-400 py-8">Your cart is empty.</div>
+            ) : cartItems.map((item) => (
+              <DropdownMenuItem key={item.id + (item.size || '') + (item.color || '')} className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm font-medium">{item.name}</p>
+                  <p className="text-xs text-muted-foreground">Qty: {item.quantity}</p>
+                  {item.size && <p className="text-xs text-muted-foreground">Size: {item.size}</p>}
+                  {item.color && <p className="text-xs text-muted-foreground">Color: {item.color}</p>}
+                </div>
+                <div className="flex items-center space-x-2">
+                  <p className="text-sm">Rs.{((item.discountPrice ?? item.price) * item.quantity).toFixed(2)}</p>
+                  <Button variant="ghost" size="icon" className="h-6 w-6" aria-label="Remove Item" onClick={() => removeFromCart(item.id, item.size, item.color, isSignedIn ? user : undefined)}>
+                    <X className="h-4 w-4" />
+                  </Button>
                 </div>
               </DropdownMenuItem>
-              <DropdownMenuItem>
-                <Button className="w-full" size="sm">
-                  Checkout
-                </Button>
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          )}
+            ))}
+            <DropdownMenuSeparator />
+            <DropdownMenuItem>
+              <div className="flex w-full justify-between items-center">
+                <p className="text-sm font-medium">Total</p>
+                <p className="text-sm font-bold">Rs.{totalCartPrice}</p>
+              </div>
+            </DropdownMenuItem>
+            <DropdownMenuItem>
+              <Button className="w-full" size="sm">
+                Checkout
+              </Button>
+            </DropdownMenuItem>
+          </DropdownMenuContent>
         </DropdownMenu>
 
         {/* Profile Dropdown */}

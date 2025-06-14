@@ -9,6 +9,7 @@ import AddToCartButton from '@/components/ProductPage/ui/AddToCartButton';
 import HeartButton from '@/components/ProductPage/ui/HeartButton';
 import Ratings from '@/components/ProductPage/ui/Ratings';;
 import { useProductStore } from '@/store/productStore';
+import { useCartStore } from '@/store/cartStore';
 import { FaStar, FaFire, FaTag } from 'react-icons/fa'; // Import icons from react-icons
 
 type ProductProps = {
@@ -55,6 +56,8 @@ export default function Product({ product }: ProductProps) {
     setAddedToCart,
   } = useProductStore();
 
+  const addToCart = useCartStore((state) => state.addToCart);
+
   React.useEffect(() => {
     setSelectedImage(product.images[0]);
   }, [product.images, setSelectedImage]);
@@ -86,6 +89,17 @@ export default function Product({ product }: ProductProps) {
   };
 
   const handleAddToCartClick = () => {
+    addToCart({
+      id: product.id,
+      name: product.name,
+      mainImage: product.mainImage,
+      price: product.price,
+      discountPrice: product.discountPrice,
+      brand: product.brand,
+      size: selectedSize ?? undefined,
+      color: selectedColor ?? undefined,
+      quantity: 1,
+    });
     setAddedToCart(true);
     setTimeout(() => {
       setAddedToCart(false);

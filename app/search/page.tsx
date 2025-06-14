@@ -52,7 +52,7 @@ export default async function SearchPage({
         <div className="container mx-auto px-4 py-8">
           <div className="flex items-center mb-6">
             <h1 className="text-2xl font-bold">
-              Search Results for "{query}"
+              Search Results for &quot;{query}&quot;
             </h1>
             {category !== 'all' && (
               <span className="ml-2 px-3 py-1 bg-gray-100 rounded-full text-sm">

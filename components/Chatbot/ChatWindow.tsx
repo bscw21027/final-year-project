@@ -78,9 +78,9 @@ export default function ChatWindow({ onClose }: { onClose: () => void }) {
             </p>
             <p className="text-sm mb-1">Try questions like:</p>
             <ul className="text-sm text-left list-disc pl-5 space-y-1">
-              <li>"What running shoes do you have?"</li>
-              <li>"Show me discounted furniture"</li>
-              <li>"Recommend skincare products"</li>
+              <li>&quot;What running shoes do you have?&quot;</li>
+              <li>&quot;Show me discounted furniture&quot;</li>
+              <li>&quot;Recommend skincare products&quot;</li>
             </ul>
           </div>
         ) : (

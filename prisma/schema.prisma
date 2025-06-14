@@ -20,6 +20,7 @@ model User {
   brandName            String?
   brandProfilePicUrl   String?
   brandCoverPhotoUrl   String?
+  cart                Json? @default("[]") 
 }
 
 model Category {
