@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { Heart } from 'lucide-react';
@@ -38,12 +38,35 @@ const formatProductName = (name: string) => {
   return name.toLowerCase().replace(/\s+/g, '-');
 };
 
-const BrandProductCard: React.FC<BrandProductCardProps> = ({ product, isFavorite, toggleFavorite }) => {
+const BrandProductCard: React.FC<BrandProductCardProps & { onDelete?: (id: string) => void }> = ({ product, isFavorite, toggleFavorite, onDelete }) => {
   const router = useRouter();
+  const [deleting, setDeleting] = useState(false);
 
   const handleCardClick = () => {
     if (product.category) {
       router.push(`/${product.category.name}/${formatProductName(product.name)}`);
+    }
+  };
+
+  const handleDelete = async (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (!window.confirm('Are you sure you want to delete this product?')) return;
+    setDeleting(true);
+    try {
+      const res = await fetch('/api/seller/delete-product', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ productId: product.id }),
+      });
+      if (!res.ok) {
+        const error = await res.json();
+        throw new Error(error.error || 'Failed to delete product');
+      }
+      onDelete && onDelete(product.id);
+    } catch (err) {
+      alert(err instanceof Error ? err.message : 'Failed to delete product');
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -70,6 +93,14 @@ const BrandProductCard: React.FC<BrandProductCardProps> = ({ product, isFavorite
             fill={isFavorite ? 'red' : 'none'}
           />
         </div>
+        {/* Delete Button */}
+        <button
+          className="absolute bottom-2 right-2 bg-red-500 hover:bg-red-600 text-white text-xs px-3 py-1 rounded-lg z-10 shadow disabled:opacity-60"
+          onClick={handleDelete}
+          disabled={deleting}
+        >
+          {deleting ? 'Deleting...' : 'Delete'}
+        </button>
         {product.discountPrice && (
           <div className="absolute top-2 left-2 bg-primary text-white text-xs px-2 py-1 rounded-lg z-10">
             SALE!

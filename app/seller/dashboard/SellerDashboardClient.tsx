@@ -46,7 +46,7 @@ export default async function SellerDashboardClient() {
   // AddProductDialog should always be visible, and onProductAdded should refresh productList
   // Use productList for all product displays
   return (
-    <main className="flex-1 py-8">
+    <main className="flex-1 pt-2 pb-6">
       <section className="mb-8 rounded-xl overflow-hidden bg-gradient-to-br from-blue-800 via-blue-700 to-blue-600 text-white shadow-md relative border border-blue-900">
         <div className="absolute inset-0 opacity-5 bg-[url('/images/dashboard-bg.svg')] bg-cover bg-center pointer-events-none" />
         <div className="relative z-10 flex flex-col md:flex-row items-center gap-6 px-8 py-6">

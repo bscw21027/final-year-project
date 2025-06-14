@@ -17,15 +17,29 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    // Also update the user model for this brand
-    await prisma.user.updateMany({
-      where: { brandName: data.oldBrandName },
-      data: {
-        brandName: updated.name,
-        brandProfilePicUrl: updated.profilePicUrl,
-        brandCoverPhotoUrl: updated.coverPhotoUrl,
-      },
-    });
+    // Only update the user who is currently editing this brand
+    // If you have clerkUserId in the request/session, use that. Otherwise, update by brandId on user.
+    // Here, let's assume the frontend user is authenticated and sends their clerkUserId (or you can get it from session)
+    if (data.clerkUserId) {
+      await prisma.user.updateMany({
+        where: { clerkUserId: data.clerkUserId },
+        data: {
+          brandName: updated.name,
+          brandProfilePicUrl: updated.profilePicUrl,
+          brandCoverPhotoUrl: updated.coverPhotoUrl,
+        },
+      });
+    } else if (data.brandId) {
+      // fallback: update user(s) whose brandName matches the old name and who are not null
+      await prisma.user.updateMany({
+        where: { brandName: data.oldBrandName },
+        data: {
+          brandName: updated.name,
+          brandProfilePicUrl: updated.profilePicUrl,
+          brandCoverPhotoUrl: updated.coverPhotoUrl,
+        },
+      });
+    }
 
     return NextResponse.json({ success: true, brand: updated });
   } catch (error) {

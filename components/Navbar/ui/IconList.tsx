@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
@@ -12,6 +12,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { MessageSquare, Bell, ShoppingCart, X, EllipsisVertical } from 'lucide-react';
 import { UserButton, useUser, SignInButton, SignUpButton } from '@clerk/nextjs';
+import { useRouter } from 'next/navigation';
 
 
 interface Message {
@@ -70,13 +71,42 @@ function generateRandomData<T extends 'message' | 'notification' | 'cart'>(type:
 }
 
 export default function Component() {
-  const { isSignedIn } = useUser();
+  const { isSignedIn, user } = useUser();
+  const router = useRouter();
   const [messages] = useState<Message[]>(generateRandomData('message', 3) as Message[]);
   const [notifications] = useState<Notification[]>(generateRandomData('notification', 5) as Notification[]);
   const [cartItems] = useState<CartItem[]>(generateRandomData('cart', 2) as CartItem[]);
+  const [loadingSeller, setLoadingSeller] = useState(false);
   const totalCartPrice = cartItems
     .reduce((total, item) => total + parseFloat(item.price) * item.quantity, 0)
     .toFixed(2);
+
+  useEffect(() => {
+    const handleRouteChange = () => setLoadingSeller(false);
+    // Listen for route change events
+    window.addEventListener('popstate', handleRouteChange);
+    return () => {
+      window.removeEventListener('popstate', handleRouteChange);
+    };
+  }, []);
+
+  // Handler for seller navigation
+  const handleSellerNav = async () => {
+    if (!user) return;
+    setLoadingSeller(true);
+    try {
+      const res = await fetch(`/api/seller/check-seller?clerkUserId=${user.id}`);
+      const data = await res.json();
+      if (data.seller) {
+        router.push('/seller/dashboard');
+      } else {
+        router.push('/seller/setup');
+      }
+      // Do not setLoadingSeller(false) here; let route change event handle it
+    } catch {
+      setLoadingSeller(false);
+    }
+  };
 
   return (
     <div className="text-foreground">
@@ -203,7 +233,40 @@ export default function Component() {
 
         {/* Profile Dropdown */}
         {isSignedIn ? (
-          <UserButton />
+          <>
+            <UserButton />
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon" aria-label="More Options">
+                  <EllipsisVertical className="h-5 w-5" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem asChild className="w-full bg-white text-primary cursor-pointer mb-1">
+                  <button onClick={handleSellerNav} className="w-full text-left px-2 py-1 flex items-center gap-2" disabled={loadingSeller} style={loadingSeller ? { opacity: 0.7, pointerEvents: 'none' } : {}}>
+                    Sign Up as Seller
+                    {loadingSeller && (
+                      <svg className="animate-spin h-4 w-4 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path>
+                      </svg>
+                    )}
+                  </button>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild className="w-full bg-white text-primary cursor-pointer">
+                  <button onClick={handleSellerNav} className="w-full text-left px-2 py-1 flex items-center gap-2" disabled={loadingSeller} style={loadingSeller ? { opacity: 0.7, pointerEvents: 'none' } : {}}>
+                    Sign In as Seller
+                    {loadingSeller && (
+                      <svg className="animate-spin h-4 w-4 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path>
+                      </svg>
+                    )}
+                  </button>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </>
         ) : (
           <>
             <SignUpButton mode="modal">
@@ -212,25 +275,6 @@ export default function Component() {
             <SignInButton mode="modal">
               <Button className='bg-primary rounded-lg text-white'>Sign In</Button>
             </SignInButton>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" aria-label="More Options">
-                <EllipsisVertical className="h-5 w-5" />
-              </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-              <DropdownMenuItem asChild className="w-full bg-white text-primary cursor-pointer mb-1">
-                <SignUpButton mode="modal" unsafeMetadata={{ signUpAs: 'seller' }}>
-                  <Button>Sign Up as Seller</Button>
-                </SignUpButton>
-              </DropdownMenuItem>
-              <DropdownMenuItem asChild className="w-full bg-white text-primary cursor-pointer">
-                <SignInButton mode="modal">
-                  <Button>Sign In as Seller</Button>
-                </SignInButton>
-              </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
           </>
         )}
       </div>

@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { UploadButton } from "@/utils/uploadthing";
+import { useRouter } from 'next/navigation';
 
 interface EditBrandDialogProps {
   brandId: string;
@@ -12,9 +13,10 @@ interface EditBrandDialogProps {
   profilePicUrl: string;
   coverPhotoUrl: string;
   onBrandUpdated?: () => void;
+  clerkUserId?: string; // add this prop
 }
 
-export default function EditBrandDialog({ brandId, brandName, profilePicUrl, coverPhotoUrl, onBrandUpdated }: EditBrandDialogProps) {
+export default function EditBrandDialog({ brandId, brandName, profilePicUrl, coverPhotoUrl, onBrandUpdated, clerkUserId }: EditBrandDialogProps) {
   const [form, setForm] = useState({
     brandId,
     brandName,
@@ -25,9 +27,12 @@ export default function EditBrandDialog({ brandId, brandName, profilePicUrl, cov
   const [error, setError] = useState("");
   const [updatingProfilePic, setUpdatingProfilePic] = useState(false);
   const [updatingCoverPhoto, setUpdatingCoverPhoto] = useState(false);
+  const [deleting, setDeleting] = useState(false);
 
   const profileUploadBtnRef = useRef<HTMLDivElement>(null);
   const coverUploadBtnRef = useRef<HTMLDivElement>(null);
+  const dialogCloseRef = useRef<HTMLButtonElement>(null);
+  const router = useRouter();
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -42,13 +47,20 @@ export default function EditBrandDialog({ brandId, brandName, profilePicUrl, cov
       const res = await fetch("/api/seller/update-brand", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, clerkUserId }),
       });
       if (!res.ok) {
         const error = await res.json();
         throw new Error(error.error || "Failed to update brand");
       }
       onBrandUpdated && onBrandUpdated();
+      // Update local form state with new brand name
+      setForm((prev) => ({
+        ...prev,
+        brandName: form.brandName,
+      }));
+      // Close dialog after save
+      dialogCloseRef.current?.click();
     } catch (err) {
       if (err instanceof Error) {
         setError(err.message);
@@ -57,6 +69,28 @@ export default function EditBrandDialog({ brandId, brandName, profilePicUrl, cov
       }
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleDelete = async () => {
+    if (!brandId || !clerkUserId) return;
+    if (!window.confirm('Are you sure you want to delete this brand? This action cannot be undone.')) return;
+    setDeleting(true);
+    try {
+      const res = await fetch('/api/seller/delete-brand', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ brandId, clerkUserId }),
+      });
+      if (!res.ok) {
+        const error = await res.json();
+        throw new Error(error.error || 'Failed to delete brand');
+      }
+      router.push('/');
+    } catch (err) {
+      alert(err instanceof Error ? err.message : 'Failed to delete brand');
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -190,13 +224,18 @@ export default function EditBrandDialog({ brandId, brandName, profilePicUrl, cov
             </div>
           </div>
           {error && <p className="text-red-500 text-sm text-center mt-2">{error}</p>}
-          <div className="flex justify-end gap-3 mt-6">
+          <div className="flex justify-between gap-3 mt-6">
+            <Button type="button" variant="destructive" className="rounded-lg px-5 py-2" onClick={handleDelete} disabled={deleting}>
+              {deleting ? 'Deleting...' : 'Delete Brand'}
+            </Button>
+            <div className="flex gap-3">
             <DialogClose asChild>
-              <Button variant="outline" className="rounded-lg px-5 py-2">Cancel</Button>
+              <Button ref={dialogCloseRef} variant="outline" className="rounded-lg px-5 py-2">Cancel</Button>
             </DialogClose>
             <Button type="submit" variant="default" className="rounded-lg px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow" disabled={loading}>
               {loading ? "Saving..." : "Save Changes"}
             </Button>
+            </div>
           </div>
         </form>
       </DialogContent>
