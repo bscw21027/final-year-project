@@ -62,9 +62,3 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ error: err?.message || 'Server error' }, { status: 500 })
     }
 }
-
-// Catch-all for unsupported methods
-export async function handler(req: NextRequest) {
-    console.log('[API] /api/seller/setup UNSUPPORTED METHOD:', req.method)
-    return NextResponse.json({ error: 'Method Not Allowed' }, { status: 405 })
-}
