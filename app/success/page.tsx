@@ -4,27 +4,21 @@ import Link from "next/link";
 import { useEffect } from "react";
 
 export default function SuccessPage() {
-  // Add a single, detailed order notification to localStorage
+  // Add a single, simple order notification to localStorage
   useEffect(() => {
     const stored = localStorage.getItem('nexsell_notifications');
     const notifications = stored ? JSON.parse(stored) : [];
-    // Try to get product details from localStorage cart (if available)
-    let productSummary = '';
-    try {
-      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
-      if (cart.length > 0) {
-        productSummary = cart.map((item: any) => `${item.name} (x${item.quantity})`).join(', ');
-      }
-    } catch {}
+    // Remove any previous order notifications to ensure only one
+    const filtered = notifications.filter((n: any) => n.name !== "Your order was successfully placed. ");
     const now = new Date();
-    notifications.unshift({
+    filtered.unshift({
       id: Date.now(),
-      name: "Order Placed",
-      action: `Order Placed Successfully!${productSummary ? ' Products: ' + productSummary + '.' : ''} Your payment was received and your order is being processed. You will receive updates soon.`,
+      name: "Your order was successfully placed. ",
+      action: "Thank You for shopping with NexSell.",
       time: now.toLocaleString(),
       seen: false,
     });
-    localStorage.setItem('nexsell_notifications', JSON.stringify(notifications));
+    localStorage.setItem('nexsell_notifications', JSON.stringify(filtered));
   }, []);
 
   return (

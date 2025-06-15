@@ -169,7 +169,8 @@ export default function Product({ product }: ProductProps) {
               )}
             </div>
             <div className='mt-12'>
-              {product.category?.name.toLowerCase() !== 'clothes' && (
+              {/* Always show ColorSelector if there are colors */}
+              {product.color && product.color.length > 0 && (
                 <ColorSelector
                   colors={product.color}
                   selectedColor={selectedColor}
