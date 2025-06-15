@@ -29,6 +29,7 @@ interface Notification {
   name: string;
   action: string;
   time: string;
+  seen?: boolean; // Add seen property
 }
 
 interface CartItem {
@@ -76,7 +77,8 @@ export default function Component() {
   const { isSignedIn, user } = useUser();
   const router = useRouter();
   const [messages] = useState<Message[]>(generateRandomData('message', 3) as Message[]);
-  const [notifications] = useState<Notification[]>(generateRandomData('notification', 5) as Notification[]);
+  // Change notifications to be stateful and allow adding new notifications
+  const [notifications, setNotifications] = useState<Notification[]>(generateRandomData('notification', 5) as Notification[]);
   // Use Zustand cart store
   const cartItems = useCartStore((state) => state.items);
   const addToCart = useCartStore((state) => state.addToCart);
@@ -152,6 +154,44 @@ export default function Component() {
     }
   }
 
+  // Add a notification (can be called from anywhere)
+  function addNotification(notification: Notification) {
+    setNotifications((prev) => {
+      const updated = [notification, ...prev];
+      localStorage.setItem('nexsell_notifications', JSON.stringify(updated));
+      return updated;
+    });
+  }
+
+  // Remove a notification by id
+  function removeNotification(id: number) {
+    setNotifications((prev) => {
+      const updated = prev.filter(n => n.id !== id);
+      localStorage.setItem('nexsell_notifications', JSON.stringify(updated));
+      return updated;
+    });
+  }
+
+  // Mark notifications as seen
+  function markNotificationsAsSeen() {
+    setNotifications((prev) => {
+      const cleared = prev.map(n => ({ ...n, seen: true }));
+      localStorage.setItem('nexsell_notifications', JSON.stringify(cleared));
+      return cleared;
+    });
+  }
+
+  // Count unseen notifications
+  const unseenCount = notifications.filter(n => !n.seen).length;
+
+  // Load notifications from localStorage on mount and whenever the dropdown is opened
+  useEffect(() => {
+    const stored = localStorage.getItem('nexsell_notifications');
+    if (stored) {
+      setNotifications(JSON.parse(stored));
+    }
+  }, []);
+
   return (
     <div className="text-foreground">
       <div className="max-w-7xl mx-auto flex items-center justify-center space-x-6">
@@ -196,30 +236,43 @@ export default function Component() {
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" size="icon" className="relative" aria-label="Notifications">
                 <Bell className="h-5 w-5" />
-                {notifications.length > 0 && (
+                {unseenCount > 0 && (
                   <Badge
                     variant="destructive"
                     className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0"
                   >
-                    {notifications.length}
+                    {unseenCount}
                   </Badge>
                 )}
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-80">
+            <DropdownMenuContent align="end" className="w-80" onPointerEnter={markNotificationsAsSeen}>
               <DropdownMenuLabel>Notifications</DropdownMenuLabel>
               <DropdownMenuSeparator />
-              {notifications.map((notification) => (
-                <DropdownMenuItem key={notification.id} className="flex items-center space-x-2">
+              {notifications.length === 0 ? (
+                <div className="text-center text-gray-400 py-8">No notifications.</div>
+              ) : notifications.map((notification) => (
+                <DropdownMenuItem key={notification.id} className="flex items-center space-x-2 group">
                   <Avatar className="h-8 w-8">
                     <AvatarFallback>{notification.name.charAt(0)}</AvatarFallback>
                   </Avatar>
                   <div className="flex-1">
-                    <p className="text-sm">
-                      <span className="font-medium">{notification.name}</span> {notification.action}
+                    <p className="text-sm font-medium">
+                      {notification.action.includes('Order Placed') ? (
+                        <span className="text-primary">🛒 {notification.action}</span>
+                      ) : (
+                        <span>{notification.name} {notification.action}</span>
+                      )}
                     </p>
                     <p className="text-xs text-muted-foreground">{notification.time}</p>
                   </div>
+                  <button
+                    className="ml-2 text-primary hover:text-red-500 opacity-70 group-hover:opacity-100 transition"
+                    aria-label="Remove Notification"
+                    onClick={(e) => { e.stopPropagation(); removeNotification(notification.id); }}
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
                 </DropdownMenuItem>
               ))}
             </DropdownMenuContent>

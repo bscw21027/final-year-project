@@ -1,8 +1,32 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect } from "react";
 
 export default function SuccessPage() {
+  // Add a single, detailed order notification to localStorage
+  useEffect(() => {
+    const stored = localStorage.getItem('nexsell_notifications');
+    const notifications = stored ? JSON.parse(stored) : [];
+    // Try to get product details from localStorage cart (if available)
+    let productSummary = '';
+    try {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      if (cart.length > 0) {
+        productSummary = cart.map((item: any) => `${item.name} (x${item.quantity})`).join(', ');
+      }
+    } catch {}
+    const now = new Date();
+    notifications.unshift({
+      id: Date.now(),
+      name: "Order Placed",
+      action: `Order Placed Successfully!${productSummary ? ' Products: ' + productSummary + '.' : ''} Your payment was received and your order is being processed. You will receive updates soon.`,
+      time: now.toLocaleString(),
+      seen: false,
+    });
+    localStorage.setItem('nexsell_notifications', JSON.stringify(notifications));
+  }, []);
+
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-green-50 to-blue-50 px-4">
       <div className="bg-white rounded-2xl shadow-2xl p-10 max-w-md w-full text-center border border-green-100 animate-fade-in">
@@ -16,7 +40,7 @@ export default function SuccessPage() {
           <h1 className="text-4xl font-extrabold mb-2 text-green-600 drop-shadow">Payment Successful!</h1>
         </div>
         <p className="text-lg mb-2 font-medium text-gray-800">Thank you for your purchase 🎉</p>
-        <p className="text-gray-500 mb-6">Your order has been placed and is being processed.<br />You will receive an order confirmation email soon.</p>
+        <p className="text-gray-500 mb-6">Your order has been placed and is being processed.<br />You will receive an order confirmation soon in your notifications.</p>
         <Link href="/" className="inline-block px-8 py-3 bg-primary text-white rounded-lg shadow hover:bg-primary-dark transition font-semibold text-lg">Continue Shopping</Link>
       </div>
       <style jsx global>{`
