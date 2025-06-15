@@ -14,6 +14,7 @@ import { MessageSquare, Bell, ShoppingCart, X, EllipsisVertical } from 'lucide-r
 import { UserButton, useUser, SignInButton, SignUpButton } from '@clerk/nextjs';
 import { useRouter } from 'next/navigation';
 import { useCartStore } from '@/store/cartStore';
+import { loadStripe } from '@stripe/stripe-js';
 
 
 interface Message {
@@ -135,6 +136,22 @@ export default function Component() {
     0
   ).toFixed(2);
 
+  const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!);
+
+  async function handleCheckout() {
+    const res = await fetch('/api/checkout', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ cartItems }),
+    });
+    const data = await res.json();
+    if (data.url) {
+      window.location.href = data.url;
+    } else {
+      alert(data.error || 'Checkout failed');
+    }
+  }
+
   return (
     <div className="text-foreground">
       <div className="max-w-7xl mx-auto flex items-center justify-center space-x-6">
@@ -253,7 +270,7 @@ export default function Component() {
               </div>
             </DropdownMenuItem>
             <DropdownMenuItem>
-              <Button className="w-full" size="sm">
+              <Button className="w-full" size="sm" onClick={handleCheckout} disabled={cartItems.length === 0}>
                 Checkout
               </Button>
             </DropdownMenuItem>
