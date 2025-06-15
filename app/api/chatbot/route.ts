@@ -5,7 +5,7 @@ export async function POST(req: Request) {
     const { message, conversation_id } = await req.json();
     
     // Forward to your Python backend
-    const pythonApiResponse = await fetch('http://localhost:8000/chat', {
+    const pythonApiResponse = await fetch('http://localhost:10000/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ message, conversation_id }),
