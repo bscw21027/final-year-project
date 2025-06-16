@@ -120,10 +120,35 @@ export default function OrderHistoryPage() {
                         </td>
                         <td className="px-4 py-3 font-semibold text-right">Rs.{total.toLocaleString()}</td>
                         <td className="px-4 py-3 text-center">
-                          <button className="inline-flex items-center gap-1 px-3 py-1 rounded bg-red-50 text-red-700 border border-red-200 hover:bg-red-100 hover:text-red-900 text-xs font-semibold transition">
-                            <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
-                            Cancel Purchase
-                          </button>
+                          {order.status === 'cancellation_requested' ? (
+                            <button className="inline-flex items-center gap-1 px-3 py-1 rounded bg-yellow-50 text-yellow-700 border border-yellow-200 text-xs font-semibold cursor-not-allowed" disabled>
+                              Requested
+                            </button>
+                          ) : order.status === 'cancellation_approved' ? (
+                            <button className="inline-flex items-center gap-1 px-3 py-1 rounded bg-green-50 text-green-700 border border-green-200 text-xs font-semibold cursor-not-allowed" disabled>
+                              Approved Request
+                            </button>
+                          ) : (
+                            <button
+                              className="inline-flex items-center gap-1 px-3 py-1 rounded bg-red-50 text-red-700 border border-red-200 hover:bg-red-100 hover:text-red-900 text-xs font-semibold transition"
+                              onClick={async () => {
+                                if (!user) return;
+                                const res = await fetch('/api/orders/status', {
+                                  method: 'PATCH',
+                                  headers: { 'Content-Type': 'application/json' },
+                                  body: JSON.stringify({ userId: user.id, orderId: order.id, status: 'cancellation_requested' })
+                                });
+                                if (res.ok) {
+                                  setOrders(orders => orders.map(o => o.id === order.id ? { ...o, status: 'cancellation_requested' } : o));
+                                } else {
+                                  alert('Failed to request cancellation.');
+                                }
+                              }}
+                            >
+                              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                              Cancel Purchase
+                            </button>
+                          )}
                         </td>
                       </tr>
                     );

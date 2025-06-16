@@ -1,6 +1,7 @@
 import { getBrands } from '@/actions/getBrands';
 import { prisma } from '@/lib/prisma';
 import AdminDataTable from '@/components/admin/AdminDataTable';
+import { getCancellationRequests } from '@/actions/getCancellationRequests';
 
 export default async function AdminDataTableServer() {
   const brands = await getBrands();
@@ -19,5 +20,6 @@ export default async function AdminDataTableServer() {
     brand: p.brand,
     category: p.category ? p.category.name : '-',
   }));
-  return <AdminDataTable brands={brands} products={products} />;
+  const cancellationRequests = await getCancellationRequests();
+  return <AdminDataTable brands={brands} products={products} cancellationRequests={cancellationRequests} />;
 }

@@ -1,10 +1,11 @@
 import { getBrands } from '@/actions/getBrands';
 import { prisma } from '@/lib/prisma';
+import { getCancellationRequests } from '@/actions/getCancellationRequests';
 
 export default async function NumberCards() {
     const brands = await getBrands();
     const products = await prisma.product.count();
-    const cancellations = 3; // Placeholder
+    const cancellations = (await getCancellationRequests()).length;
 
     return (
         <div className="flex flex-row gap-6 mb-10 w-full">
