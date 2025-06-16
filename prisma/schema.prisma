@@ -21,6 +21,7 @@ model User {
   brandProfilePicUrl   String?
   brandCoverPhotoUrl   String?
   cart                Json? @default("[]") 
+  orders              Json? @default("[]") // Array of order objects: { id, products, status, createdAt, ... }
 }
 
 model Category {

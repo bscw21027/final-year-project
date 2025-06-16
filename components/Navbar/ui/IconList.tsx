@@ -363,6 +363,11 @@ export default function Component() {
                     )}
                   </button>
                 </DropdownMenuItem>
+                <DropdownMenuItem asChild className="w-full bg-white text-primary cursor-pointer">
+                  <button onClick={() => router.push('/order-history')} className="w-full text-left px-2 py-1 flex items-center gap-2">
+                    Order History
+                  </button>
+                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </>
