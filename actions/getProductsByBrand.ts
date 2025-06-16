@@ -33,7 +33,7 @@ export async function getProductsByBrand(brandName: string): Promise<Product[]> 
 
     const products = await prisma.product.findMany({
       where: {
-        brand: capitalizedBrandName,
+        brand: { equals: brandName, mode: 'insensitive' },
       },
       include: {
         category: true,
