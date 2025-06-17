@@ -11,6 +11,9 @@ import Ratings from '@/components/ProductPage/ui/Ratings';;
 import { useProductStore } from '@/store/productStore';
 import { useCartStore } from '@/store/cartStore';
 import { FaStar, FaFire, FaTag } from 'react-icons/fa'; // Import icons from react-icons
+import ProductChatDialog from './ProductChatDialog';
+import { useState } from 'react';
+import { useCurrentUserId } from '@/lib/useCurrentUserId';
 
 type ProductProps = {
   product: Product;
@@ -55,6 +58,10 @@ export default function Product({ product }: ProductProps) {
     toggleHeart,
     setAddedToCart,
   } = useProductStore();
+
+  const [isChatOpen, setIsChatOpen] = useState(false);
+  const userId = useCurrentUserId();
+  console.log("userId: ", userId);
 
   const addToCart = useCartStore((state) => state.addToCart);
 
@@ -191,6 +198,27 @@ export default function Product({ product }: ProductProps) {
                   isHeartRed={isHeartRed}
                   onClick={handleHeartClick}
                 />
+              </div>
+              {/* Chat with Seller Button */}
+              <div className="mt-4 flex justify-center">
+                <button
+                  className="flex items-center justify-center gap-2 bg-gradient-to-r from-primary to-black-500 hover:from-black-600 hover:to-primary text-white font-bold rounded-lg shadow-lg transition-all duration-200 border-2 border-primary focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 text-lg"
+                  style={{
+                    width: 'calc(100% + 4.5rem)',
+                    height: '3.5rem'
+                  }}
+                  onClick={() => setIsChatOpen(true)}
+                >
+                  Chat with Seller
+                </button>
+                {/* Chat dialog at bottom right, like Facebook */}
+                <div className="fixed bottom-6 right-6 z-50">
+                  {isChatOpen && userId && (
+                    <div className="animate-fade-in-up">
+                      <ProductChatDialog open={true} onClose={() => setIsChatOpen(false)} productId={product.id} customerId={userId} />
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
           </div>

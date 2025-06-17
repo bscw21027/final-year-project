@@ -75,3 +75,24 @@ model Review {
   dislikes    Int      @default(0)
   @@unique([productId, userId])
 }
+
+model Conversation {
+  id           String    @id @default(auto()) @map("_id") @db.ObjectId
+  customerId   String   @db.ObjectId
+  sellerId     String   @db.ObjectId
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  messages     Message[]
+}
+
+model Message {
+  id             String       @id @default(auto()) @map("_id") @db.ObjectId
+  content        String
+  createdAt      DateTime     @default(now())
+  senderId       String       @db.ObjectId
+  receiverId     String       @db.ObjectId
+  conversation   Conversation @relation(fields: [conversationId], references: [id])
+  conversationId String       @db.ObjectId
+  read           Boolean      @default(false)
+}
+
