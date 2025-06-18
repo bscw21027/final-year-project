@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { UploadButton } from "@/utils/uploadthing";
 import { useRouter } from 'next/navigation';
+import { deleteBrand } from '@/actions/deleteBrand';
 
 interface EditBrandDialogProps {
   brandId: string;
@@ -77,14 +78,9 @@ export default function EditBrandDialog({ brandId, brandName, profilePicUrl, cov
     if (!window.confirm('Are you sure you want to delete this brand? This action cannot be undone.')) return;
     setDeleting(true);
     try {
-      const res = await fetch('/api/seller/delete-brand', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ brandId, clerkUserId }),
-      });
-      if (!res.ok) {
-        const error = await res.json();
-        throw new Error(error.error || 'Failed to delete brand');
+      const res = await deleteBrand(brandId);
+      if (!res.success) {
+        throw new Error(res.error || 'Failed to delete brand');
       }
       router.push('/');
     } catch (err) {

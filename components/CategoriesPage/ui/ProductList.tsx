@@ -25,7 +25,7 @@ const ProductList: React.FC<ProductListProps> = ({ category, products, sortBy })
   const searchParams = useSearchParams();
   const [favorites, setFavorites] = useState<{ [key: string]: boolean }>({});
   const [currentPage, setCurrentPage] = useState<number>(1);
-  const productsPerPage = 9;
+  const productsPerPage = 12;
 
   useEffect(() => {
     const queryPage = parseInt(searchParams?.get('page') || '1');
@@ -70,7 +70,7 @@ const ProductList: React.FC<ProductListProps> = ({ category, products, sortBy })
 
   return (
     <div className="w-full">
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
         {currentProducts.map(product => (
           <Link key={product.id} href={`/${product.category}/${formatProductName(product.name)}`}>
             <ProductCard

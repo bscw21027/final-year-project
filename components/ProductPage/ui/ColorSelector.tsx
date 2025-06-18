@@ -20,6 +20,7 @@ const colorNameToHex = (color: string) => {
         Orange: '#f97316',
         Purple: '#a21caf',
         Pink: '#ec4899',
+        Copper: '#b87333',
         Brown: '#92400e',
         Beige: '#f5f5dc',
         Navy: '#1e293b',

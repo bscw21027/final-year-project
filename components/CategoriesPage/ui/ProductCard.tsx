@@ -51,7 +51,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, isFavorite, toggleFa
             alt={product.name}
             width={300}
             height={300}
-            className={`rounded-lg object-fit max-h-[336px] min-h-[336px] ${fit} ${padding}`}
+            className={`rounded-lg object-fit max-h-[320px] min-h-[320px] ${fit} ${padding}`}
           />
           <div
             className="absolute top-4 right-4 rounded-full p-2 bg-[#FAFAFA] cursor-pointer"

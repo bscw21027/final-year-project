@@ -22,11 +22,9 @@ type SpecificationsProps = {
 
 const specificationsData: { [key: string]: Specification[] } = {
     clothes: [
-        { title: 'Category', options: ['Men', 'Women', 'Kids'] },
-        { title: 'Type', options: ['Tops', 'Shirts', 'Jeans', 'Jackets', 'Dresses', 'Skirts', 'Shorts', 'Sweaters'] },
+        { title: 'Type', options: ['Polos'] },
         { title: 'Size', options: ['XS', 'S', 'M', 'L', 'XL', 'XXL'] },
         { title: 'Color', options: ['Red', 'Blue', 'Green', 'Black', 'White', 'Yellow', 'Purple'] },
-        { title: 'Fabric', options: ['Cotton', 'Polyester', 'Linen', 'Silk', 'Denim'] },
         { title: 'Price', isSlider: true },
     ],
     shoes: [
@@ -125,7 +123,7 @@ const Specifications: React.FC<SpecificationsProps> = ({ category, products }) =
 
     return (
         <div className="flex flex-row space-x-6">
-            <div className="min-w-52 h-full p-4 border rounded-md mt-4">
+            {/* <div className="min-w-52 h-full p-4 border rounded-md mt-4">
                 {specifications.map((spec, index) => (
                     <div key={index} className="mb-4">
                         <div
@@ -178,7 +176,7 @@ const Specifications: React.FC<SpecificationsProps> = ({ category, products }) =
                         </div>
                     </div>
                 ))}
-            </div>
+            </div> */}
             <div className="w-full">
                 <div className="flex justify-between items-start mb-4">
                     <div className="flex-grow">
@@ -195,9 +193,9 @@ const Specifications: React.FC<SpecificationsProps> = ({ category, products }) =
                             </span>
                         )}
                     </div>
-                    <SortBy onSortChange={handleSortChange} />
                 </div>
-                <div className="flex flex-col space-y-4">
+                <SortBy onSortChange={handleSortChange} />
+                <div className="flex flex-col space-y-4 mt-4">
                     <ProductList category={category} sortBy={sortBy} products={products} />
                 </div>
             </div>
