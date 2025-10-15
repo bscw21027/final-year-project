@@ -29,7 +29,7 @@
 ## 🌐 Demo
 
 > The Project is deployed on this link.  
-Live website: [https://nexsell.vercel.app](https://fypmarket.vercel.app/)
+Live website: [https://fypmarket.vercel.app](https://fypmarket.vercel.app/)
 
 ---
 
@@ -40,7 +40,7 @@ Follow these steps to set up the project locally:
 ### 1️⃣ Clone & Install
 
 ```bash
-git clone [https://github.com/yourusername/nexsell.git](https://github.com/bscw21027/final-year-project.git)
+git clone https://github.com/bscw21027/final-year-project.git
 cd final-year-project
 npm install
 # or
